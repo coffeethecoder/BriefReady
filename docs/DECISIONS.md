@@ -49,3 +49,11 @@ Dated log of technical decisions, places where the spec was silent, and prompt/l
 - **E2E tests run against a production build** on port 3100 (`next build && next start`), with a high rate limit. Next allows only one dev server per folder, and a production build is closer to what judges use.
 - **Privacy page added early** (spec 3.6) so the footer link works.
 - **Light theme only.** Dark mode is out of scope for Round 2.
+
+### Tasks 2.1–2.3: no paid model API (user decision, 2026-12-05)
+
+- **The product runs rules-only.** The participant decided not to use any paid model API. Tasks 2.1–2.3 (Anthropic call, prompt, schema) are not built, and `@anthropic-ai/sdk` was removed. Every analysis goes through the rules path that the spec already defines as the fallback (H8), so hard rules H1–H3 and the quote verifier are unchanged.
+- **Kept the `propose` hook** in `analyze()` (returns `ModelOutput | null`), so a free or local model can be plugged in later without touching verify, gaps, brief or questions.
+- **Banner wording.** The rules-only banner said "the AI step was unavailable", which would be wrong on every run. It now says the result is rules-based and that requirements phrased in other ways may be missed. Privacy page updated: the text goes to no AI model or third party.
+- **Found before the change, for the record:** Claude Sonnet 5.5 rejects the spec's forced `tool_choice` and `temperature: 0` with a 400; structured outputs (`output_config.format`) would replace both if a Claude model is added later.
+- **Env vars removed:** `ANTHROPIC_API_KEY`, `MODEL`, `LLM_TIMEOUT_MS`, `FORCE_RULES_ONLY`.

@@ -43,7 +43,7 @@ export async function POST(request: Request) {
       mask: parsed.data.mask,
       projectTypeOverride: parsed.data.projectTypeOverride,
       maxChars: MAX_INPUT_CHARS,
-      propose: null, // model step is wired in task 2.3
+      propose: null, // no model: the user chose rules-only (no paid API), see DECISIONS.md
     });
     if (!out.ok) {
       log({ route, status: 400, errorCode: out.error });

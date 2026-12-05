@@ -7,7 +7,7 @@
 ## AI assistance
 
 - **Claude Code** (Anthropic, model Claude Opus 5.5) is used as a coding assistant throughout the build: scaffolding, writing code and tests, and docs. Commits it helped write carry a `Co-Authored-By: Claude` trailer. All work is reviewed and directed by the participant.
-- **Product model:** the app calls the Anthropic Messages API (default model `claude-sonnet-5-5`) server-side to propose review items. Every model output is checked by a rules-based verifier (quotes must be found in the request). Added in Phase 2.
+- **No AI model in the product.** The app uses no paid or hosted AI API: every review item comes from BriefReady's own rules (lexicon, regexes, chrono-node dates, per-type checklists). The pipeline keeps a `propose` hook so a model could be added later; any model output would still have to pass the quote verifier.
 
 ## Libraries
 
