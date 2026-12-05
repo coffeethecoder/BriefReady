@@ -42,7 +42,7 @@ const ROWS: Row[] = [
     ["revision", "revisions", "changes", "rounds", "iterations"]],
   ["sign_off", "Who approves the final work", "acceptance", "B", "all",
     "Someone must be able to say it is done.",
-    ["approve", "approval", "sign off", "sign-off", "final say"]],
+    ["approve", "approval", "sign off", "signs off", "signed off", "sign-off", "final say"]],
   ["acceptance_criteria", "What counts as done", "acceptance", "B", "all",
     "Without it, the project never clearly ends.",
     ["done", "complete when", "acceptance", "handover", "hand over"]],

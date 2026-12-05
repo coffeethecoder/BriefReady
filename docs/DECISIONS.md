@@ -75,3 +75,16 @@ Dated log of technical decisions, places where the spec was silent, and prompt/l
 - **Runs inside Vitest** (`eval/vitest.config.mts`) to reuse the `@/` alias without adding a TypeScript runner. Fixed reference date 2026-12-05 so relative dates are stable.
 - **Invented-fact review (baseline):** the one candidate, "1 March 2027" in long-email-grocery, is in the request (the Figma hand-off date); it is just not in the gold. 0 invented facts after review.
 - **Known gaps from the baseline:** confirmed recall is 30.9%, because rules alone cannot recognise features, responsibilities or file formats; this is what the optional model step is for. Hinglish ("jaldi") is not in the lexicon. "signs off" is not a sign-off hint.
+
+### 2026-12-05: first checklist and lexicon tuning (eval, rules-only, 22 requests)
+
+- `sign_off` hints: added "signs off", "signed off" ("our team signs off by email" was marked missing).
+- Time lexicon: added "jaldi" (Hindi/Hinglish for "quickly"), the first mixed-language term.
+
+| Metric                  | Before (7971567) | After |
+| ----------------------- | ---------------- | ----- |
+| Unclear recall          | 84.4%            | 86.7% |
+| False missing           | 7                | 5     |
+| Missing-decision recall | 96.7%            | 96.7% |
+| False confirmed         | 0%               | 0%    |
+| Quote verification      | 100%             | 100%  |
