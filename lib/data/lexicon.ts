@@ -40,6 +40,7 @@ const KINDS: KindDef[] = [
       "asap",
       "as soon as possible",
       "quickly",
+      "jaldi",
       "quick",
       "fast",
       "urgent",
