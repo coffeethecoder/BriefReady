@@ -13,6 +13,6 @@ export default defineConfig({
     timeout: 180_000,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
-    env: { FORCE_RULES_ONLY: "true", RATE_LIMIT_PER_MIN: "1000" },
+    env: { RATE_LIMIT_PER_MIN: "1000" },
   },
 });

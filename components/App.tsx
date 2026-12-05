@@ -127,7 +127,7 @@ export function App() {
     : [];
   const announcement =
     state.status === "loading"
-      ? "Analysing… usually 10–20 seconds."
+      ? "Analysing…"
       : state.status === "done" && result
         ? `Analysis complete: ${counts.join(", ")}.`
         : "";
@@ -227,8 +227,8 @@ export function App() {
             </Banner>
             {result.mode === "rules_only" && (
               <Banner icon={<TriangleAlert aria-hidden className="size-4 shrink-0" />} tone="warn">
-                Partial result: the AI step was unavailable, so only vague words, dates, amounts and
-                missing decisions were checked.
+                Rules-based result: built-in checks found vague words, dates, amounts and missing
+                decisions. No AI model is used, so requirements phrased in other ways may be missed.
               </Banner>
             )}
           </div>

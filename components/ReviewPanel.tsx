@@ -107,7 +107,7 @@ function ReviewSkeleton() {
   return (
     <section aria-label="Review loading" className="flex flex-col gap-3">
       <h2 className="text-lg font-semibold">Review</h2>
-      <p className="text-sm text-zinc-600">Analysing… usually 10–20 seconds.</p>
+      <p className="text-sm text-zinc-600">Analysing…</p>
       {[0, 1, 2, 3].map((i) => (
         <div
           key={i}

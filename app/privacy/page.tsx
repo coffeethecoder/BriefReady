@@ -14,13 +14,9 @@ export default function Privacy() {
           never written to logs. Logs record only timing, status and item counts.
         </li>
         <li>
-          To find vague wording and missing decisions, the server sends the request text to an AI
-          model (Anthropic&apos;s Claude, through the Anthropic API) as data to analyse. Every
-          confirmed or unclear point must quote your request exactly, or it is discarded. See{" "}
-          <a className="underline" href="https://www.anthropic.com/legal/commercial-terms">
-            Anthropic&apos;s commercial terms
-          </a>{" "}
-          for how API data is handled.
+          The review is made by BriefReady&apos;s own rules (word lists, date and amount patterns,
+          and checklists per project type). The text is not sent to any AI model or other third
+          party. Every confirmed or unclear point quotes your request exactly.
         </li>
         <li>
           Turn on <strong>Mask contact details</strong> to replace emails and phone numbers with
