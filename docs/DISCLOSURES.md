@@ -7,7 +7,7 @@
 ## AI assistance
 
 - **Claude Code** (Anthropic, model Claude Opus 5.5) is used as a coding assistant throughout the build: scaffolding, writing code and tests, and docs. Commits it helped write carry a `Co-Authored-By: Claude` trailer. All work is reviewed and directed by the participant.
-- **No AI model in the product.** The app uses no paid or hosted AI API: every review item comes from BriefReady's own rules (lexicon, regexes, chrono-node dates, per-type checklists). The pipeline keeps a `propose` hook so a model could be added later; any model output would still have to pass the quote verifier.
+- **Product model (optional, free only).** By default every review item comes from BriefReady's own rules (lexicon, regexes, chrono-node dates, per-type checklists). If `LLM_API_KEY` and `LLM_MODEL` are set, the server also sends the request text to a free model on an OpenAI-compatible API (Google Gemini's free tier or a free OpenRouter model) through plain `fetch`, with no SDK. No paid API is used. Every model item must quote the request exactly (quote verifier) or it is dropped; if the model fails, the rules-only result is shown with a banner.
 
 ## Libraries
 
