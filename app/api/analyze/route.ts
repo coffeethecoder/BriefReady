@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { modelFromEnv } from "@/lib/llm/client";
 import { analyze } from "@/lib/pipeline";
 import { log } from "@/lib/server/log";
 import { checkRateLimit } from "@/lib/server/rateLimit";
@@ -43,7 +44,7 @@ export async function POST(request: Request) {
       mask: parsed.data.mask,
       projectTypeOverride: parsed.data.projectTypeOverride,
       maxChars: MAX_INPUT_CHARS,
-      propose: null, // no model: the user chose rules-only (no paid API), see DECISIONS.md
+      propose: modelFromEnv(), // null unless a free model key is configured → rules-only
     });
     if (!out.ok) {
       log({ route, status: 400, errorCode: out.error });

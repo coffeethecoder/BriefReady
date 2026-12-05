@@ -10,6 +10,7 @@ Built solo for CodeAstra India 2026, Round 2. Full spec: [`BRIEFREADY_SPEC.md`](
 
 ```bash
 npm install
+cp .env.example .env.local   # optional: add a free Gemini/OpenRouter key
 npm run dev                  # http://localhost:3000
 ```
 

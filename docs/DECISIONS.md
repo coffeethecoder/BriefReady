@@ -57,3 +57,12 @@ Dated log of technical decisions, places where the spec was silent, and prompt/l
 - **Banner wording.** The rules-only banner said "the AI step was unavailable", which would be wrong on every run. It now says the result is rules-based and that requirements phrased in other ways may be missed. Privacy page updated: the text goes to no AI model or third party.
 - **Found before the change, for the record:** Claude Sonnet 5.5 rejects the spec's forced `tool_choice` and `temperature: 0` with a 400; structured outputs (`output_config.format`) would replace both if a Claude model is added later.
 - **Env vars removed:** `ANTHROPIC_API_KEY`, `MODEL`, `LLM_TIMEOUT_MS`, `FORCE_RULES_ONLY`.
+
+### Optional free-model adapter (user decision, 2026-12-05)
+
+- **Free model, plugged into the kept `propose` hook.** The participant may add a free Gemini key or a free OpenRouter model, so `lib/llm/client.ts` talks to any OpenAI-compatible `/chat/completions` endpoint with `fetch` (no SDK, no new dependency). It is off unless `LLM_API_KEY` and `LLM_MODEL` are set; `LLM_BASE_URL` defaults to OpenRouter, and Gemini uses `https://generativelanguage.googleapis.com/v1beta/openai`.
+- **JSON in the reply instead of a forced tool call.** Free models and the two providers differ in tool and `response_format` support, so the prompt asks for one JSON object (the §7.3.1 prompt with its last line changed, and the §7.3.2 shape written inline). The parser takes the text from the first `{` to the last `}`, so code fences are tolerated.
+- **Bad items dropped, not the whole reply.** §7.3.2 post-checks are applied per item: an item with an unknown category, no quote (confirmed/unclear) or no reason (unclear/missing) is dropped; a missing item's quote is forced to null; an unknown decision key becomes `other`; statements are cut to 140 characters. Only a reply with no JSON object or no items array counts as invalid (one retry if ≥ 6 s remain, then rules-only).
+- **Banner covers both cases:** "the AI step was off or unavailable".
+- **Privacy page** names the free providers and warns that free tiers may keep submitted text; masking is recommended.
+- **Not measured yet.** No key is configured, so the eval (2.7) runs rules-only; full-mode numbers come when a key is added.

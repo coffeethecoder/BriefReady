@@ -227,8 +227,9 @@ export function App() {
             </Banner>
             {result.mode === "rules_only" && (
               <Banner icon={<TriangleAlert aria-hidden className="size-4 shrink-0" />} tone="warn">
-                Rules-based result: built-in checks found vague words, dates, amounts and missing
-                decisions. No AI model is used, so requirements phrased in other ways may be missed.
+                Rules-based result: the AI step was off or unavailable, so only vague words, dates,
+                amounts and missing decisions were checked. Requirements phrased in other ways may
+                be missed.
               </Banner>
             )}
           </div>

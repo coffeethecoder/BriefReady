@@ -15,8 +15,11 @@ export default function Privacy() {
         </li>
         <li>
           The review is made by BriefReady&apos;s own rules (word lists, date and amount patterns,
-          and checklists per project type). The text is not sent to any AI model or other third
-          party. Every confirmed or unclear point quotes your request exactly.
+          and checklists per project type). If the optional AI step is switched on for this site,
+          the text is also sent, as data to analyse, to a free AI model (Google Gemini, or a model
+          on OpenRouter). Free tiers of these services may keep submitted text and use it to improve
+          their products, so use <strong>Mask contact details</strong> for anything personal. Every
+          confirmed or unclear point must quote your request exactly, or it is discarded.
         </li>
         <li>
           Turn on <strong>Mask contact details</strong> to replace emails and phone numbers with
