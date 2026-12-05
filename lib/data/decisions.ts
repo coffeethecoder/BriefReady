@@ -1,0 +1,167 @@
+import type { BriefSectionId, Category, Decision, Priority, ProjectType } from "@/lib/types";
+
+const SECTION: Record<Category, BriefSectionId> = {
+  deliverables: "deliverables",
+  features: "features",
+  content: "content",
+  dates: "timeline",
+  budget: "budget",
+  responsibilities: "responsibilities",
+  constraints: "constraints",
+  acceptance: "acceptance",
+};
+
+const P: Record<"B" | "Q" | "N", Priority> = { B: "blocking", Q: "quality", N: "nice" };
+
+type Row = [
+  key: string,
+  label: string,
+  category: Category,
+  priority: keyof typeof P,
+  appliesTo: ProjectType[] | "all",
+  reason: string,
+  hints: string[],
+];
+
+// Spec §11. Keys shared by several project types are listed once with all of them in appliesTo.
+// Reasons for type-specific decisions and most hints are not in the spec; see docs/DECISIONS.md.
+// prettier-ignore
+const ROWS: Row[] = [
+  // Common
+  ["deadline_date", "Deadline (exact date)", "dates", "B", "all",
+    "Timeline and price depend on it.",
+    ["by", "before", "deadline", "launch", "date", "asap", "urgent"]],
+  ["deadline_meaning", "What the deadline is for (launch, first draft, final files)", "dates", "Q", "all",
+    '"Done by" can mean different milestones.',
+    ["launch", "go live", "first draft", "final files", "delivery"]],
+  ["budget", "Budget", "budget", "B", "all",
+    "Scope must fit the budget.",
+    ["budget", "₹", "rs", "inr", "$", "price", "cost", "k"]],
+  ["revision_rounds", "Number of revision rounds", "acceptance", "Q", "all",
+    "Unlimited revisions are a common source of disputes.",
+    ["revision", "revisions", "changes", "rounds", "iterations"]],
+  ["sign_off", "Who approves the final work", "acceptance", "B", "all",
+    "Someone must be able to say it is done.",
+    ["approve", "approval", "sign off", "sign-off", "final say"]],
+  ["acceptance_criteria", "What counts as done", "acceptance", "B", "all",
+    "Without it, the project never clearly ends.",
+    ["done", "complete when", "acceptance", "handover", "hand over"]],
+  ["content_owner", "Who provides text and images", "content", "B", "all",
+    "Content delays are the most common blocker.",
+    ["content", "text", "photos", "images", "pictures", "copy", "i'll send", "we'll send", "write"]],
+
+  // website (+ shared)
+  ["page_count", "Number of pages / page list", "deliverables", "B", ["website"],
+    "Scope and price depend on how many pages there are.",
+    ["page", "pages", "home", "about", "contact", "menu"]],
+  ["core_features", "Core features (forms, booking, payments, login, user flows…)", "features", "B", ["website", "mobile_app"],
+    "Features drive most of the effort and cost.",
+    ["feature", "features", "form", "booking", "book", "payment", "pay", "login", "ordering", "order", "track", "blog", "cart", "checkout"]],
+  ["style_reference", "Style references or example designs", "constraints", "Q", ["website", "branding_design"],
+    "Style words mean different things to different people.",
+    ["like", "similar", "reference", "example", "inspired", "style", "look"]],
+  ["brand_assets", "Logo, colours, fonts available", "content", "Q", ["website"],
+    "Design can't start without knowing what brand material exists.",
+    ["logo", "colours", "colors", "brand", "fonts", "branding"]],
+  ["cms_needed", "Will the client edit content later (CMS)?", "features", "Q", ["website"],
+    "A self-editable site needs a different build.",
+    ["cms", "wordpress", "edit", "update", "admin", "manage content"]],
+  ["hosting_domain", "Hosting and domain — who buys and owns them", "responsibilities", "B", ["website"],
+    "Ownership of the domain and hosting must be clear before launch.",
+    ["hosting", "domain", "server", "host", ".com", ".in"]],
+  ["devices", "Devices and browsers to support", "constraints", "N", ["website"],
+    "Testing effort depends on the devices covered.",
+    ["mobile", "desktop", "tablet", "browser", "responsive", "phone"]],
+  ["languages", "Languages", "constraints", "N", ["website"],
+    "Each extra language adds content and testing work.",
+    ["language", "languages", "english", "hindi", "marathi", "bilingual", "multilingual"]],
+  ["seo_scope", "SEO work included or not", "features", "N", ["website"],
+    "SEO can be a small setup task or ongoing work.",
+    ["seo", "google", "search", "ranking"]],
+  ["maintenance", "Support after launch", "responsibilities", "Q", ["website", "mobile_app"],
+    "Support after launch is often assumed but never agreed.",
+    ["maintenance", "maintain", "support", "after launch", "updates", "amc"]],
+
+  // mobile_app
+  ["platforms", "Platforms (Android, iOS, both)", "deliverables", "B", ["mobile_app"],
+    "Building for both platforms can double the work.",
+    ["android", "ios", "iphone", "play store", "app store", "both"]],
+  ["user_accounts", "User accounts and login", "features", "Q", ["mobile_app"],
+    "Accounts affect security, data storage and effort.",
+    ["login", "sign up", "signup", "account", "accounts", "register", "otp"]],
+  ["backend_data", "Backend, admin panel and data storage", "deliverables", "B", ["mobile_app"],
+    "Most apps need a backend, which is often a hidden cost.",
+    ["backend", "admin", "dashboard", "database", "server", "panel"]],
+  ["payments", "Payments (provider, who holds the account)", "features", "Q", ["mobile_app"],
+    "The payment provider and account owner must be decided.",
+    ["payment", "payments", "pay", "razorpay", "stripe", "upi", "paytm"]],
+  ["design_assets", "Designs provided or to be created", "content", "Q", ["mobile_app"],
+    "Design work is a large part of the effort.",
+    ["design", "designs", "figma", "mockup", "mockups", "ui", "screens"]],
+  ["store_publishing", "App store publishing and whose developer account", "responsibilities", "B", ["mobile_app"],
+    "The app should be published under an account the client owns.",
+    ["publish", "play store", "app store", "developer account", "upload"]],
+
+  // branding_design
+  ["design_deliverables", "Exact items (logo, colours, fonts, cards…)", "deliverables", "B", ["branding_design"],
+    "The list of items sets the scope.",
+    ["logo", "card", "cards", "brochure", "poster", "flyer", "packaging", "colours", "fonts", "guidelines"]],
+  ["concept_count", "Number of initial concepts", "deliverables", "Q", ["branding_design"],
+    "More concepts mean more design time.",
+    ["concept", "concepts", "option", "options", "variations", "versions"]],
+  ["file_formats", "Final file formats", "deliverables", "Q", ["branding_design"],
+    "Print and web need different files.",
+    ["png", "jpg", "svg", "pdf", "ai", "eps", "vector", "format", "formats", "source files"]],
+  ["usage_context", "Where it will be used (print, web, signage)", "constraints", "Q", ["branding_design"],
+    "Where a design is used changes how it is made.",
+    ["print", "web", "signage", "social", "website", "packaging", "billboard"]],
+  ["existing_assets", "Existing brand assets", "content", "N", ["branding_design"],
+    "Existing assets may need to be kept or matched.",
+    ["existing", "current logo", "already have", "old logo"]],
+  ["rights_ownership", "Ownership / rights transfer of final files", "responsibilities", "Q", ["branding_design"],
+    "The client needs to know they own the final work.",
+    ["rights", "ownership", "own", "copyright", "license", "licence"]],
+
+  // content_marketing
+  ["content_type", "Type of content (blogs, posts, reels, emails…)", "deliverables", "B", ["content_marketing"],
+    "Each content type needs different skills and time.",
+    ["blog", "blogs", "post", "posts", "reel", "reels", "video", "videos", "email", "newsletter", "articles", "captions"]],
+  ["content_quantity", "Quantity", "deliverables", "B", ["content_marketing"],
+    "Quantity sets the price.",
+    ["posts", "articles", "blogs", "reels", "per week", "per month", "a month", "a week"]],
+  ["content_length", "Length / word count / duration", "constraints", "Q", ["content_marketing"],
+    "A 300-word post and a 2,000-word article are very different jobs.",
+    ["words", "word count", "length", "long", "minutes", "seconds", "duration"]],
+  ["topics_keywords", "Topics or keywords", "content", "Q", ["content_marketing"],
+    "Topics decide how much research is needed.",
+    ["topic", "topics", "keyword", "keywords", "about our", "niche"]],
+  ["tone_voice", "Tone of voice", "constraints", "Q", ["content_marketing"],
+    "Tone is the most common reason content gets rewritten.",
+    ["tone", "voice", "formal", "casual", "friendly", "funny", "playful"]],
+  ["source_material", "Who provides facts / product info", "content", "Q", ["content_marketing"],
+    "Accurate content needs facts from the client.",
+    ["we'll send", "i'll send", "brief", "product info", "details", "information"]],
+  ["channels", "Channels / platforms", "constraints", "Q", ["content_marketing"],
+    "Each channel has its own format and rules.",
+    ["instagram", "facebook", "linkedin", "twitter", "youtube", "blog", "website", "email", "x"]],
+  ["schedule", "Publishing schedule / frequency", "dates", "Q", ["content_marketing"],
+    "Frequency sets the workload over time.",
+    ["daily", "weekly", "monthly", "a week", "a month", "per week", "per month", "schedule"]],
+];
+
+export const DECISIONS: Decision[] = ROWS.map(
+  ([key, label, category, priority, appliesTo, reason, hints]) => ({
+    key,
+    label,
+    category,
+    priority: P[priority],
+    appliesTo,
+    hints,
+    briefSection: SECTION[category],
+    reason,
+  }),
+);
+
+export function decisionsFor(projectType: ProjectType): Decision[] {
+  return DECISIONS.filter((d) => d.appliesTo === "all" || d.appliesTo.includes(projectType));
+}
