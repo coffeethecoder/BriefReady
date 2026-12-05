@@ -1,13 +1,18 @@
 import { defineConfig, devices } from "@playwright/test";
 
+// Production build on its own port: closer to the deployed app, and never reuses a dev server
+// started with other env (e.g. a real API key).
+const PORT = 3100;
+
 export default defineConfig({
   testDir: "tests/e2e",
-  use: { baseURL: "http://localhost:3000" },
+  use: { baseURL: `http://localhost:${PORT}` },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: "npm run dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
-    env: { FORCE_RULES_ONLY: "true" },
+    command: `npm run build && npx next start -p ${PORT}`,
+    timeout: 180_000,
+    url: `http://localhost:${PORT}`,
+    reuseExistingServer: false,
+    env: { FORCE_RULES_ONLY: "true", RATE_LIMIT_PER_MIN: "1000" },
   },
 });

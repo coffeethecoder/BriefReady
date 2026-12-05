@@ -3,7 +3,6 @@ import { analyze } from "@/lib/pipeline";
 import { log } from "@/lib/server/log";
 import { checkRateLimit } from "@/lib/server/rateLimit";
 
-export const runtime = "nodejs";
 export const maxDuration = 30;
 
 const MAX_INPUT_CHARS = Number(process.env.MAX_INPUT_CHARS) || 10000;

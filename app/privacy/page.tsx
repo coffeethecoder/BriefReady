@@ -1,0 +1,48 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Privacy & AI use · BriefReady" };
+
+export default function Privacy() {
+  return (
+    <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-10 text-base leading-relaxed">
+      <h1 className="text-2xl font-bold">Privacy &amp; AI use</h1>
+      <h2 className="text-lg font-semibold">What happens to the text you paste</h2>
+      <ul className="list-disc space-y-1 pl-5">
+        <li>
+          The request is sent to our server only to create the review. It is not stored there and is
+          never written to logs. Logs record only timing, status and item counts.
+        </li>
+        <li>
+          To find vague wording and missing decisions, the server sends the request text to an AI
+          model (Anthropic&apos;s Claude, through the Anthropic API) as data to analyse. Every
+          confirmed or unclear point must quote your request exactly, or it is discarded. See{" "}
+          <a className="underline" href="https://www.anthropic.com/legal/commercial-terms">
+            Anthropic&apos;s commercial terms
+          </a>{" "}
+          for how API data is handled.
+        </li>
+        <li>
+          Turn on <strong>Mask contact details</strong> to replace emails and phone numbers with
+          [email] and [phone] before anything is analysed.
+        </li>
+      </ul>
+      <h2 className="text-lg font-semibold">What stays in your browser</h2>
+      <p>
+        Your current draft (request, review, edits) is saved in this browser&apos;s local storage so
+        it survives a reload. Use <strong>Clear</strong> to remove it. Nothing is sent to your
+        client or anyone else for you: you copy the brief and questions yourself.
+      </p>
+      <h2 className="text-lg font-semibold">Limits</h2>
+      <p>
+        BriefReady produces a draft. Check every item before sending it. It is not a contract and
+        not legal advice.
+      </p>
+      <p>
+        <Link className="underline" href="/">
+          ← Back to BriefReady
+        </Link>
+      </p>
+    </main>
+  );
+}

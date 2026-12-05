@@ -1,9 +1,7 @@
-import type { AnalysisResult, ProjectType, Question, ReviewItem } from "@/lib/types";
-import { buildBrief } from "./brief";
-import { gaps } from "./gaps";
+import type { AnalysisResult, ProjectType } from "@/lib/types";
+import { derive } from "./derive";
 import { prepare } from "./prepare";
 import { classifyProjectType } from "./projectType";
-import { buildQuestions, type Tone } from "./questions";
 import { runRules } from "./rules";
 import { verify, type ModelItem } from "./verify";
 
@@ -62,50 +60,5 @@ export async function analyze(text: string, opts: AnalyzeOptions = {}): Promise<
       ...derive(base, { tone: "friendly" }),
       stats: { ...stats, ms: Date.now() - started },
     },
-  };
-}
-
-type DeriveInput = Pick<
-  AnalysisResult,
-  "displayText" | "projectType" | "projectTypeSource" | "items"
-> &
-  Partial<Pick<AnalysisResult, "brief" | "checklist" | "questions">>;
-
-/**
- * §7.5–7.7, pure: reruns on the client after label edits or a project-type change.
- * User edits to brief fields, checklist entries and questions are kept.
- */
-export function derive(
-  r: DeriveInput,
-  { tone, hiddenQuestionItemIds = [] }: { tone: Tone; hiddenQuestionItemIds?: string[] },
-): Pick<
-  AnalysisResult,
-  | "displayText"
-  | "projectType"
-  | "projectTypeSource"
-  | "items"
-  | "brief"
-  | "checklist"
-  | "questions"
-> {
-  const items: ReviewItem[] = gaps(r.items, r.projectType, r.displayText);
-  const { brief, checklist } = buildBrief(
-    items,
-    r.projectType,
-    r.projectTypeSource,
-    r.brief && r.checklist ? { brief: r.brief, checklist: r.checklist } : undefined,
-  );
-  const questions: Question[] = buildQuestions(items, tone, {
-    previous: r.questions,
-    hiddenItemIds: hiddenQuestionItemIds,
-  });
-  return {
-    displayText: r.displayText,
-    projectType: r.projectType,
-    projectTypeSource: r.projectTypeSource,
-    items,
-    brief,
-    checklist,
-    questions,
   };
 }

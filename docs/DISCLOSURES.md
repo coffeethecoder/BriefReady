@@ -11,16 +11,18 @@
 
 ## Libraries
 
-| Library                                            | Licence     | Use                                 |
-| -------------------------------------------------- | ----------- | ----------------------------------- |
-| next                                               | MIT         | Framework                           |
-| react, react-dom                                   | MIT         | UI                                  |
-| tailwindcss, @tailwindcss/turbopack                | MIT         | Styling                             |
-| typescript                                         | Apache-2.0  | Language                            |
-| eslint, eslint-config-next, eslint-config-prettier | MIT         | Linting                             |
-| prettier                                           | MIT         | Formatting                          |
-| vitest                                             | MIT         | Unit tests                          |
-| @playwright/test                                   | Apache-2.0  | End-to-end tests                    |
-| chrono-node                                        | MIT         | Date parsing in the rules engine    |
-| zod                                                | MIT         | Request and model-output validation |
-| Geist font (via `next/font`)                       | SIL OFL 1.1 | Typeface                            |
+| Library                                                      | Licence     | Use                                 |
+| ------------------------------------------------------------ | ----------- | ----------------------------------- |
+| next                                                         | MIT         | Framework                           |
+| react, react-dom                                             | MIT         | UI                                  |
+| tailwindcss, @tailwindcss/turbopack                          | MIT         | Styling                             |
+| typescript                                                   | Apache-2.0  | Language                            |
+| eslint, eslint-config-next, eslint-config-prettier           | MIT         | Linting                             |
+| prettier                                                     | MIT         | Formatting                          |
+| vitest                                                       | MIT         | Unit tests                          |
+| @playwright/test                                             | Apache-2.0  | End-to-end tests                    |
+| chrono-node                                                  | MIT         | Date parsing in the rules engine    |
+| zod                                                          | MIT         | Request and model-output validation |
+| lucide-react                                                 | ISC         | Icons                               |
+| @radix-ui/react-tabs, -dropdown-menu, -dialog, -alert-dialog | MIT         | Accessible UI primitives            |
+| Geist font (via `next/font`)                                 | SIL OFL 1.1 | Typeface                            |
