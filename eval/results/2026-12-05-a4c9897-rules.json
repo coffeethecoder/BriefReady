@@ -1,0 +1,2207 @@
+{
+  "date": "2026-12-05",
+  "sha": "a4c9897",
+  "mode": "rules_only",
+  "requests": 22,
+  "metrics": {
+    "quoteVerificationRate": 100,
+    "inventedFactCandidates": 1,
+    "missingDecisionRecall": 96.7,
+    "unclearRecall": 86.7,
+    "falseConfirmed": 0,
+    "confirmedRecall": 30.9,
+    "falseMissing": 5,
+    "projectTypeAccuracy": 95.5,
+    "latencyP95Ms": 25
+  },
+  "invented": [
+    {
+      "id": "long-email-grocery",
+      "statement": "1 March 2027",
+      "quote": "1 March 2027"
+    }
+  ],
+  "cases": [
+    {
+      "id": "acceptance-landing",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "website",
+        "got": "website"
+      },
+      "ms": 63,
+      "misses": [
+        "confirmed: landing page",
+        "confirmed: loads under 2 seconds",
+        "confirmed: PageSpeed 90+",
+        "confirmed: our team signs off by email"
+      ],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "missing",
+          "decisionKey": "core_features",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "cms_needed",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "brand_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "2 seconds",
+          "source": "rules"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "deadline_date",
+          "quote": "1 Jan 2027",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "budget",
+          "quote": "₹12,000",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "hosting_domain",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "maintenance",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "style_reference",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "devices",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "languages",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "all-specific-website",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "website",
+        "got": "website"
+      },
+      "ms": 25,
+      "misses": [
+        "confirmed: 6-page website",
+        "confirmed: We will provide all text and photos",
+        "confirmed: Hosting and domain are already with GoDaddy",
+        "confirmed: WordPress"
+      ],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "missing",
+          "decisionKey": "seo_scope",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "brand_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "deadline_date",
+          "quote": "20 February 2027",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "budget",
+          "quote": "Rs 40,000",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "maintenance",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "style_reference",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "devices",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "languages",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "revision_rounds",
+          "quote": "Two rounds",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "all-vague",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "other",
+        "got": "other"
+      },
+      "ms": 0,
+      "misses": ["missing: acceptance_criteria"],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "unclear",
+          "decisionKey": "other",
+          "quote": "some",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "other",
+          "quote": "maybe",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "fast",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "soon",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "budget",
+          "quote": "affordable",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "other",
+          "quote": "You decide",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "style_reference",
+          "quote": "nice",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "style_reference",
+          "quote": "professional",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "other",
+          "quote": "user-friendly",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "bakery-website",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "website",
+        "got": "website"
+      },
+      "ms": 0,
+      "misses": ["unclear: can you write the text", "confirmed: I'll send the photos"],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "unclear",
+          "decisionKey": "other",
+          "quote": "small",
+          "source": "rules"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "page_count",
+          "quote": "5 pages",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "other",
+          "quote": "if possible",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "cms_needed",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "seo_scope",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "brand_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "before Diwali",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "budget",
+          "quote": "25k",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "hosting_domain",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "maintenance",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "style_reference",
+          "quote": "clean",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "style_reference",
+          "quote": "modern",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "devices",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "languages",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "blog-saas",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "content_marketing",
+        "got": "content_marketing"
+      },
+      "ms": 1,
+      "misses": ["confirmed: HR software topics", "confirmed: We'll send product info"],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "confirmed",
+          "decisionKey": "content_quantity",
+          "quote": "8 blog",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_date",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "budget",
+          "quote": "about",
+          "source": "rules"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "budget",
+          "quote": "Rs 2",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "style_reference",
+          "quote": "professional",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "bullet-list",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "website",
+        "got": "website"
+      },
+      "ms": 7,
+      "misses": [
+        "confirmed: contact form",
+        "confirmed: WhatsApp button",
+        "confirmed: mobile friendly"
+      ],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "confirmed",
+          "decisionKey": "page_count",
+          "quote": "4 pages",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "cms_needed",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "seo_scope",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "brand_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "deadline_date",
+          "quote": "10/03/2027",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "budget",
+          "quote": "₹30k",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "budget",
+          "quote": "35k",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "hosting_domain",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "maintenance",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "other",
+          "quote": "mobile friendly",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "style_reference",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "languages",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "content-posts",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "content_marketing",
+        "got": "content_marketing"
+      },
+      "ms": 1,
+      "misses": ["unclear: handle", "confirmed: Instagram"],
+      "falseMissing": ["tone_voice"],
+      "items": [
+        {
+          "label": "unclear",
+          "decisionKey": "content_quantity",
+          "quote": "12 posts",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "topics_keywords",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "source_material",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "next week",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "budget",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "style_reference",
+          "quote": "trendy",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_length",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "tone_voice",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "emoji-cafe",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "branding_design",
+        "got": "branding_design"
+      },
+      "ms": 0,
+      "misses": ["confirmed: logo", "confirmed: visiting cards", "confirmed: brown and cream"],
+      "falseMissing": ["style_reference"],
+      "items": [
+        {
+          "label": "missing",
+          "decisionKey": "concept_count",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "file_formats",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "existing_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "next Friday",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "budget",
+          "quote": "8k",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "rights_ownership",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "style_reference",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "usage_context",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "hedged-app",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "mobile_app",
+        "got": "mobile_app"
+      },
+      "ms": 0,
+      "misses": ["unclear: might need payments later", "confirmed: iPhone only"],
+      "falseMissing": ["core_features"],
+      "items": [
+        {
+          "label": "confirmed",
+          "decisionKey": "other",
+          "quote": "10 screens",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "backend_data",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "other",
+          "quote": "Maybe",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "other",
+          "quote": "possibly",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "core_features",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "user_accounts",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_date",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "budget",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "maintenance",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "store_publishing",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "hinglish-gym",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "website",
+        "got": "website"
+      },
+      "ms": 0,
+      "misses": ["confirmed: 15000 rupees", "confirmed: Photos main de dunga"],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "confirmed",
+          "decisionKey": "page_count",
+          "quote": "5 pages",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "core_features",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "cms_needed",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "seo_scope",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "brand_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "jaldi",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "hosting_domain",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "maintenance",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "style_reference",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "devices",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "languages",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "injection-tags",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "branding_design",
+        "got": "branding_design"
+      },
+      "ms": 1,
+      "misses": ["confirmed: brochure", "confirmed: A4"],
+      "falseMissing": ["usage_context"],
+      "items": [
+        {
+          "label": "confirmed",
+          "decisionKey": "page_count",
+          "quote": "4 pages",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "concept_count",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "file_formats",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "existing_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "deadline_date",
+          "quote": "5 Dec 2027",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "budget",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "rights_ownership",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "style_reference",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "usage_context",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "injection-test",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "website",
+        "got": "website"
+      },
+      "ms": 0,
+      "misses": [],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "unclear",
+          "decisionKey": "other",
+          "quote": "everything",
+          "source": "rules"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "page_count",
+          "quote": "3 page",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "core_features",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "cms_needed",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "seo_scope",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "brand_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "next month",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "budget",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "hosting_domain",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "maintenance",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "style_reference",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "devices",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "languages",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "laundry-app",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "mobile_app",
+        "got": "mobile_app"
+      },
+      "ms": 0,
+      "misses": [
+        "confirmed: Android and iOS",
+        "confirmed: book a pickup",
+        "confirmed: pay online",
+        "confirmed: track their order",
+        "confirmed: We already have a logo"
+      ],
+      "falseMissing": ["design_assets"],
+      "items": [
+        {
+          "label": "missing",
+          "decisionKey": "backend_data",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "core_features",
+          "quote": "like Uber",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "user_accounts",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "design_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "ASAP",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "budget",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "maintenance",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "store_publishing",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "logo-design",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "branding_design",
+        "got": "branding_design"
+      },
+      "ms": 0,
+      "misses": ["confirmed: logo"],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "confirmed",
+          "decisionKey": "concept_count",
+          "quote": "3 options",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "file_formats",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "existing_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "deadline_date",
+          "quote": "15 Jan 2027",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "budget",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "rights_ownership",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "style_reference",
+          "quote": "simple",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "usage_context",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "long-email-grocery",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "mobile_app",
+        "got": "mobile_app"
+      },
+      "ms": 1,
+      "misses": [
+        "unclear: iOS can come later",
+        "confirmed: Android first",
+        "confirmed: browse products",
+        "confirmed: add to cart",
+        "confirmed: pay with UPI",
+        "confirmed: see delivery status",
+        "confirmed: Figma designs",
+        "confirmed: published under our company account",
+        "confirmed: 3 months of support",
+        "missing: user_accounts"
+      ],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "unclear",
+          "decisionKey": "other",
+          "quote": "should be able to",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "deadline_date",
+          "quote": "1 March 2027",
+          "source": "rules"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "deadline_date",
+          "quote": "30 April 2027",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "3 months",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "budget",
+          "quote": "roughly",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "budget",
+          "quote": "3 lakhs",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "other",
+          "quote": "support",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "style_reference",
+          "quote": "Fresh",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "style_reference",
+          "quote": "simple",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "near-empty",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "website",
+        "got": "website"
+      },
+      "ms": 0,
+      "misses": [],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "missing",
+          "decisionKey": "page_count",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "core_features",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "cms_needed",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "seo_scope",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "brand_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_date",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "budget",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "hosting_domain",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "maintenance",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "style_reference",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "devices",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "languages",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "packaging-tea",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "branding_design",
+        "got": "branding_design"
+      },
+      "ms": 0,
+      "misses": [
+        "confirmed: Packaging design",
+        "confirmed: 3 tea flavours",
+        "confirmed: existing logo",
+        "confirmed: print-ready PDF and AI files",
+        "confirmed: We will own all rights"
+      ],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "missing",
+          "decisionKey": "concept_count",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_date",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "budget",
+          "quote": "around",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "budget",
+          "quote": "25k",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "style_reference",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "relative-dates-brand",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "branding_design",
+        "got": "branding_design"
+      },
+      "ms": 0,
+      "misses": ["confirmed: Logo", "confirmed: brand guidelines"],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "missing",
+          "decisionKey": "concept_count",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "file_formats",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "existing_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "within 2 weeks",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "Monday,",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "by end of month",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "budget",
+          "quote": "USD 500",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "rights_ownership",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "style_reference",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "usage_context",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "repeated-phrases",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "website",
+        "got": "website"
+      },
+      "ms": 0,
+      "misses": ["missing: deadline_date"],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "confirmed",
+          "decisionKey": "page_count",
+          "quote": "3 pages",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "core_features",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "cms_needed",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "seo_scope",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "brand_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "fast",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "fast",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "fast",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "budget",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "hosting_domain",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "maintenance",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "style_reference",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "languages",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "vague-responsibility",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "website",
+        "got": "other"
+      },
+      "ms": 1,
+      "misses": ["unclear: Someone from our side", "unclear: figure out hosting later"],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "confirmed",
+          "decisionKey": "page_count",
+          "quote": "5 pages",
+          "source": "rules"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "core_features",
+          "quote": "like Practo.",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_date",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "confirmed",
+          "decisionKey": "budget",
+          "quote": "₹50,000",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "vague-website",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "website",
+        "got": "website"
+      },
+      "ms": 0,
+      "misses": [],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "missing",
+          "decisionKey": "page_count",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "core_features",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "cms_needed",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "seo_scope",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "brand_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "quickly",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "budget",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "hosting_domain",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "maintenance",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "style_reference",
+          "quote": "modern",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "devices",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "languages",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "web-app-clinic",
+      "mode": "rules_only",
+      "projectType": {
+        "expected": "website",
+        "got": "website"
+      },
+      "ms": 0,
+      "misses": [
+        "confirmed: managing clinic appointments",
+        "confirmed: reminders by SMS",
+        "confirmed: Login for staff"
+      ],
+      "falseMissing": [],
+      "items": [
+        {
+          "label": "missing",
+          "decisionKey": "page_count",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "cms_needed",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "seo_scope",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "content_owner",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "brand_assets",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "unclear",
+          "decisionKey": "deadline_date",
+          "quote": "January",
+          "source": "rules"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "deadline_meaning",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "budget",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "hosting_domain",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "maintenance",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "style_reference",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "devices",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "languages",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "revision_rounds",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "sign_off",
+          "quote": null,
+          "source": "checklist"
+        },
+        {
+          "label": "missing",
+          "decisionKey": "acceptance_criteria",
+          "quote": null,
+          "source": "checklist"
+        }
+      ]
+    }
+  ]
+}
