@@ -1,0 +1,30 @@
+{
+  "id": "web-app-clinic",
+  "source": "synthetic",
+  "consent": true,
+  "text": "We want a web app for managing clinic appointments: doctors, patients, reminders by SMS. Login for staff. Start in January.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "managing clinic appointments"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "reminders by SMS"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "Login for staff"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "Start in January"
+      }
+    ],
+    "missing": ["budget", "hosting_domain", "sign_off", "content_owner"]
+  }
+}

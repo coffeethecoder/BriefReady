@@ -66,3 +66,12 @@ Dated log of technical decisions, places where the spec was silent, and prompt/l
 - **Banner covers both cases:** "the AI step was off or unavailable".
 - **Privacy page** names the free providers and warns that free tiers may keep submitted text; masking is recommended.
 - **Not measured yet.** No key is configured, so the eval (2.7) runs rules-only; full-mode numbers come when a key is added.
+
+### Task 2.7: test set and eval
+
+- **All 22 requests are synthetic or spec samples.** No real client requests were collected for Round 2 (that needs consent; planned for Round 3). Gold labels were written by hand from each request, not from BriefReady's output.
+- **Gold differs from §18 in two places.** §18 lists `deadline_date` as missing for vague-website ("quickly") and `tone_voice` as missing for content-posts ("trendy"). A decision that is mentioned vaguely is _unclear_, not missing, so the gold marks those as unclear.
+- **Matching rules.** A gold unclear/confirmed entry is found when an item with that label overlaps the gold quote's position (decision key not required, since rules often use `other`). Missing recall matches by decision key. Extra metrics: confirmed recall, "false missing" (a decision marked missing although the gold says it is stated) and project-type accuracy.
+- **Runs inside Vitest** (`eval/vitest.config.mts`) to reuse the `@/` alias without adding a TypeScript runner. Fixed reference date 2026-12-05 so relative dates are stable.
+- **Invented-fact review (baseline):** the one candidate, "1 March 2027" in long-email-grocery, is in the request (the Figma hand-off date); it is just not in the gold. 0 invented facts after review.
+- **Known gaps from the baseline:** confirmed recall is 30.9%, because rules alone cannot recognise features, responsibilities or file formats; this is what the optional model step is for. Hinglish ("jaldi") is not in the lexicon. "signs off" is not a sign-off hint.

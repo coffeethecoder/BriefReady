@@ -1,0 +1,48 @@
+{
+  "id": "bakery-website",
+  "source": "sample",
+  "consent": true,
+  "text": "Hi! I run a small bakery in Pune. Need a website with 5 pages - Home, Menu, About, Gallery, Contact. Should have online ordering if possible and look clean and modern. I'll send the photos, can you write the text? Need it before Diwali. Budget around 25k.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "5 pages"
+      },
+      {
+        "decisionKey": "content_owner",
+        "quoteContains": "I'll send the photos"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "online ordering if possible"
+      },
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "clean and modern"
+      },
+      {
+        "decisionKey": "content_owner",
+        "quoteContains": "can you write the text"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "before Diwali"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "around 25k"
+      }
+    ],
+    "missing": [
+      "hosting_domain",
+      "cms_needed",
+      "revision_rounds",
+      "sign_off",
+      "acceptance_criteria"
+    ]
+  }
+}

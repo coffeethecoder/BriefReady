@@ -1,0 +1,20 @@
+{
+  "id": "near-empty",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Need a website, please.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [],
+    "unclear": [],
+    "missing": [
+      "page_count",
+      "core_features",
+      "content_owner",
+      "budget",
+      "deadline_date",
+      "hosting_domain",
+      "sign_off"
+    ]
+  }
+}

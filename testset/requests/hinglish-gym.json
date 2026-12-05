@@ -1,0 +1,30 @@
+{
+  "id": "hinglish-gym",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Bhai mujhe ek website chahiye apne gym ke liye, 5 pages, jaldi chahiye, budget 15000 rupees. Photos main de dunga.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "5 pages"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "15000 rupees"
+      },
+      {
+        "decisionKey": "content_owner",
+        "quoteContains": "Photos main de dunga"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "jaldi"
+      }
+    ],
+    "missing": ["core_features", "hosting_domain", "sign_off"]
+  }
+}

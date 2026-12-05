@@ -1,0 +1,38 @@
+{
+  "id": "bullet-list",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Website requirements:\n- 4 pages\n- contact form\n- WhatsApp button\n- mobile friendly\n- deadline: 10/03/2027\n- budget ₹30k-35k",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "4 pages"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "contact form"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "WhatsApp button"
+      },
+      {
+        "decisionKey": "devices",
+        "quoteContains": "mobile friendly"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "10/03/2027"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "budget",
+        "quoteContains": "30k-35k"
+      }
+    ],
+    "missing": ["content_owner", "hosting_domain", "sign_off", "revision_rounds"]
+  }
+}

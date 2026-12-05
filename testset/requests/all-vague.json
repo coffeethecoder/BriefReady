@@ -1,0 +1,45 @@
+{
+  "id": "all-vague",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Want something nice and professional, user-friendly, fast, maybe with some animations, affordable, done soon. You decide the rest.",
+  "projectType": "other",
+  "gold": {
+    "confirmed": [],
+    "unclear": [
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "nice"
+      },
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "professional"
+      },
+      {
+        "decisionKey": "other",
+        "quoteContains": "user-friendly"
+      },
+      {
+        "decisionKey": "other",
+        "quoteContains": "fast"
+      },
+      {
+        "decisionKey": "other",
+        "quoteContains": "maybe"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "affordable"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "soon"
+      },
+      {
+        "decisionKey": "other",
+        "quoteContains": "You decide the rest"
+      }
+    ],
+    "missing": ["content_owner", "revision_rounds", "sign_off", "acceptance_criteria"]
+  }
+}

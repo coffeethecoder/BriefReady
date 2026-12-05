@@ -1,0 +1,30 @@
+{
+  "id": "logo-design",
+  "source": "sample",
+  "consent": true,
+  "text": "Need a logo for my startup GreenLeaf. Something simple. 3 options please. Final files by 15 Jan 2027.",
+  "projectType": "branding_design",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "design_deliverables",
+        "quoteContains": "logo"
+      },
+      {
+        "decisionKey": "concept_count",
+        "quoteContains": "3 options"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "15 Jan 2027"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "Something simple"
+      }
+    ],
+    "missing": ["file_formats", "usage_context", "budget", "revision_rounds", "rights_ownership"]
+  }
+}

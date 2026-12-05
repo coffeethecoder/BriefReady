@@ -1,0 +1,26 @@
+{
+  "id": "repeated-phrases",
+  "source": "synthetic",
+  "consent": true,
+  "text": "We need a website. The website should be fast. Really fast. The website should also be fast on mobile. 3 pages.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "3 pages"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "other",
+        "quoteContains": "Really fast"
+      },
+      {
+        "decisionKey": "devices",
+        "quoteContains": "fast on mobile"
+      }
+    ],
+    "missing": ["content_owner", "budget", "deadline_date", "hosting_domain", "sign_off"]
+  }
+}

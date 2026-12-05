@@ -1,0 +1,42 @@
+{
+  "id": "laundry-app",
+  "source": "sample",
+  "consent": true,
+  "text": "We need an app like Uber for our laundry service. Android and iOS. Customers should book a pickup, pay online and track their order. Launch ASAP. We already have a logo.",
+  "projectType": "mobile_app",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "Android and iOS"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "book a pickup"
+      },
+      {
+        "decisionKey": "payments",
+        "quoteContains": "pay online"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "track their order"
+      },
+      {
+        "decisionKey": "design_assets",
+        "quoteContains": "We already have a logo"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "like Uber"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "ASAP"
+      }
+    ],
+    "missing": ["backend_data", "store_publishing", "budget", "sign_off"]
+  }
+}

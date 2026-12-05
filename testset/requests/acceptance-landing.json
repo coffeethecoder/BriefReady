@@ -1,0 +1,37 @@
+{
+  "id": "acceptance-landing",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Need a landing page. Done means: loads under 2 seconds on 4G, passes Google PageSpeed 90+, and our team signs off by email. Budget ₹12,000. Deadline 1 Jan 2027.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "landing page"
+      },
+      {
+        "decisionKey": "acceptance_criteria",
+        "quoteContains": "loads under 2 seconds"
+      },
+      {
+        "decisionKey": "acceptance_criteria",
+        "quoteContains": "PageSpeed 90+"
+      },
+      {
+        "decisionKey": "sign_off",
+        "quoteContains": "our team signs off by email"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹12,000"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "1 Jan 2027"
+      }
+    ],
+    "unclear": [],
+    "missing": ["content_owner", "hosting_domain"]
+  }
+}
