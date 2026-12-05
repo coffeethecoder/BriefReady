@@ -1,0 +1,41 @@
+{
+  "id": "all-specific-website",
+  "source": "synthetic",
+  "consent": true,
+  "text": "We need a 6-page website for Sharma Dental Clinic: Home, Services, Team, Gallery, Blog, Contact. Budget is Rs 40,000 fixed. Deadline 20 February 2027. We will provide all text and photos. Hosting and domain are already with GoDaddy. Two rounds of revisions included. WordPress so we can edit it ourselves.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "6-page website"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "Rs 40,000"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "20 February 2027"
+      },
+      {
+        "decisionKey": "content_owner",
+        "quoteContains": "We will provide all text and photos"
+      },
+      {
+        "decisionKey": "hosting_domain",
+        "quoteContains": "Hosting and domain are already with GoDaddy"
+      },
+      {
+        "decisionKey": "revision_rounds",
+        "quoteContains": "Two rounds of revisions"
+      },
+      {
+        "decisionKey": "cms_needed",
+        "quoteContains": "WordPress"
+      }
+    ],
+    "unclear": [],
+    "missing": ["sign_off", "acceptance_criteria"]
+  }
+}

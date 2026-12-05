@@ -1,0 +1,30 @@
+{
+  "id": "hedged-app",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Maybe 10 screens, possibly with dark mode, we might need payments later. App for iPhone only.",
+  "projectType": "mobile_app",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "iPhone only"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "other",
+        "quoteContains": "Maybe 10 screens"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "possibly with dark mode"
+      },
+      {
+        "decisionKey": "payments",
+        "quoteContains": "might need payments later"
+      }
+    ],
+    "missing": ["budget", "deadline_date", "backend_data", "store_publishing", "sign_off"]
+  }
+}

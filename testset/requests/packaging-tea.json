@@ -1,0 +1,38 @@
+{
+  "id": "packaging-tea",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Packaging design for 3 tea flavours, matching our existing logo. Need print-ready PDF and AI files. We will own all rights. Budget around 20-25k, flexible.",
+  "projectType": "branding_design",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "design_deliverables",
+        "quoteContains": "Packaging design"
+      },
+      {
+        "decisionKey": "other",
+        "quoteContains": "3 tea flavours"
+      },
+      {
+        "decisionKey": "existing_assets",
+        "quoteContains": "existing logo"
+      },
+      {
+        "decisionKey": "file_formats",
+        "quoteContains": "print-ready PDF and AI files"
+      },
+      {
+        "decisionKey": "rights_ownership",
+        "quoteContains": "We will own all rights"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "budget",
+        "quoteContains": "around 20-25k"
+      }
+    ],
+    "missing": ["deadline_date", "revision_rounds", "concept_count"]
+  }
+}

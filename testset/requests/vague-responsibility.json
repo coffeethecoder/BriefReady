@@ -1,0 +1,34 @@
+{
+  "id": "vague-responsibility",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Someone from our side will give the content. The site should have a booking system like Practo. We'll figure out hosting later. 5 pages, ₹50,000.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "5 pages"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹50,000"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "content_owner",
+        "quoteContains": "Someone from our side"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "like Practo"
+      },
+      {
+        "decisionKey": "hosting_domain",
+        "quoteContains": "figure out hosting later"
+      }
+    ],
+    "missing": ["deadline_date", "sign_off", "acceptance_criteria"]
+  }
+}

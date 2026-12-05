@@ -1,0 +1,38 @@
+{
+  "id": "blog-saas",
+  "source": "synthetic",
+  "consent": true,
+  "text": "We need 8 blog articles per month for our SaaS, each about 1500 words, on HR software topics. Tone should be professional but friendly. We'll send product info. Rs 2 per word.",
+  "projectType": "content_marketing",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "content_quantity",
+        "quoteContains": "8 blog articles per month"
+      },
+      {
+        "decisionKey": "topics_keywords",
+        "quoteContains": "HR software topics"
+      },
+      {
+        "decisionKey": "source_material",
+        "quoteContains": "We'll send product info"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "Rs 2 per word"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "content_length",
+        "quoteContains": "about 1500 words"
+      },
+      {
+        "decisionKey": "tone_voice",
+        "quoteContains": "professional but friendly"
+      }
+    ],
+    "missing": ["deadline_date", "revision_rounds", "sign_off"]
+  }
+}

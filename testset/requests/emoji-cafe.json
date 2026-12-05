@@ -1,0 +1,34 @@
+{
+  "id": "emoji-cafe",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Hey 👋 need a logo + visiting cards for my café ☕ called Brew Bros. Colours: brown and cream 🤎. Budget 8k. Need by next Friday 🙏",
+  "projectType": "branding_design",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "design_deliverables",
+        "quoteContains": "logo"
+      },
+      {
+        "decisionKey": "design_deliverables",
+        "quoteContains": "visiting cards"
+      },
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "brown and cream"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "budget",
+        "quoteContains": "8k"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "next Friday"
+      }
+    ],
+    "missing": ["concept_count", "file_formats", "revision_rounds", "rights_ownership"]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "vague-website",
+  "source": "sample",
+  "consent": true,
+  "text": "Build a modern website quickly.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [],
+    "unclear": [
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "modern"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "quickly"
+      }
+    ],
+    "missing": [
+      "page_count",
+      "core_features",
+      "content_owner",
+      "budget",
+      "hosting_domain",
+      "sign_off",
+      "acceptance_criteria"
+    ]
+  }
+}

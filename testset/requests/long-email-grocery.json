@@ -1,0 +1,62 @@
+{
+  "id": "long-email-grocery",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Hello team,\n\nWe are Fresh Basket, a grocery delivery startup in Ahmedabad. We want a mobile app for Android first; iOS can come later. Customers should be able to browse products, add to cart, pay with UPI and see delivery status. We also need a simple admin panel to add products.\n\nOur designer will share Figma designs by 1 March 2027. We'd like the app live on the Play Store by 30 April 2027, published under our company account.\n\nBudget is flexible, roughly 2-3 lakhs. Please include 3 months of support after launch.\n\nThanks,\nRohan",
+  "projectType": "mobile_app",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "Android first"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "browse products"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "add to cart"
+      },
+      {
+        "decisionKey": "payments",
+        "quoteContains": "pay with UPI"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "see delivery status"
+      },
+      {
+        "decisionKey": "design_assets",
+        "quoteContains": "Figma designs"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "30 April 2027"
+      },
+      {
+        "decisionKey": "store_publishing",
+        "quoteContains": "published under our company account"
+      },
+      {
+        "decisionKey": "maintenance",
+        "quoteContains": "3 months of support"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "iOS can come later"
+      },
+      {
+        "decisionKey": "backend_data",
+        "quoteContains": "simple admin panel"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "roughly 2-3 lakhs"
+      }
+    ],
+    "missing": ["user_accounts", "sign_off", "acceptance_criteria", "revision_rounds"]
+  }
+}

@@ -10,7 +10,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "format": "prettier --write .",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "eval": "vitest run --config eval/vitest.config.mts"
   },
   "dependencies": {
     "@radix-ui/react-alert-dialog": "^1.2.2",

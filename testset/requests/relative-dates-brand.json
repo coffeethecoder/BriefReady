@@ -1,0 +1,38 @@
+{
+  "id": "relative-dates-brand",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Logo and brand guidelines needed within 2 weeks, first drafts by Monday, final by end of month. Budget USD 500.",
+  "projectType": "branding_design",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "design_deliverables",
+        "quoteContains": "Logo"
+      },
+      {
+        "decisionKey": "design_deliverables",
+        "quoteContains": "brand guidelines"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "USD 500"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "within 2 weeks"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "by Monday"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "end of month"
+      }
+    ],
+    "missing": ["concept_count", "file_formats", "revision_rounds", "rights_ownership"]
+  }
+}

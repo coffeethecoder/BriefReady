@@ -1,0 +1,34 @@
+{
+  "id": "content-posts",
+  "source": "sample",
+  "consent": true,
+  "text": "Looking for someone to handle our Instagram. Around 12 posts a month, trendy captions, start from next week.",
+  "projectType": "content_marketing",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "channels",
+        "quoteContains": "Instagram"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "content_quantity",
+        "quoteContains": "Around 12 posts a month"
+      },
+      {
+        "decisionKey": "tone_voice",
+        "quoteContains": "trendy"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "next week"
+      },
+      {
+        "decisionKey": "other",
+        "quoteContains": "handle"
+      }
+    ],
+    "missing": ["source_material", "budget", "sign_off", "revision_rounds"]
+  }
+}
