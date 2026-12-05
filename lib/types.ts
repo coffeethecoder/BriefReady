@@ -13,6 +13,25 @@ export type Category =
 export type ProjectType =
   "website" | "mobile_app" | "branding_design" | "content_marketing" | "other";
 
+export const CATEGORIES: Category[] = [
+  "deliverables",
+  "features",
+  "content",
+  "dates",
+  "budget",
+  "responsibilities",
+  "constraints",
+  "acceptance",
+];
+
+export const PROJECT_TYPE_LABELS: Record<ProjectType, string> = {
+  website: "Website",
+  mobile_app: "Mobile app",
+  branding_design: "Branding / design",
+  content_marketing: "Content marketing",
+  other: "Other",
+};
+
 export type ItemSource = "model" | "rules" | "checklist" | "user";
 export type Priority = "blocking" | "quality" | "nice";
 
@@ -31,6 +50,7 @@ export interface ReviewItem {
   reason: string | null; // required for unclear & missing
   decisionKey: string; // from decisions.ts, or 'other'
   vagueTerms: string[]; // lexicon terms found inside the quote
+  questionKey?: string; // question template for unclear items (e.g. "vague:time")
   source: ItemSource;
   editedByUser: boolean;
   userNote?: string; // e.g. "confirmed by client on call, 5 Dec"

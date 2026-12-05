@@ -180,8 +180,9 @@ function dateHits(text: string, ref: Date): RuleHit[] {
   return hits;
 }
 
+// Includes a leading "before/by/…" so the quote reads "before Diwali", not "Diwali".
 const FESTIVAL =
-  /\b(diwali|holi|eid|christmas|new year|pongal|onam|navratri|durga puja|summer|winter|festive season|end of month|end of year|q[1-4])\b/gi;
+  /\b(?:(?:before|by|after|till|until|around|on|for)\s+)?(diwali|holi|eid|christmas|new year|pongal|onam|navratri|durga puja|summer|winter|festive season|end of month|end of year|q[1-4])\b/gi;
 
 function festivalHits(text: string): RuleHit[] {
   return [...text.matchAll(FESTIVAL)].map((m) => ({

@@ -129,7 +129,7 @@ describe("dates", () => {
   });
 
   it("festival words are unclear", () => {
-    expect(find("Need it before Diwali", "Diwali")).toMatchObject({
+    expect(find("Need it before Diwali", "before Diwali")).toMatchObject({
       kind: "festival",
       label: "unclear",
     });
@@ -151,7 +151,7 @@ describe("samples", () => {
         ["if possible", "unclear"],
         ["clean", "unclear"],
         ["modern", "unclear"],
-        ["Diwali", "unclear"],
+        ["before Diwali", "unclear"],
         ["25k", "unclear"],
       ]),
     );
