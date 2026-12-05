@@ -1,0 +1,70 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`export > markdown brief matches the expected shape 1`] = `
+"# Project brief — Website
+_Draft generated with BriefReady on 5 Dec 2026. Items marked TBC need client confirmation._
+
+## Overview
+- Project type: Website (detected — change if wrong)
+- Summary: 5 pages
+
+## Deliverables
+- Number of pages / page list: 5 pages
+
+## Features
+- Core features (forms, booking, payments, login, user flows…): **TBC**
+- Will the client edit content later (CMS)?: **TBC**
+- SEO work included or not: **TBC**
+
+## Content
+- Who provides text and images: **TBC**
+- Logo, colours, fonts available: **TBC**
+
+## Timeline
+- Deadline (exact date): **TBC** (client said: "before Diwali")
+- What the deadline is for (launch, first draft, final files): **TBC**
+
+## Budget
+- Budget: **TBC** (client said: "25k")
+
+## Responsibilities
+- Hosting and domain — who buys and owns them: **TBC**
+- Support after launch: **TBC**
+
+## Constraints
+- Style references or example designs: **TBC** (client said: "clean")
+- Devices and browsers to support: **TBC**
+- Languages: **TBC**
+
+## Acceptance
+- Number of revision rounds: **TBC**
+- Who approves the final work: **TBC**
+- What counts as done: **TBC**
+
+## Deliverables checklist
+- [x] 5 pages
+- [ ] "small" is not specific — TBC
+- [ ] "if possible" is not specific — TBC
+- [ ] Will the client edit content later (CMS)?: not stated — TBC
+- [ ] SEO work included or not: not stated — TBC
+
+## To be confirmed
+- "small" is not specific
+- "if possible" is not specific
+- Will the client edit content later (CMS)?: not stated
+- SEO work included or not: not stated
+- Logo, colours, fonts available: not stated
+- Deadline (exact date): "before Diwali"
+- What the deadline is for (launch, first draft, final files): not stated
+- Budget: "25k"
+- Hosting and domain — who buys and owns them: not stated
+- Support after launch: not stated
+- Style references or example designs: "clean"
+- Style references or example designs: "modern"
+- Devices and browsers to support: not stated
+- Languages: not stated
+- Number of revision rounds: not stated
+- Who approves the final work: not stated
+- What counts as done: not stated
+"
+`;

@@ -22,3 +22,16 @@ Dated log of technical decisions, places where the spec was silent, and prompt/l
 - **Money regex tightened.** Added `\b` before `rs`/`inr`/`usd`/`eur` (so "hours 5" is not read as "rs 5"), and the match no longer takes a trailing comma or space.
 - **Rule hits are de-duplicated.** Overlapping hits of the same category collapse to one (unclear beats confirmed, then the longer span), so rules-only mode doesn't show "next week" twice (lexicon + chrono). A near-number term like "around" directly before a money or count hit is dropped, since that hit already says the amount is approximate.
 - **Vague-term decision keys.** time/time-relative → `deadline_date`, style → `style_reference`, budget → `budget`; other kinds → `other`. "like X" → `core_features`.
+
+### Task 1.6: verify, gaps, brief, questions, export
+
+- **Full verifier written now.** §15 splits verify into a rules-only path (1.6) and the model path (2.2). It is one function, so it was written once, with the model-path tests (invented quote, near-miss quote, injection, downgrades, repeated quotes) included now.
+- **"Covered" means any overlap.** A rule hit is added as its own item only if no kept item overlaps it, whatever the category (§7.4.5 doesn't say). A long model quote like "online ordering if possible" already covers the "if possible" hedge.
+- **Statements for rule items.** Confirmed: the request's own words ("5 pages"), since the brief field label gives context. Unclear with a known decision: `<decision label>: "<quote>"` (e.g. `Budget: "25k"`). Otherwise `"<term>" is not specific`. Missing: `<label>: not stated` (colon added; labels like "SEO work included or not" read badly without it).
+- **`questionKey` added to `ReviewItem`** (optional), so an unclear item remembers which vague-term template its question should use.
+- **Festival dates keep their lead-in word.** "before Diwali" is quoted, not "Diwali".
+- **Questions with `decisionKey: "other"` are not deduplicated.** §7.7 dedupes by decision key, which would collapse every "other" vague term into one question.
+- **Long quotes in questions.** If a quote is over 60 characters, the question quotes the vague term instead.
+- **Model "missing" items for decisions that don't apply to the project type are removed**, so changing the type updates the missing list.
+- **User edits survive rebuilds.** Edited brief fields, checklist entries and questions are kept when gaps/brief/questions rerun; deleted questions are passed as hidden item ids.
+- **Known noise, deferred to the eval:** "small" in "a small bakery" is flagged (quantity lexicon). Lexicon changes need before/after eval numbers, so this waits for task 2.7.
