@@ -35,3 +35,17 @@ Dated log of technical decisions, places where the spec was silent, and prompt/l
 - **Model "missing" items for decisions that don't apply to the project type are removed**, so changing the type updates the missing list.
 - **User edits survive rebuilds.** Edited brief fields, checklist entries and questions are kept when gaps/brief/questions rerun; deleted questions are passed as hidden item ids.
 - **Known noise, deferred to the eval:** "small" in "a small bakery" is flagged (quantity lexicon). Lexicon changes need before/after eval numbers, so this waits for task 2.7.
+
+### Tasks 1.8, 2.4–2.6: UI
+
+- **Built together.** The three-panel UI (1.8), two-way highlighting and item editing (2.4), client-side reruns (2.5) and browser drafts (2.6) share one state reducer (`state/store.ts`), so they were built and tested as one change.
+- **Radix only where keyboard behaviour is hard to get right:** Tabs, DropdownMenu, Dialog and AlertDialog. The sample picker and project-type picker are native `<select>`s, and the mask toggle is a native checkbox with `role="switch"`, which are already accessible. Tooltip and Toggle from §4 weren't needed.
+- **Layout switch in JS, not CSS.** ≥ 1024 px renders three columns; below that, one column with four tabs. Picked with `matchMedia` (`useSyncExternalStore`), because the two layouts need different tab sets.
+- **Print view.** "Print / Save PDF" prints a separate read-only brief (hidden on screen), since editable textareas print badly.
+- **Confirming an item asks what was confirmed.** Marking a _missing_ item as confirmed would otherwise put "Budget: not stated" into the brief, so the confirm form asks for the confirmed statement (required) and how it was confirmed (optional note).
+- **Deleting a question hides its item's question** until the next analysis, so regeneration doesn't bring it back. Reordering marks the whole list as the user's.
+- **`export const runtime = "nodejs"` removed** from the API route: it is not allowed with `cacheComponents` in Next 16, and Node is the default.
+- **`turbopack.root` pinned** to the project folder (a stray `package-lock.json` on the Desktop made Turbopack guess the wrong root).
+- **E2E tests run against a production build** on port 3100 (`next build && next start`), with a high rate limit. Next allows only one dev server per folder, and a production build is closer to what judges use.
+- **Privacy page added early** (spec 3.6) so the footer link works.
+- **Light theme only.** Dark mode is out of scope for Round 2.
