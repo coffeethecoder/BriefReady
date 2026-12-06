@@ -68,7 +68,7 @@ export function RequestPanel({
         placeholder="Paste the client's message here…"
         maxLength={MAX}
         rows={12}
-        className="pad w-full resize-y border-[1.5px] border-ink/25 text-base text-ink shadow-[inset_0_2px_6px_-3px_rgb(29_27_23/0.25)] transition placeholder:font-hand placeholder:text-xl placeholder:text-stone-600 focus:border-ink"
+        className="pad w-full resize-y border-[1.5px] border-ink/25 text-ink shadow-[inset_0_2px_6px_-3px_rgb(29_27_23/0.25)] transition placeholder:font-hand placeholder:text-xl placeholder:text-stone-600 focus:border-ink"
         aria-describedby="request-count request-privacy"
       />
       {options}
@@ -155,7 +155,7 @@ export function HighlightedRequest({
   onSelect: (id: string) => void;
 }) {
   return (
-    <div className="pad whitespace-pre-wrap border-[1.5px] border-ink/25 text-base text-ink">
+    <div className="pad whitespace-pre-wrap border-[1.5px] border-ink/25 text-ink">
       {segments(text, items).map(({ start, end, item, last }) => {
         const chunk = text.slice(start, end);
         if (!item) return <span key={start}>{chunk}</span>;

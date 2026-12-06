@@ -91,7 +91,9 @@ body {
         var(--rule) var(--line)
       );
     background-attachment: local;
-    background-position: 0 0.75rem;
+    /* lines sit just under the text baseline */
+    background-position: 0 calc(0.75rem - 0.4rem);
+    font-size: 1rem;
     line-height: var(--line);
     padding: 0.75rem 1rem 0.75rem 3.25rem;
   }
