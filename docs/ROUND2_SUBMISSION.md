@@ -4,7 +4,7 @@ CodeAstra India 2026 · Round 2 "The Build" · Team Coffee (solo) · 5–8 Dec 2
 
 | Item                   | Link                                                  |
 | ---------------------- | ----------------------------------------------------- |
-| Working project        | **LIVE_LINK** (no sign-in)                            |
+| Working project        | https://brief-ready-five.vercel.app (no sign-in)      |
 | Source code repository | https://github.com/coffeethecoder/BriefReady (public) |
 | Eval results           | `eval/results/` in the repository                     |
 | Build history          | `docs/CHANGELOG.md`, `docs/DECISIONS.md`, git log     |

@@ -16,3 +16,4 @@
 - First eval-driven tuning: "signs off"/"signed off" count as sign-off hints; "jaldi" added to the time lexicon. Unclear recall 84.4% → 86.7%, false missing 7 → 5 (DECISIONS.md).
 - Task 2.8 and spec §14: security headers (CSP, nosniff, Referrer-Policy, X-Frame-Options) in `next.config.ts`, Dependabot for npm (`npm audit`: 0 vulnerabilities). Docs: README rewritten (how it works with a Mermaid diagram, env vars, eval table, known limits), new `docs/ARCHITECTURE.md`, `docs/TESTING.md`, `docs/PRIVACY.md`; DISCLOSURES lists how the test set was written.
 - Round 2 submission write-up (`docs/ROUND2_SUBMISSION.md`): completed features, technology and implementation, changes from the Round 1 plan, three Round 3 improvements, AI disclosure. Live and repo links to be filled in after deployment.
+- Deployed to Vercel: https://brief-ready-five.vercel.app. Live link added to the README and the submission write-up; submission PDF added.

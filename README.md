@@ -11,7 +11,7 @@ Paste a client's project request (from chat or email) and get a draft you can ch
 
 Built solo for CodeAstra India 2026 (Round 2, 5–8 Dec 2026). Full build spec: [`BRIEFREADY_SPEC.md`](BRIEFREADY_SPEC.md).
 
-**Live app:** _link added after deployment_ · **No sign-in, no accounts.** Try a sample from the "Try a sample" menu.
+**Live app:** https://brief-ready-five.vercel.app · **No sign-in, no accounts.** Try a sample from the "Try a sample" menu.
 
 ## How it works
 
