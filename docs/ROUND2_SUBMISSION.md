@@ -2,12 +2,12 @@
 
 CodeAstra India 2026 · Round 2 "The Build" · Team Coffee (solo) · 5–8 Dec 2026
 
-| Item                   | Link                                              |
-| ---------------------- | ------------------------------------------------- |
-| Working project        | **LIVE_LINK** (no sign-in)                        |
-| Source code repository | https://github.com/coffeethecoder/BriefReady (public)                            |
-| Eval results           | `eval/results/` in the repository                 |
-| Build history          | `docs/CHANGELOG.md`, `docs/DECISIONS.md`, git log |
+| Item                   | Link                                                  |
+| ---------------------- | ----------------------------------------------------- |
+| Working project        | **LIVE_LINK** (no sign-in)                            |
+| Source code repository | https://github.com/coffeethecoder/BriefReady (public) |
+| Eval results           | `eval/results/` in the repository                     |
+| Build history          | `docs/CHANGELOG.md`, `docs/DECISIONS.md`, git log     |
 
 **Try it in 30 seconds:** open the link → "Try a sample" → pick _Bakery website_ → **Analyse request**. Hover a review card to see its quote underlined in the request; open the **Brief** and **Questions** tabs; use **Copy as email**.
 
@@ -120,6 +120,6 @@ _Targets:_ users rate "I would send these questions as written" ≥ 4/5; time fr
 
 ## 6. AI and tool disclosure
 
-- **Claude Code** (Anthropic, Claude Opus 5.5) was used as a coding assistant throughout the build: code, tests, docs and the synthetic test set. Commits it helped write carry a `Co-Authored-By` trailer. All work was directed and reviewed by me.
+- **Claude Code** (Anthropic, Claude Opus 5.5) was used as a coding assistant throughout the build: code, tests, docs and the synthetic test set. All work was directed and reviewed by me.
 - **At runtime** the product uses no paid AI. An optional free model (Google Gemini or OpenRouter) can be enabled by the deployer; it is off in the default setup.
 - Scaffolded with `create-next-app`. Libraries and licences: `docs/DISCLOSURES.md`.

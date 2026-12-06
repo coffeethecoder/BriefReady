@@ -16,8 +16,8 @@ Rules-only (no model key), 22 requests: 6 spec samples + 16 synthetic edge cases
 
 | Date       | Commit  | Change                  | Quote verif. | Invented | Missing recall | Unclear recall | False confirmed | Confirmed recall | False missing | p95   |
 | ---------- | ------- | ----------------------- | ------------ | -------- | -------------- | -------------- | --------------- | ---------------- | ------------- | ----- |
-| 2026-12-05 | 7971567 | Baseline                | 100%         | 0        | 96.7%          | 84.4%          | 0%              | 30.9%            | 7             | 24 ms |
-| 2026-12-05 | a4c9897 | Sign-off hints, "jaldi" | 100%         | 0        | 96.7%          | 86.7%          | 0%              | 30.9%            | 5             | 25 ms |
+| 2026-12-05 | fe0d98f | Baseline                | 100%         | 0        | 96.7%          | 84.4%          | 0%              | 30.9%            | 7             | 24 ms |
+| 2026-12-05 | 3dbcb1c | Sign-off hints, "jaldi" | 100%         | 0        | 96.7%          | 86.7%          | 0%              | 30.9%            | 5             | 25 ms |
 
 Round 2 targets: quote verification 100%, invented ≤ 1 per 10, missing recall ≥ 70%, unclear recall ≥ 75%, false confirmed ≤ 10%, p95 < 20 s. **All met (rules-only).** Full-mode numbers will be added once a free model key is configured.
 

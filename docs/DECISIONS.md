@@ -81,7 +81,7 @@ Dated log of technical decisions, places where the spec was silent, and prompt/l
 - `sign_off` hints: added "signs off", "signed off" ("our team signs off by email" was marked missing).
 - Time lexicon: added "jaldi" (Hindi/Hinglish for "quickly"), the first mixed-language term.
 
-| Metric                  | Before (7971567) | After |
+| Metric                  | Before (fe0d98f) | After |
 | ----------------------- | ---------------- | ----- |
 | Unclear recall          | 84.4%            | 86.7% |
 | False missing           | 7                | 5     |
