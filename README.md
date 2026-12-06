@@ -13,6 +13,10 @@ Built solo for CodeAstra India 2026 (Round 2, 5–8 Dec 2026). Full build spec: 
 
 **Live app:** https://brief-ready-five.vercel.app · **No sign-in, no accounts.** Try a sample from the "Try a sample" menu.
 
+![BriefReady info screen](docs/screenshots/info.jpg)
+
+![BriefReady workspace after analysing a sample](docs/screenshots/desk.jpg)
+
 ## How it works
 
 ```mermaid

@@ -11,6 +11,14 @@ CodeAstra India 2026 · Round 2 "The Build" · Team Coffee (solo) · 5–8 Dec 2
 
 **Try it in 30 seconds:** open the link → "Try a sample" → pick _Bakery website_ → **Analyse request**. Hover a review card to see its quote underlined in the request; open the **Brief** and **Questions** tabs; use **Copy as email**.
 
+## Screenshots
+
+![Info screen: what BriefReady does, with a marked-up example](screenshots/info.jpg)
+
+![Workspace after analysing the bakery sample: request with marks, review with stamped items, brief](screenshots/desk.jpg)
+
+![Questions tab: up to 7 questions, blocking first, copyable as email or chat](screenshots/questions.jpg)
+
 ## 1. What BriefReady does
 
 A freelancer pastes one client project request from chat or email. In about a second BriefReady shows:

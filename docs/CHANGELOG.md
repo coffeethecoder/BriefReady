@@ -18,3 +18,4 @@
 - Round 2 submission write-up (`docs/ROUND2_SUBMISSION.md`): completed features, technology and implementation, changes from the Round 1 plan, three Round 3 improvements, AI disclosure. Live and repo links to be filled in after deployment.
 - Deployed to Vercel: https://brief-ready-five.vercel.app. Live link added to the README and the submission write-up; submission PDF added.
 - New look, "the editor's desk": paper background, legal-pad request box, rubber-stamp labels (icon + word kept), index-card review items, folder tabs, red-pen notes. Fonts: Atkinson Hyperlegible Next (body), Newsreader (headings), Courier Prime (stamps), Kalam (notes). An info screen now explains BriefReady before the workspace opens; Project type and Mask moved into the Request panel. E2E tests updated for the info screen.
+- Submission PDF regenerated with screenshots of the new UI (info screen, workspace, questions); screenshots also in the README (`docs/screenshots/`).
