@@ -35,7 +35,7 @@ Core rule from the Round 1 plan, now enforced in code: **no citation, no claim.*
 
 **Review and editing**
 
-- Three linked panels on desktop (Request | Review | Brief & Questions) and four tabs on mobile.
+- An info screen explains BriefReady with a marked-up example, then opens the workspace: three linked panels on desktop (Request | Review | Brief & Questions) and four tabs on mobile.
 - Two-way highlighting: hovering or focusing a review card outlines its words in the request; selecting underlined words jumps to the card.
 - Filter by label; category groups with counts.
 - Change any label (confirming asks _what_ was confirmed and, optionally, how), edit a statement, dismiss or restore. Every change shows _edited by you_.

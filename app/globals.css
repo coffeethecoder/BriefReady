@@ -1,28 +1,117 @@
 @import "tailwindcss";
 
+/* The editor's desk: warm paper, ink type, a red pen. */
 :root {
-  --background: #fafafa;
-  --foreground: #18181b;
+  --paper: #ebe4d6; /* the desk */
+  --sheet: #fbf8f1; /* a sheet of paper */
+  --pad: #fcf5cf; /* yellow legal pad */
+  --ink: #1d1b17;
+  --pen: #b3261e; /* red pen: 6.1:1 on sheet, white on pen 6.4:1 */
+  --rule: #aac3db; /* legal-pad blue line (decorative) */
+  --background: var(--paper);
+  --foreground: var(--ink);
   color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-pad: var(--pad);
+  --color-ink: var(--ink);
+  --color-pen: var(--pen);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-type);
+  --font-display: var(--font-display-face);
+  --font-hand: var(--font-hand-face);
 }
 
 body {
-  background: var(--background);
+  /* faint paper grain */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
 }
 
 /* Visible focus ring for keyboard users (WCAG 2.4.7). */
 :focus-visible {
-  outline: 2px solid #18181b;
+  outline: 2px solid var(--pen);
   outline-offset: 2px;
+}
+
+@layer components {
+  /* A sheet of paper lying on the desk, held down by a strip of tape. */
+  .sheet {
+    position: relative;
+    background: var(--sheet);
+    border: 1px solid rgb(29 27 23 / 0.12);
+    box-shadow:
+      0 1px 0 rgb(29 27 23 / 0.06),
+      0 18px 30px -22px rgb(29 27 23 / 0.55);
+  }
+  .sheet.taped::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 92px;
+    height: 22px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgb(240 226 180 / 0.75);
+    border-left: 1px dashed rgb(29 27 23 / 0.12);
+    border-right: 1px dashed rgb(29 27 23 / 0.12);
+    box-shadow: 0 1px 2px rgb(29 27 23 / 0.12);
+    pointer-events: none;
+  }
+
+  /* Yellow legal pad: blue lines every 2rem and a red margin. Text sits on the lines. */
+  .pad {
+    --line: 2rem;
+    background-color: var(--pad);
+    background-image:
+      linear-gradient(
+        to right,
+        transparent 2.25rem,
+        rgb(179 38 30 / 0.55) 2.25rem,
+        rgb(179 38 30 / 0.55) calc(2.25rem + 1px),
+        transparent calc(2.25rem + 1px),
+        transparent calc(2.25rem + 4px),
+        rgb(179 38 30 / 0.55) calc(2.25rem + 4px),
+        rgb(179 38 30 / 0.55) calc(2.25rem + 5px),
+        transparent calc(2.25rem + 5px)
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--line) - 1px),
+        var(--rule) calc(var(--line) - 1px),
+        var(--rule) var(--line)
+      );
+    background-attachment: local;
+    background-position: 0 0.75rem;
+    line-height: var(--line);
+    padding: 0.75rem 1rem 0.75rem 3.25rem;
+  }
+
+  /* Rubber stamp: uppercase, bordered, slightly crooked. */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    padding: 0.05rem 0.4rem;
+    font-family: var(--font-type), monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
+    background: rgb(255 255 255 / 0.5);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -36,5 +125,8 @@ body {
 @media print {
   @page {
     margin: 16mm;
+  }
+  body {
+    background: white;
   }
 }

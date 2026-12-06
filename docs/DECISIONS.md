@@ -88,3 +88,9 @@ Dated log of technical decisions, places where the spec was silent, and prompt/l
 | Missing-decision recall | 96.7%            | 96.7% |
 | False confirmed         | 0%               | 0%    |
 | Quote verification      | 100%             | 100%  |
+
+### 2026-12-06: info screen and visual identity (user request)
+
+- **Info screen, same page.** The spec keeps BriefReady to one page with an empty state. Testers didn't know what the site did, so the page now opens on a short info screen (what it does, a marked-up example, three steps) with "Try the bakery example" and "Paste your own request". It is a view on the same URL, not a landing route. Anyone with a saved draft goes straight to the workspace, and "How it works" brings the info screen back.
+- **Look.** Default Tailwind styling looked like every other site. The new theme is an editor's desk. Labels are still text + icon (now drawn as stamps), contrast is AA (red pen #b3261e is 6.1:1 on the page colour), focus outlines are kept and motion stays reduced when the user asks.
+- **Fonts.** Atkinson Hyperlegible Next for body text (designed for low-vision readers). Newsreader for headings, Courier Prime for stamps, Kalam (Indian Type Foundry) for handwritten notes. All are SIL OFL and self-hosted by `next/font`.

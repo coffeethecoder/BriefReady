@@ -9,6 +9,11 @@ import type { Action } from "@/state/store";
 import { btn, btnGhost } from "./LabelBadge";
 
 const PRIORITY_WORD = { blocking: "Blocking", quality: "Quality", nice: "Nice to know" } as const;
+const PRIORITY_STYLE = {
+  blocking: "text-rose-800",
+  quality: "text-amber-800",
+  nice: "text-stone-700",
+} as const;
 
 export function QuestionsPanel({
   result,
@@ -26,18 +31,14 @@ export function QuestionsPanel({
   return (
     <section aria-label="Questions for the client" className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div
-          role="group"
-          aria-label="Tone"
-          className="inline-flex rounded-md border border-zinc-300 p-0.5"
-        >
+        <div role="group" aria-label="Tone" className="inline-flex border-[1.5px] border-ink">
           {(["friendly", "formal"] as Tone[]).map((t) => (
             <button
               key={t}
               type="button"
               aria-pressed={tone === t}
               onClick={() => dispatch({ type: "setTone", tone: t })}
-              className="rounded px-3 py-1 text-sm capitalize aria-pressed:bg-zinc-900 aria-pressed:text-white"
+              className="px-3 py-1 text-sm font-medium capitalize text-ink transition aria-pressed:bg-ink aria-pressed:text-sheet"
             >
               {t}
             </button>
@@ -62,18 +63,18 @@ export function QuestionsPanel({
           </button>
         </div>
       </div>
-      <p className="text-xs text-zinc-600">
+      <p className="text-xs text-stone-600">
         Most important first. Edit, reorder or delete before you copy. Nothing is sent for you.
       </p>
 
       {qs.length === 0 && (
-        <p className="text-sm text-zinc-600">No open questions — everything is confirmed.</p>
+        <p className="text-sm text-stone-600">No open questions — everything is confirmed.</p>
       )}
       <ol className="flex flex-col gap-3">
         {qs.map((q, n) => (
-          <li key={q.id} className="flex gap-2">
+          <li key={q.id} className="flex gap-3 border-b border-ink/20 pb-3">
             <span
-              className="mt-2 w-5 shrink-0 text-right text-sm font-semibold text-zinc-700"
+              className="w-6 shrink-0 font-display text-2xl italic leading-tight text-pen"
               aria-hidden
             >
               {n + 1}.
@@ -87,10 +88,12 @@ export function QuestionsPanel({
                 onChange={(e) =>
                   dispatch({ type: "updateQuestion", id: q.id, text: e.target.value })
                 }
-                className="field-sizing-content w-full resize-y rounded-md border border-zinc-300 bg-white px-2 py-1.5 text-sm"
+                className="field-sizing-content w-full resize-y border-[1.5px] border-ink/20 bg-white px-2.5 py-1.5 text-[0.95rem] transition focus:border-ink"
               />
-              <div className="flex flex-wrap items-center gap-1 text-xs text-zinc-600">
-                <span>{PRIORITY_WORD[q.priority]}</span>
+              <div className="flex flex-wrap items-center gap-1 text-xs text-stone-600">
+                <span className={`stamp ${PRIORITY_STYLE[q.priority]}`}>
+                  {PRIORITY_WORD[q.priority]}
+                </span>
                 {q.editedByUser && <span>· edited by you</span>}
                 <span className="ml-auto flex gap-0.5">
                   <button

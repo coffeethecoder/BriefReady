@@ -20,6 +20,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function analyse(page: Page, text = BAKERY) {
+  await page.getByRole("button", { name: "Paste your own request" }).click();
   await page.getByLabel("Paste one project request").fill(text);
   await page.getByRole("button", { name: "Analyse request" }).click();
   await expect(page.getByRole("heading", { name: "Review" })).toBeVisible();
@@ -87,5 +88,6 @@ test("5. reload restores the draft; Clear empties it", async ({ page }) => {
   await page.getByRole("alertdialog").getByRole("button", { name: "Clear" }).click();
   await expect(page.getByLabel("Paste one project request")).toHaveValue("");
   await page.reload();
+  await page.getByRole("button", { name: "Paste your own request" }).click(); // no draft: info screen
   await expect(page.getByLabel("Paste one project request")).toHaveValue("");
 });

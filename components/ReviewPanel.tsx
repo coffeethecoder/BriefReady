@@ -5,7 +5,15 @@ import { Eye, MoreHorizontal } from "lucide-react";
 import { useState, type Dispatch } from "react";
 import { CATEGORIES, type Category, type Label, type ReviewItem } from "@/lib/types";
 import type { Action, State } from "@/state/store";
-import { LabelBadge, LABEL_META, btn, btnGhost, btnPrimary } from "./LabelBadge";
+import {
+  LabelBadge,
+  LABEL_META,
+  StepHeading,
+  btn,
+  btnGhost,
+  btnPrimary,
+  input,
+} from "./LabelBadge";
 
 const CATEGORY_TITLES: Record<Category, string> = {
   deliverables: "Deliverables",
@@ -36,15 +44,23 @@ export function ReviewPanel({
   if (status === "loading" && !result) return <ReviewSkeleton />;
   if (!result) {
     return (
-      <section aria-labelledby="review-h" className="flex flex-col gap-2">
-        <h2 id="review-h" className="text-lg font-semibold">
+      <section aria-labelledby="review-h" className="flex flex-col gap-4">
+        <StepHeading n={2} id="review-h">
           Review
-        </h2>
-        <p className="text-sm text-zinc-600">
-          After you analyse a request, every point appears here as <strong>Confirmed</strong>,{" "}
-          <strong>Unclear</strong> or <strong>Missing</strong>. Confirmed and unclear points quote
-          the request.
-        </p>
+        </StepHeading>
+        <div className="flex flex-col items-center gap-3 border-[1.5px] border-dashed border-ink/30 px-6 py-10 text-center">
+          <p className="font-hand text-2xl leading-tight text-pen">
+            the marked-up review lands here
+          </p>
+          <p className="max-w-xs text-sm text-stone-700">
+            Every point gets a stamp. Confirmed and unclear points quote the request.
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {(["confirmed", "unclear", "missing"] as Label[]).map((l) => (
+              <LabelBadge key={l} label={l} />
+            ))}
+          </div>
+        </div>
       </section>
     );
   }
@@ -54,9 +70,9 @@ export function ReviewPanel({
 
   return (
     <section aria-labelledby="review-h" className="flex flex-col gap-3">
-      <h2 id="review-h" className="text-lg font-semibold">
+      <StepHeading n={2} id="review-h">
         Review
-      </h2>
+      </StepHeading>
       <div role="group" aria-label="Filter review items" className="flex flex-wrap gap-1.5">
         {FILTERS.map((f) => (
           <button
@@ -64,7 +80,7 @@ export function ReviewPanel({
             type="button"
             aria-pressed={filter === f}
             onClick={() => setFilter(f)}
-            className="rounded-full border border-zinc-300 px-3 py-1 text-sm aria-pressed:border-zinc-900 aria-pressed:bg-zinc-900 aria-pressed:text-white"
+            className="rounded-full border-[1.5px] border-ink/60 px-3 py-0.5 text-sm font-medium text-ink transition hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-sheet"
           >
             {f === "all" ? `All (${result.items.length})` : `${LABEL_META[f].word} (${count(f)})`}
           </button>
@@ -81,8 +97,9 @@ export function ReviewPanel({
           .join(" · ");
         return (
           <div key={cat} className="flex flex-col gap-2">
-            <h3 className="mt-2 text-sm font-semibold text-zinc-800">
-              {CATEGORY_TITLES[cat]} <span className="font-normal text-zinc-600">· {summary}</span>
+            <h3 className="mt-3 flex items-baseline gap-2 border-b border-ink/30 pb-1 font-display text-lg font-semibold">
+              {CATEGORY_TITLES[cat]}{" "}
+              <span className="font-mono text-xs font-normal text-stone-700">· {summary}</span>
             </h3>
             <ul className="flex flex-col gap-2">
               {group.map((item) => (
@@ -98,7 +115,7 @@ export function ReviewPanel({
           </div>
         );
       })}
-      {!shown.length && <p className="text-sm text-zinc-600">No items with this label.</p>}
+      {!shown.length && <p className="text-sm text-stone-600">No items with this label.</p>}
     </section>
   );
 }
@@ -106,13 +123,10 @@ export function ReviewPanel({
 function ReviewSkeleton() {
   return (
     <section aria-label="Review loading" className="flex flex-col gap-3">
-      <h2 className="text-lg font-semibold">Review</h2>
-      <p className="text-sm text-zinc-600">Analysing…</p>
+      <StepHeading n={2}>Review</StepHeading>
+      <p className="text-sm text-stone-600">Analysing…</p>
       {[0, 1, 2, 3].map((i) => (
-        <div
-          key={i}
-          className="h-20 animate-pulse rounded-md bg-zinc-100 motion-reduce:animate-none"
-        />
+        <div key={i} className="h-20 animate-pulse bg-ink/5 motion-reduce:animate-none" />
       ))}
     </section>
   );
@@ -142,11 +156,12 @@ function ReviewItemCard({
       onMouseEnter={() => item.span && dispatch({ type: "setActive", id: item.id })}
       onMouseLeave={() => dispatch({ type: "setActive", id: null })}
       onFocus={() => item.span && dispatch({ type: "setActive", id: item.id })}
-      className={`rounded-md border bg-white p-3 text-sm ${
-        active ? "border-zinc-900 ring-2 ring-zinc-900" : "border-zinc-200"
+      className={`border bg-white p-3.5 pt-2.5 text-sm shadow-[0_6px_12px_-10px_rgb(29_27_23/0.6)] transition ${
+        active ? "border-pen ring-2 ring-pen" : "border-ink/20 hover:-transtone-y-px"
       } ${item.dismissed ? "opacity-60" : ""}`}
     >
-      <div className="flex items-start justify-between gap-2">
+      {/* index card: red header rule */}
+      <div className="-mx-3.5 flex items-start justify-between gap-2 border-b border-pen/50 px-3.5 pb-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <LabelBadge label={item.label} />
           {item.source === "rules" && <Tag>found by rules</Tag>}
@@ -159,11 +174,10 @@ function ReviewItemCard({
             <MoreHorizontal aria-hidden className="size-4" />
           </Menu.Trigger>
           <Menu.Portal>
-            <Menu.Content
-              align="end"
-              className="z-50 min-w-48 rounded-md border border-zinc-200 bg-white p-1 text-sm shadow-lg"
-            >
-              <Menu.Label className="px-2 py-1 text-xs text-zinc-600">Change label</Menu.Label>
+            <Menu.Content align="end" className="sheet z-50 min-w-48 rounded-[2px] p-1 text-sm">
+              <Menu.Label className="px-2 py-1 text-xs font-medium text-stone-600">
+                Change label
+              </Menu.Label>
               {(["confirmed", "unclear", "missing"] as Label[])
                 .filter((l) => l !== item.label)
                 .map((l) => (
@@ -177,7 +191,7 @@ function ReviewItemCard({
                     Mark as {LABEL_META[l].word}
                   </Menu.Item>
                 ))}
-              <Menu.Separator className="my-1 h-px bg-zinc-200" />
+              <Menu.Separator className="my-1 h-px bg-ink/20" />
               <Menu.Item className={menuItem} onSelect={() => setMode({ kind: "edit" })}>
                 Edit statement
               </Menu.Item>
@@ -192,7 +206,7 @@ function ReviewItemCard({
         </Menu.Root>
       </div>
 
-      {mode.kind === "view" && <p className="mt-2 font-medium text-zinc-900">{item.statement}</p>}
+      {mode.kind === "view" && <p className="mt-2 font-medium text-ink">{item.statement}</p>}
       {mode.kind === "edit" && (
         <StatementForm
           initial={item.statement}
@@ -216,12 +230,13 @@ function ReviewItemCard({
       )}
 
       {item.quote && (
-        <p className="mt-1 text-zinc-700">
-          <span className="sr-only">Quote from the request: </span>“{item.quote}”{" "}
+        <p className="mt-1.5 text-stone-700">
+          <span className="sr-only">Quote from the request: </span>
+          <span className="font-display italic">“{item.quote}”</span>{" "}
           {item.span && (
             <button
               type="button"
-              className="ml-1 inline-flex items-center gap-1 text-xs font-medium text-zinc-700 underline"
+              className="ml-1 inline-flex items-center gap-1 text-xs font-medium text-pen underline underline-offset-2"
               onClick={() => onShowInRequest(item.id)}
             >
               <Eye aria-hidden className="size-3.5" /> Show in request
@@ -230,19 +245,17 @@ function ReviewItemCard({
         </p>
       )}
       {item.reason && item.label !== "confirmed" && (
-        <p className="mt-1 text-zinc-600">{item.reason}</p>
+        <p className="mt-1 text-stone-600">{item.reason}</p>
       )}
-      {item.userNote && <p className="mt-1 text-zinc-600">Note: {item.userNote}</p>}
+      {item.userNote && <p className="mt-1 text-stone-600">Note: {item.userNote}</p>}
     </li>
   );
 }
 
-const menuItem = "cursor-pointer rounded px-2 py-1.5 outline-none data-[highlighted]:bg-zinc-100";
-
+const menuItem =
+  "cursor-pointer rounded-[2px] px-2 py-1.5 outline-none data-[highlighted]:bg-ink data-[highlighted]:text-sheet";
 function Tag({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-xs text-zinc-700">{children}</span>
-  );
+  return <span className="font-hand text-lg leading-none text-stone-700">{children}</span>;
 }
 
 function StatementForm({
@@ -266,7 +279,7 @@ function StatementForm({
         if (statement.trim()) onSave(statement.trim(), note.trim());
       }}
     >
-      <label className="flex flex-col gap-1 text-xs font-medium text-zinc-700">
+      <label className="flex flex-col gap-1 text-xs font-medium text-stone-700">
         {confirming ? "What was confirmed?" : "Statement"}
         <input
           autoFocus
@@ -275,18 +288,18 @@ function StatementForm({
           onChange={(e) => setStatement(e.target.value)}
           maxLength={140}
           placeholder={confirming ? "e.g. Budget ₹30,000, fixed" : undefined}
-          className="rounded-md border border-zinc-300 px-2 py-1.5 text-sm font-normal"
+          className={`${input} font-normal`}
         />
       </label>
       {confirming && (
-        <label className="flex flex-col gap-1 text-xs font-medium text-zinc-700">
+        <label className="flex flex-col gap-1 text-xs font-medium text-stone-700">
           How was this confirmed? (optional)
           <input
             value={note}
             onChange={(e) => setNote(e.target.value)}
             maxLength={140}
             placeholder="e.g. Client confirmed on a call, 5 Dec"
-            className="rounded-md border border-zinc-300 px-2 py-1.5 text-sm font-normal"
+            className={`${input} font-normal`}
           />
         </label>
       )}

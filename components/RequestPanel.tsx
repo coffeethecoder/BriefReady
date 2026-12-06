@@ -1,10 +1,10 @@
 "use client";
 
-import { Check, HelpCircle, Pencil } from "lucide-react";
+import { Check, HelpCircle, Lock, PenLine, Pencil } from "lucide-react";
 import type { Dispatch } from "react";
 import type { ReviewItem } from "@/lib/types";
 import type { Action, State } from "@/state/store";
-import { LABEL_META, btn, btnPrimary } from "./LabelBadge";
+import { LABEL_META, StepHeading, btn, btnPrimary } from "./LabelBadge";
 
 const MIN = 20;
 const MAX = 10000;
@@ -12,11 +12,13 @@ const MAX = 10000;
 export function RequestPanel({
   state,
   dispatch,
+  options,
   onAnalyze,
   onShowItem,
 }: {
   state: State;
   dispatch: Dispatch<Action>;
+  options: React.ReactNode;
   onAnalyze: () => void;
   onShowItem: (id: string) => void;
 }) {
@@ -27,14 +29,15 @@ export function RequestPanel({
     return (
       <section aria-labelledby="request-h" className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="request-h" className="text-lg font-semibold">
+          <StepHeading n={1} id="request-h">
             Request
-          </h2>
+          </StepHeading>
           <button type="button" className={btn} onClick={() => dispatch({ type: "editRequest" })}>
             <Pencil aria-hidden className="size-4" /> Edit request
           </button>
         </div>
-        <p className="text-xs text-zinc-600">
+        {options}
+        <p className="text-xs text-stone-600">
           Phrases the review relies on are underlined: solid ✓ = confirmed, dashed ? = unclear.
           Select one to see its review item.
         </p>
@@ -52,10 +55,10 @@ export function RequestPanel({
   const tooShort = len < MIN;
   return (
     <section aria-labelledby="request-h" className="flex flex-col gap-3">
-      <h2 id="request-h" className="text-lg font-semibold">
+      <StepHeading n={1} id="request-h">
         Request
-      </h2>
-      <label htmlFor="request-text" className="text-sm text-zinc-700">
+      </StepHeading>
+      <label htmlFor="request-text" className="text-sm text-stone-800">
         Paste one project request from a client (chat or email).
       </label>
       <textarea
@@ -65,11 +68,12 @@ export function RequestPanel({
         placeholder="Paste the client's message here…"
         maxLength={MAX}
         rows={12}
-        className="w-full resize-y rounded-md border border-zinc-300 bg-white p-3 text-base leading-relaxed"
+        className="pad w-full resize-y border-[1.5px] border-ink/25 text-base text-ink shadow-[inset_0_2px_6px_-3px_rgb(29_27_23/0.25)] transition placeholder:font-hand placeholder:text-xl placeholder:text-stone-600 focus:border-ink"
         aria-describedby="request-count request-privacy"
       />
+      {options}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span id="request-count" className="text-sm text-zinc-600" aria-live="polite">
+        <span id="request-count" className="text-sm tabular-nums text-stone-600" aria-live="polite">
           {text.length.toLocaleString("en-IN")} / 10,000
           {len > 0 && tooShort ? ` · at least ${MIN} characters` : ""}
         </span>
@@ -79,11 +83,13 @@ export function RequestPanel({
           disabled={tooShort || status === "loading"}
           onClick={onAnalyze}
         >
+          <PenLine aria-hidden className="size-4" />
           {status === "loading" ? "Analysing…" : "Analyse request"}
         </button>
       </div>
       {error && <ErrorMessage error={error} onRetry={onAnalyze} />}
-      <p id="request-privacy" className="text-xs text-zinc-600">
+      <p id="request-privacy" className="flex items-start gap-1.5 text-xs text-stone-600">
+        <Lock aria-hidden className="mt-px size-3.5 shrink-0 text-ink" />
         Your text is processed to create the review and is not stored on our server.
       </p>
     </section>
@@ -105,7 +111,7 @@ function ErrorMessage({ error, onRetry }: { error: State["error"]; onRetry: () =
   return (
     <div
       role="alert"
-      className="flex flex-wrap items-center gap-2 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-900"
+      className="flex flex-wrap items-center gap-2 border-[1.5px] border-rose-700 bg-rose-50 p-3 text-sm text-rose-900"
     >
       <span>{(ERRORS[error.code] ?? ERRORS.internal) + wait}</span>
       {error.code !== "too_short" && error.code !== "too_long" && (
@@ -149,7 +155,7 @@ export function HighlightedRequest({
   onSelect: (id: string) => void;
 }) {
   return (
-    <div className="whitespace-pre-wrap rounded-md border border-zinc-200 bg-white p-3 text-base leading-loose">
+    <div className="pad whitespace-pre-wrap border-[1.5px] border-ink/25 text-base text-ink">
       {segments(text, items).map(({ start, end, item, last }) => {
         const chunk = text.slice(start, end);
         if (!item) return <span key={start}>{chunk}</span>;
@@ -169,7 +175,7 @@ export function HighlightedRequest({
             onFocus={() => onHover(item.id)}
             onBlur={() => onHover(null)}
             className={`inline cursor-pointer rounded-sm text-left underline decoration-2 underline-offset-4 [box-decoration-break:clone] ${meta.mark} ${
-              active ? "outline-2 outline-offset-1 outline-zinc-900" : ""
+              active ? "outline-2 outline-offset-1 outline-pen" : ""
             }`}
           >
             {chunk}
