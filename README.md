@@ -52,7 +52,8 @@ npm run dev                  # http://localhost:3000
 | `LLM_API_KEY`        | _(empty)_                      | Optional. Free model key. Empty = rules-only.                                                 |
 | `LLM_MODEL`          | _(empty)_                      | Model id, e.g. a `:free` model on OpenRouter or a Gemini model.                               |
 | `LLM_BASE_URL`       | `https://openrouter.ai/api/v1` | Any OpenAI-compatible API. Gemini: `https://generativelanguage.googleapis.com/v1beta/openai`. |
-| `LLM_TIMEOUT_MS`     | `20000`                        | Model timeout; one retry on an invalid reply if ≥ 6 s remain.                                 |
+| `LLM_TIMEOUT_MS`     | `5000`                         | Past this, the rules-only result is returned (quiet note, no wait).                           |
+| `LLM_MAX_PER_MIN`    | `10`                           | Model calls per minute per instance; extra requests use rules only (protects free quota).     |
 | `MAX_INPUT_CHARS`    | `10000`                        | Request length limit.                                                                         |
 | `RATE_LIMIT_PER_MIN` | `10`                           | Analyses per minute per IP (in memory).                                                       |
 
@@ -68,27 +69,29 @@ npm run dev                  # http://localhost:3000
 | `npm run eval`      | Runs the 22-request test set and writes `eval/results/*.json`              |
 | `npm run typecheck` | TypeScript, strict                                                         |
 
-## Evaluation (rules-only, 22 requests, 5 Dec 2026)
+## Evaluation (22 requests)
 
-| Metric                  | Result                   | Round 2 target           |
-| ----------------------- | ------------------------ | ------------------------ |
-| Quote verification rate | 100%                     | 100%                     |
-| Invented facts          | 0 (1 candidate reviewed) | ≤ 1 per 10 requests      |
-| Missing-decision recall | 96.7%                    | ≥ 70%                    |
-| Unclear recall          | 86.7%                    | ≥ 75%                    |
-| False "confirmed"       | 0%                       | ≤ 10%                    |
-| Latency p95             | 25 ms                    | < 20 s                   |
-| Confirmed recall        | 30.9%                    | — (known gap, see below) |
+| Metric                  | Rules only (5 Dec) | With Gemini, 5 s cap (6 Dec) | Round 2 target      |
+| ----------------------- | ------------------ | ---------------------------- | ------------------- |
+| Quote verification rate | 100%               | 100%                         | 100%                |
+| Invented facts          | 0 (1 reviewed)     | 0 (1 reviewed)               | ≤ 1 per 10 requests |
+| Missing-decision recall | 96.7%              | 100%                         | ≥ 70%               |
+| Unclear recall          | 86.7%              | 88.9%                        | ≥ 75%               |
+| False "confirmed"       | 0%                 | 4.4%                         | ≤ 10%               |
+| Confirmed recall        | 30.9%              | **77.9%**                    | —                   |
+| Latency p95             | 25 ms              | 5.0 s (cap; then rules)      | < 20 s              |
+
+With Gemini on, 6 of the 22 calls hit a free-tier 503 or the 5 s cap and fell back to rules, so the full-mode numbers include those fallbacks.
 
 The test set is the 6 spec samples plus 16 synthetic edge cases (Hinglish, emoji, bullets, prompt injection, long email…). Details and history: [`docs/TESTING.md`](docs/TESTING.md).
 
 ## Known limitations
 
-- **Rules can't recognise most confirmed requirements.** Features, responsibilities and file formats are found only by the optional model step (confirmed recall 30.9% rules-only). The brief stays honest (fields read _To be confirmed_), but needs more manual confirming.
+- **Rules alone miss most confirmed requirements** (confirmed recall 30.9%). The Gemini step lifts it to 77.9%, but when Gemini is slow or down the result falls back to rules. The brief stays honest either way (fields read _To be confirmed_).
 - **English first.** Only one Hinglish word ("jaldi") is in the lexicon so far.
 - **Test set is synthetic.** No real client requests yet (needs consent). Planned for Round 3.
 - **Rate limit is per server instance** (in memory), so it is approximate on serverless hosting.
-- **Free model tiers** may keep submitted text; the privacy page says so, and masking is available.
+- **Free model tier** (Gemini) may keep submitted text and sometimes returns 503 or takes over 5 s; the privacy page says so, masking is available, and slow calls fall back to rules.
 - Not a contract or legal advice. Everything is a draft to check.
 
 ## Privacy

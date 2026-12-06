@@ -23,7 +23,7 @@ One page, one API route, no database, no accounts. Next.js 16 (App Router), Reac
 | questions | `questions.ts`   | Up to 7 questions from unclear and missing items, blocking first, one per decision, friendly or formal tone, from `lib/data/questionTemplates.ts`.                                                                                               |
 | export    | `export.ts`      | Brief as Markdown or plain text; questions as email or chat.                                                                                                                                                                                     |
 
-If the model is off or fails, the same pipeline runs with `modelItems = null` (**rules-only mode**, H8) and the UI shows a banner.
+If the model is off, fails, takes over 5 s, is over its per-minute cap, or is paused after 3 failures in a row (60 s), the same pipeline runs with `modelItems = null` (**rules-only mode**, H8) and the Review panel shows a quiet note: "Checked by rules."
 
 ## Why rules + optional model + verifier
 

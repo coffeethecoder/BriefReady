@@ -39,7 +39,7 @@ Core rule from the Round 1 plan, now enforced in code: **no citation, no claim.*
 - Project-type detection (website, mobile app, branding/design, content marketing, other), which the user can override.
 - **Quote verifier:** a confirmed or unclear item must quote the request exactly (after normalising quotes, dashes, case and spaces), or it is dropped. A "confirmed" quote containing a vague word becomes unclear.
 - **Decision-gap checklists** for 4 project types (37 decisions: 7 common + 7–10 per type). Each decision the request doesn't mention becomes a _Missing_ item with a reason.
-- **Optional free AI step** (Google Gemini or any OpenRouter model, through an OpenAI-compatible API). It is off by default; when a key is set it runs in parallel with the rules, and its items pass through the same verifier. If it fails or times out (20 s, one retry), the rules-only result is shown with a banner.
+- **Optional free AI step** (Google Gemini or any OpenRouter model, through an OpenAI-compatible API). It runs in parallel with the rules (deployed with `gemini-3.5-flash-lite`), and its items pass through the same verifier. If it fails or takes over 5 seconds, the user gets the rules-only result straight away with a quiet "Checked by rules" note. Per-instance limits protect the free quota: at most 10 model calls a minute, and a 60-second pause after 3 failures in a row.
 
 **Review and editing**
 
@@ -84,17 +84,19 @@ Core rule from the Round 1 plan, now enforced in code: **no citation, no claim.*
 5. **Brief:** built from confirmed items only. A property test over 300 random item sets checks that no unclear or missing text ever reaches a brief field.
 6. **Questions:** up to 7, ranked blocking → quality → nice-to-have.
 
-**Evaluation (rules-only, 22 requests, 5 Dec 2026):**
+**Evaluation (22 requests):**
 
-| Metric                  | Result                   | R2 target    |
-| ----------------------- | ------------------------ | ------------ |
-| Quote verification rate | 100%                     | 100%         |
-| Invented facts          | 0 (1 candidate reviewed) | ≤ 1 per 10   |
-| Missing-decision recall | 96.7%                    | ≥ 70%        |
-| Unclear recall          | 86.7%                    | ≥ 75%        |
-| False "confirmed"       | 0%                       | ≤ 10%        |
-| Latency p95             | 25 ms                    | < 20 s       |
-| Confirmed recall        | 30.9%                    | — (main gap) |
+| Metric                  | Rules only     | With Gemini (5 s cap)   | R2 target  |
+| ----------------------- | -------------- | ----------------------- | ---------- |
+| Quote verification rate | 100%           | 100%                    | 100%       |
+| Invented facts          | 0 (1 reviewed) | 0 (1 reviewed)          | ≤ 1 per 10 |
+| Missing-decision recall | 96.7%          | 100%                    | ≥ 70%      |
+| Unclear recall          | 86.7%          | 88.9%                   | ≥ 75%      |
+| False "confirmed"       | 0%             | 4.4%                    | ≤ 10%      |
+| Confirmed recall        | 30.9%          | **77.9%**               | —          |
+| Latency p95             | 25 ms          | 5.0 s (cap; then rules) | < 20 s     |
+
+With Gemini on, 6 of 22 calls hit a free-tier 503 or the 5 s cap and fell back to rules; the numbers include those fallbacks.
 
 The test set is the 6 spec samples plus 16 synthetic edge cases (all-specific, all-vague, bullets, emoji, Hinglish, a long email, repeated phrases, two prompt injections, near-empty, relative dates, hedges, acceptance criteria), each with hand-written expected labels.
 
@@ -104,8 +106,8 @@ The test set is the 6 spec samples plus 16 synthetic edge cases (all-specific, a
 | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A paid language model (e.g. Claude Sonnet) proposes items alongside the rules. | **Rules-first, no paid API.** To keep the product free to run, the rules engine does all the work by default. An optional free model (Gemini or OpenRouter) can be switched on with an environment variable. The verifier, gaps, brief and questions are the same in both modes.          |
 | Model output via a forced JSON-schema tool call.                               | The model is asked for one JSON object, which is parsed and checked item by item (bad items dropped, not the whole reply). Free models differ in tool-call support, and current Claude models reject forced tool calls, so this is more portable.                                         |
-| Provider chosen for API terms that don't train on inputs.                      | Free tiers may keep submitted text. The AI step is **off by default**, the privacy page says so plainly, and contact masking is available.                                                                                                                                                |
-| "If the model fails" banner.                                                   | The banner now says "the AI step was off or unavailable", since rules-only is the normal mode without a key.                                                                                                                                                                              |
+| Provider chosen for API terms that don't train on inputs.                      | Free tiers may keep submitted text. The privacy page says so plainly, and contact masking is available.                                                                                                                                                                                   |
+| "If the model fails" banner; 20 s model timeout.                               | A **5 s** timeout with an instant rules-only fallback, shown as a quiet "Checked by rules" note rather than a warning banner (Gemini answers in about 3 s).                                                                                                                               |
 | Interviews, survey and 40+ real labelled requests before the build.            | **Not done yet.** Round 2 uses 22 synthetic and sample requests with hand-written gold labels. Real, consented requests and user tests move to Round 3. Two gold labels differ from the spec samples on purpose: a vaguely mentioned decision is _unclear_, not _missing_ (DECISIONS.md). |
 | Deploy to Vercel in Phase 1.                                                   | Deployed at the end of Round 2 instead; all tests run against a production build locally.                                                                                                                                                                                                 |
 | Vague-term lexicon of about 80 terms; Hinglish as a stretch goal.              | 134 terms. The first Hinglish term ("jaldi") was added from an eval failure.                                                                                                                                                                                                              |
@@ -115,8 +117,8 @@ The test set is the 6 spec samples plus 16 synthetic edge cases (all-specific, a
 ## 5. Three major improvements for Round 3
 
 **1. Evidence-locked extraction that also finds what _is_ agreed.**
-Rules-only BriefReady never invents a fact (100% verified quotes, 0 invented), but it recognises only 30.9% of confirmed requirements, so freelancers confirm a lot by hand. In Round 3 I will measure the free model step on the full test set and tune the prompt, lexicon and verifier with the eval, logging every change with before/after numbers.
-_Targets:_ confirmed recall ≥ 70% in full mode, 100% quote verification and 0 invented facts, p95 < 15 s.
+BriefReady never invents a fact (100% verified quotes, 0 invented). Rules alone recognise 30.9% of confirmed requirements; with Gemini it is 77.9%, but about 1 call in 4 on the free tier is slow or fails and falls back to rules. In Round 3 I will tune the prompt with the eval (e.g. a client's question like "can you write the text?" is unclear, not confirmed), run the model several times per request to measure variance, and cut fallbacks by trying a second free model before falling back to rules. Every change is logged with before/after numbers.
+_Targets:_ confirmed recall ≥ 85% with the model, false confirmed ≤ 3%, 100% quote verification and 0 invented facts, fallbacks ≤ 1 in 10 calls, p95 ≤ 5 s.
 
 **2. Decision-gap detection measured on real requests, including Hinglish.**
 The 96.7% missing-decision recall is on synthetic requests. I will collect 40+ real, consented, anonymised requests and add 20 more edge cases. I will also cut "false missing" items, where a decision is stated but not recognised ("brown and cream" as a style, "A4" as print use). Finally, I will add Hindi/Hinglish and Indian-context wording: "jaldi", "kal tak", lakh/hazaar amounts and more festival dates.
@@ -129,5 +131,5 @@ _Targets:_ users rate "I would send these questions as written" ≥ 4/5; time fr
 ## 6. AI and tool disclosure
 
 - **Claude Code** (Anthropic, Claude Opus 5.5) was used as a coding assistant throughout the build: code, tests, docs and the synthetic test set. All work was directed and reviewed by me.
-- **At runtime** the product uses no paid AI. An optional free model (Google Gemini or OpenRouter) can be enabled by the deployer; it is off in the default setup.
+- **At runtime** the product uses no paid AI. The deployed app uses Google Gemini (`gemini-3.5-flash-lite`, free tier) for the optional model step; without a key it runs on rules only.
 - Scaffolded with `create-next-app`. Libraries and licences: `docs/DISCLOSURES.md`.

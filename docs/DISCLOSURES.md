@@ -7,7 +7,7 @@
 ## AI assistance
 
 - **Claude Code** (Anthropic, model Claude Opus 5.5) is used as a coding assistant throughout the build: scaffolding, writing code and tests, and docs. All work is reviewed and directed by the participant.
-- **Product model (optional, free only).** By default every review item comes from BriefReady's own rules (lexicon, regexes, chrono-node dates, per-type checklists). If `LLM_API_KEY` and `LLM_MODEL` are set, the server also sends the request text to a free model on an OpenAI-compatible API (Google Gemini's free tier or a free OpenRouter model) through plain `fetch`, with no SDK. No paid API is used. Every model item must quote the request exactly (quote verifier) or it is dropped; if the model fails, the rules-only result is shown with a banner.
+- **Product model (optional, free only).** By default every review item comes from BriefReady's own rules (lexicon, regexes, chrono-node dates, per-type checklists). If `LLM_API_KEY` and `LLM_MODEL` are set, the server also sends the request text to a free model on an OpenAI-compatible API (Google Gemini's free tier or a free OpenRouter model) through plain `fetch`, with no SDK. No paid API is used. Every model item must quote the request exactly (quote verifier) or it is dropped; if the model fails or takes over 5 s, the rules-only result is shown with a quiet note. The deployed model is `gemini-3.5-flash-lite` on Google's free tier.
 
 - **Test set:** the 16 synthetic requests and all gold labels in `testset/requests/` were drafted with Claude Code and reviewed by the participant. The 6 samples come from the spec. No real client data.
 

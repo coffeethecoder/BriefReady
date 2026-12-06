@@ -94,3 +94,20 @@ Dated log of technical decisions, places where the spec was silent, and prompt/l
 - **Info screen, same page.** The spec keeps BriefReady to one page with an empty state. Testers didn't know what the site did, so the page now opens on a short info screen (what it does, a marked-up example, three steps) with "Try the bakery example" and "Paste your own request". It is a view on the same URL, not a landing route. Anyone with a saved draft goes straight to the workspace, and "How it works" brings the info screen back.
 - **Look.** Default Tailwind styling looked like every other site. The new theme is an editor's desk. Labels are still text + icon (now drawn as stamps), contrast is AA (red pen #b3261e is 6.1:1 on the page colour), focus outlines are kept and motion stays reduced when the user asks.
 - **Fonts.** Atkinson Hyperlegible Next for body text (designed for low-vision readers). Newsreader for headings, Courier Prime for stamps, Kalam (Indian Type Foundry) for handwritten notes. All are SIL OFL and self-hosted by `next/font`.
+
+### 2026-12-06: Gemini on, 5 s timeout, call guards (user decisions)
+
+- **Model:** `gemini-3.5-flash-lite` on Google's free tier (OpenAI-compatible endpoint). `gemini-2.5-flash` is closed to new keys; 3.5 Flash Lite answered in about 1–4 s.
+- **Timeout 5 s, instant fallback** (was 20 s). Gemini usually answers in about 3 s; past 5 s the user gets the rules-only result. With 5 s there is no time for the spec's retry (it needs ≥ 6 s left), so retries only happen if `LLM_TIMEOUT_MS` is raised.
+- **Hard rule 6 changed, with the user's OK:** the yellow rules-only banner is now a quiet note under Review ("Checked by rules. Some requirements may need confirming by hand."). It is still visible, just not an alert. The user picked this over a fully invisible fallback.
+- **Guards** (per server instance): at most `LLM_MAX_PER_MIN` (10) model calls a minute; after 3 failures in a row, skip the model for 60 s; replies over 200,000 characters are rejected; `<request>` tags typed into a request are defused so they can't close the data block. The key is only read on the server (no `NEXT_PUBLIC_` prefix). It's stored as a Secret in Vercel and kept in a git-ignored `.env.local` on the dev machine.
+- **E2E always runs rules-only** (empty model key in the Playwright config), so its assertions stay deterministic.
+- **Eval (22 requests):**
+
+| Run                    | Confirmed recall | Unclear recall | Missing recall | False confirmed | Invented (after review) | p95   |
+| ---------------------- | ---------------- | -------------- | -------------- | --------------- | ----------------------- | ----- |
+| Rules only (3dbcb1c)   | 30.9%            | 86.7%          | 96.7%          | 0%              | 0                       | 25 ms |
+| Gemini, 20 s (bd75736) | 72.1%            | 97.8%          | 100%           | 2.2%            | 0 (3 reviewed)          | 5.3 s |
+| Gemini, 5 s (c6c8640)  | 77.9%            | 88.9%          | 100%           | 4.4%            | 0 (1 reviewed)          | 5.0 s |
+
+In the 5 s run, 6 of 22 calls got a 503 or timed out and fell back to rules. A first 5 s run was thrown away because the key was rotated in the middle of it (HTTP 401; the breaker paused the model as designed).
