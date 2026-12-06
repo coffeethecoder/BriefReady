@@ -16,7 +16,7 @@ Solo hackathon project. The full spec is in `BRIEFREADY_SPEC.md`: read it before
 3. A confirmed item containing a vague lexicon term is downgraded to unclear.
 4. Nothing is sent automatically. No server storage. Request text is never logged.
 5. The API key stays on the server. Request text goes to the model as data inside `<request>` tags. Model output must pass the Zod schema.
-6. If the model fails, return a rules-only result with a banner.
+6. If the model fails or takes over 5 s, return a rules-only result with a quiet visible note (not an alert).
 7. Labels always use text plus icon, never colour alone. Target WCAG 2.1 AA.
 
 ## Conventions

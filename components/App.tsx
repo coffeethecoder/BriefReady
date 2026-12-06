@@ -4,14 +4,7 @@ import Link from "next/link";
 import * as AlertDialog from "@radix-ui/react-alert-dialog";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Tabs from "@radix-ui/react-tabs";
-import {
-  ClipboardList,
-  ArrowRight,
-  Info,
-  MessageSquareText,
-  ShieldCheck,
-  TriangleAlert,
-} from "lucide-react";
+import { ClipboardList, ArrowRight, Info, MessageSquareText, ShieldCheck } from "lucide-react";
 import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore } from "react";
 import { SAMPLES } from "@/lib/data/samples";
 import { toBeConfirmed } from "@/lib/pipeline/brief";
@@ -298,20 +291,10 @@ export function App() {
           <>
             {result && (
               <div className="mx-auto w-full max-w-[1600px] px-4 pt-4">
-                <Banner icon={<Info aria-hidden className="size-4 shrink-0" />} tone="info">
+                <Banner icon={<Info aria-hidden className="size-4 shrink-0" />}>
                   Draft — check every item before sending. BriefReady is not a contract or legal
                   advice.
                 </Banner>
-                {result.mode === "rules_only" && (
-                  <Banner
-                    icon={<TriangleAlert aria-hidden className="size-4 shrink-0" />}
-                    tone="warn"
-                  >
-                    Rules-based result: the AI step was off or unavailable, so only vague words,
-                    dates, amounts and missing decisions were checked. Requirements phrased in other
-                    ways may be missed.
-                  </Banner>
-                )}
               </div>
             )}
 
@@ -471,24 +454,9 @@ const tabTrigger =
 const dialogBox =
   "sheet fixed left-1/2 top-1/2 w-[min(92vw,32rem)] -translate-x-1/2 -translate-y-1/2 rounded-[2px] p-6";
 
-function Banner({
-  icon,
-  tone,
-  children,
-}: {
-  icon: React.ReactNode;
-  tone: "info" | "warn";
-  children: React.ReactNode;
-}) {
-  const cls =
-    tone === "warn"
-      ? "bg-pad text-ink shadow-[0_8px_14px_-10px_rgb(29_27_23/0.6)] -rotate-[0.3deg]"
-      : "border-[1.5px] border-dashed border-pen/60 text-ink";
+function Banner({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <p
-      role={tone === "warn" ? "alert" : undefined}
-      className={`mb-2 flex items-start gap-2 px-4 py-2.5 text-sm ${cls}`}
-    >
+    <p className="mb-2 flex items-start gap-2 border-[1.5px] border-dashed border-pen/60 px-4 py-2.5 text-sm text-ink">
       {icon}
       <span>{children}</span>
     </p>

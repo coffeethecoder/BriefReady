@@ -13,6 +13,7 @@ export default defineConfig({
     timeout: 180_000,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
-    env: { RATE_LIMIT_PER_MIN: "1000" },
+    // Rules-only, so results are deterministic even if .env.local holds a model key.
+    env: { RATE_LIMIT_PER_MIN: "1000", LLM_API_KEY: "", LLM_MODEL: "" },
   },
 });

@@ -67,11 +67,9 @@ test("3. copy questions as email", async ({ page }) => {
   expect(copied.at(-1)).toContain(`1. ${first}`);
 });
 
-test("4. rules-only mode shows the banner, items and questions", async ({ page }) => {
+test("4. rules-only mode shows a quiet note, items and questions", async ({ page }) => {
   await analyse(page);
-  await expect(
-    page.getByText(/Rules-based result: the AI step was off or unavailable/),
-  ).toBeVisible();
+  await expect(page.getByText(/Checked by rules\. Some requirements may need/)).toBeVisible();
   await expect(page.locator("[id^=item-]").first()).toBeVisible();
   await page.getByRole("tab", { name: /Questions/ }).click();
   await expect(page.getByLabel("Question 1", { exact: true })).toBeVisible();

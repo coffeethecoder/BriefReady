@@ -1,7 +1,7 @@
 "use client";
 
 import * as Menu from "@radix-ui/react-dropdown-menu";
-import { Eye, MoreHorizontal } from "lucide-react";
+import { Eye, Info, MoreHorizontal } from "lucide-react";
 import { useState, type Dispatch } from "react";
 import { CATEGORIES, type Category, type Label, type ReviewItem } from "@/lib/types";
 import type { Action, State } from "@/state/store";
@@ -73,6 +73,13 @@ export function ReviewPanel({
       <StepHeading n={2} id="review-h">
         Review
       </StepHeading>
+      {result.mode === "rules_only" && (
+        // H8: a quiet, honest note when the AI step was off, slow or unavailable.
+        <p className="-mt-1 flex items-center gap-1.5 font-mono text-xs text-stone-700">
+          <Info aria-hidden className="size-3.5 shrink-0" />
+          Checked by rules. Some requirements may need confirming by hand.
+        </p>
+      )}
       <div role="group" aria-label="Filter review items" className="flex flex-wrap gap-1.5">
         {FILTERS.map((f) => (
           <button
