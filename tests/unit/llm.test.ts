@@ -179,6 +179,42 @@ describe("modelFromEnv", () => {
     expect((await propose(REQUEST))?.items).toHaveLength(3);
   });
 
+  it("tries the backup model when the main one fails fast", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const f = vi
+      .fn()
+      .mockResolvedValueOnce(reply("", 503))
+      .mockResolvedValueOnce(reply(JSON.stringify(GOOD)));
+    const out = await modelFromEnv(
+      { ...env, LLM_FALLBACK_MODEL: "backup-model", LLM_FALLBACK_BASE_URL: "https://b.test/v1" },
+      f,
+    )!(REQUEST);
+    expect(out?.items).toHaveLength(3);
+    const [[, first], [url, second]] = f.mock.calls as unknown as [string, RequestInit][];
+    expect(JSON.parse(first.body as string).model).toBe("some/free-model");
+    expect(url).toBe("https://b.test/v1/chat/completions");
+    expect(JSON.parse(second.body as string).model).toBe("backup-model");
+    expect((second.headers as Record<string, string>).Authorization).toBe("Bearer test-key");
+  });
+
+  it("skips the backup when the main model used up the time budget", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const hang = vi.fn(
+      (_: unknown, init?: RequestInit) =>
+        new Promise<Response>((_, reject) =>
+          init!.signal!.addEventListener("abort", () =>
+            reject(new DOMException("aborted", "AbortError")),
+          ),
+        ),
+    );
+    const propose = modelFromEnv(
+      { ...env, LLM_TIMEOUT_MS: "50", LLM_FALLBACK_MODEL: "backup-model" },
+      hang as unknown as typeof fetch,
+    )!;
+    expect(await propose(REQUEST)).toBeNull();
+    expect(hang).toHaveBeenCalledTimes(1);
+  });
+
   it("caps model calls per minute (LLM_MAX_PER_MIN)", async () => {
     const logs = vi.spyOn(console, "log").mockImplementation(() => {});
     const f = vi.fn(async () => reply(JSON.stringify(GOOD)));

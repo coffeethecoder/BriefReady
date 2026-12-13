@@ -1,3 +1,4 @@
+import { applyReply, type ReplyAnswer } from "@/lib/pipeline/applyReply";
 import { derive } from "@/lib/pipeline/derive";
 import type { Tone } from "@/lib/pipeline/questions";
 import type { AnalysisResult, ProjectType, Question, ReviewItem } from "@/lib/types";
@@ -17,6 +18,7 @@ export interface State {
   tone: Tone;
   hiddenQuestionItemIds: string[];
   activeItemId: string | null;
+  replyText: string; // the client's reply, for the client-reply step (browser only)
 }
 
 export const initialState: State = {
@@ -30,6 +32,7 @@ export const initialState: State = {
   tone: "friendly",
   hiddenQuestionItemIds: [],
   activeItemId: null,
+  replyText: "",
 };
 
 export type Action =
@@ -50,6 +53,8 @@ export type Action =
   | { type: "addQuestion" }
   | { type: "setActive"; id: string | null }
   | { type: "restore"; state: Partial<State> }
+  | { type: "setReply"; text: string }
+  | { type: "applyReply"; answers: ReplyAnswer[] }
   | { type: "clear" };
 
 /** Rerun gaps → brief → questions after an edit (spec §7.5–7.7, task 2.5). */
@@ -96,6 +101,7 @@ export function reducer(s: State, a: Action): State {
         editingRequest: false,
         hiddenQuestionItemIds: [],
         activeItemId: null,
+        replyText: "",
         projectTypeChoice: a.result.projectTypeSource === "user" ? a.result.projectType : "auto",
         tone: "friendly",
       };
@@ -174,6 +180,10 @@ export function reducer(s: State, a: Action): State {
       return s.activeItemId === a.id ? s : { ...s, activeItemId: a.id };
     case "restore":
       return { ...s, ...a.state, status: a.state.result ? "done" : "idle", error: null };
+    case "setReply":
+      return { ...s, replyText: a.text };
+    case "applyReply":
+      return r ? rederive(s, { ...r, items: applyReply(r.items, a.answers) }) : s;
     case "clear":
       return initialState;
   }
@@ -186,5 +196,15 @@ function withQuestions(s: State, f: (qs: Question[]) => Question[]): State {
 /** What is saved to localStorage (H5: only in this browser, never on the server). */
 export function draftOf(s: State): Partial<State> {
   const { text, mask, result, editingRequest, tone, hiddenQuestionItemIds, projectTypeChoice } = s;
-  return { text, mask, result, editingRequest, tone, hiddenQuestionItemIds, projectTypeChoice };
+  const { replyText } = s;
+  return {
+    text,
+    mask,
+    result,
+    editingRequest,
+    tone,
+    hiddenQuestionItemIds,
+    projectTypeChoice,
+    replyText,
+  };
 }

@@ -15,6 +15,7 @@ import {
   type ProjectType,
 } from "@/lib/types";
 import { parseDraft } from "@/state/draft";
+import type { ReplyAnswer } from "@/lib/pipeline/applyReply";
 import { DRAFT_KEY, draftOf, hasUserEdits, initialState, reducer } from "@/state/store";
 import { BriefPanel } from "./BriefPanel";
 import {
@@ -118,6 +119,52 @@ export function App() {
 
   const onAnalyze = () => (hasUserEdits(result) ? setConfirm("reanalyse") : runAnalysis());
 
+  // Client-reply step: the server matches the reply to open points and checks every quote
+  // against the reply; the browser applies the answers and reruns gaps → brief → questions.
+  const applyClientReply = async (): Promise<string> => {
+    if (!result) return "";
+    const open = result.items.filter((i) => !i.dismissed && i.label !== "confirmed");
+    const questionText = new Map(result.questions.map((q) => [q.itemId, q.text]));
+    const sent = result.questions.filter((q) => q.text.trim()); // same order as the copied email
+    try {
+      const res = await fetch("/api/reply", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          reply: state.replyText,
+          mask: state.mask,
+          open: open.slice(0, 80).map((i) => ({
+            id: i.id,
+            decisionKey: i.decisionKey,
+            statement: i.statement.slice(0, 300),
+            question: questionText.get(i.id)?.slice(0, 500),
+          })),
+          questionItemIds: sent.slice(0, 20).map((q) => q.itemId),
+        }),
+      });
+      const body = await res.json().catch(() => ({ error: "internal" }));
+      if (!res.ok)
+        return body.error === "rate_limited"
+          ? `Too many requests in a minute. Try again in ${body.retryAfterSec ?? 60} seconds.`
+          : "Couldn't read the reply. Please try again.";
+      const answers = body.answers as ReplyAnswer[];
+      if (!answers.length)
+        return "The reply didn't clearly answer any open point, so nothing changed.";
+      dispatch({ type: "applyReply", answers });
+      const n = (l: string) => answers.filter((a) => a.label === l).length;
+      const [yes, vague] = [n("confirmed"), n("unclear")];
+      return [
+        yes && `${yes} point${yes > 1 ? "s" : ""} confirmed`,
+        vague && `${vague} still unclear (the reply was vague)`,
+      ]
+        .filter(Boolean)
+        .join(", ")
+        .concat(". Each one quotes the reply; check them in Review.");
+    } catch {
+      return "Couldn't reach the server. Check your connection and try again.";
+    }
+  };
+
   const copy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -140,9 +187,21 @@ export function App() {
     setTab("request");
     focusLater("#request-text");
   };
-  const start = (text?: string) => {
-    setView("desk");
+  // Record view switches in history, so the browser's Back button returns to the previous
+  // screen instead of leaving BriefReady.
+  const go = (next: "intro" | "desk") => {
+    history.replaceState({ view }, "");
+    history.pushState({ view: next }, "", next === "desk" ? "#desk" : location.pathname);
+    setView(next);
     window.scrollTo(0, 0);
+  };
+  useEffect(() => {
+    const onPop = (e: PopStateEvent) => setView(e.state?.view ?? null);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  const start = (text?: string) => {
+    go("desk");
     if (text) loadSample(text);
     else focusLater("#request-text");
   };
@@ -223,7 +282,14 @@ export function App() {
     </Empty>
   );
   const questions = result ? (
-    <QuestionsPanel result={result} tone={state.tone} dispatch={dispatch} onCopy={copy} />
+    <QuestionsPanel
+      result={result}
+      tone={state.tone}
+      replyText={state.replyText}
+      dispatch={dispatch}
+      onCopy={copy}
+      onApplyReply={applyClientReply}
+    />
   ) : (
     <Empty icon={<MessageSquareText aria-hidden className="size-6" />}>
       Up to 7 questions for the client appear here after analysis.
@@ -250,7 +316,7 @@ export function App() {
               </div>
               {view === "desk" ? (
                 <>
-                  <button type="button" className={btnGhost} onClick={() => setView("intro")}>
+                  <button type="button" className={btnGhost} onClick={() => go("intro")}>
                     How it works
                   </button>
                   <label className="flex items-center gap-2 text-sm font-medium text-stone-800">
@@ -311,7 +377,7 @@ export function App() {
 
             <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-4">
               {isDesktop ? (
-                <div className="grid grid-cols-[30fr_35fr_35fr] items-start gap-6 pt-3">
+                <div className="grid grid-cols-[minmax(0,30fr)_minmax(0,35fr)_minmax(0,35fr)] items-start gap-6 pt-3">
                   <div className={card}>{request}</div>
                   <div className={card}>{review}</div>
                   <Tabs.Root
@@ -545,7 +611,7 @@ const HOW: [string, string][] = [
   ],
   [
     "Send the questions",
-    "Copy the brief and up to 7 questions as an email or chat message. Nothing is sent for you.",
+    "Copy up to 7 questions as an email or chat message. When the client answers, paste their reply and the brief fills in.",
   ],
 ];
 

@@ -12,8 +12,11 @@ Rules:
 6. "missing" = a decision from the DECISION LIST for this project type that the request does not mention at all. "quote" must be null. Give a one-sentence "reason" explaining why it matters.
 7. "statement" = a neutral restatement in under 140 characters. For missing items, name the decision, e.g. "Number of pages not stated".
 8. If unsure between confirmed and unclear, choose unclear. If unsure whether something is mentioned, do not mark it confirmed.
-9. Split compound sentences into separate items when they contain separate requirements.
+9. One item per decision. When one sentence settles several decisions, make one item for each, and quote only the words for that decision (e.g. "track orders, chat with support and pay by card" is three feature items).
 10. Choose "projectType" from the allowed list; use "other" if none fits.
+11. A question the client asks you ("can you also do the logo?") or something put off for later ("the Android version can wait", "we'll sort out the domain later") is "unclear", not "confirmed".
+12. Choose the "decisionKey" whose label matches what the quote is about: colours, fonts and look → the style decision; named platforms or social networks → the channels/platform decision; a start or due date → the deadline decision.
+13. Never list a decision as "missing" if one of your confirmed or unclear items already covers it (e.g. "approval from our director" covers sign-off; "a one-page site" covers the page count; "LinkedIn" covers channels).
 
 Respond ONLY with one JSON object and no other text, in this shape (at most 40 items):
 {"projectType": "website" | "mobile_app" | "branding_design" | "content_marketing" | "other",

@@ -23,6 +23,7 @@ const item = z.object({
   source: z.enum(["model", "rules", "checklist", "user"]),
   editedByUser: z.boolean(),
   userNote: z.string().optional(),
+  reply: z.object({ quote: z.string() }).optional(),
   dismissed: z.boolean(),
 });
 
@@ -85,13 +86,14 @@ const result = z
   );
 
 const draft = z.object({
-  text: z.string().max(20_000),
+  text: z.string(),
   mask: z.boolean(),
   result: result.nullable(),
   editingRequest: z.boolean(),
   tone: z.enum(["friendly", "formal"]),
   hiddenQuestionItemIds: z.array(z.string()),
   projectTypeChoice: z.union([projectType, z.literal("auto")]),
+  replyText: z.string().default(""), // absent in drafts saved before the client-reply step
 });
 
 /** A saved draft, checked; null if it is missing, corrupt or from an incompatible version. */

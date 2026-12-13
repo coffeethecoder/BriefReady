@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { modelFromEnv } from "@/lib/llm/client";
+import { proposeWith, sharedChat } from "@/lib/llm/client";
 import { analyze } from "@/lib/pipeline";
 import { log } from "@/lib/server/log";
 import { checkRateLimit } from "@/lib/server/rateLimit";
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
       mask: parsed.data.mask,
       projectTypeOverride: parsed.data.projectTypeOverride,
       maxChars: MAX_INPUT_CHARS,
-      propose: modelFromEnv(), // null unless a free model key is configured → rules-only
+      propose: proposeWith(sharedChat()), // null unless a model key is configured → rules-only
     });
     if (!out.ok) {
       log({ route, status: 400, errorCode: out.error });

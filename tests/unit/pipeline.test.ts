@@ -193,6 +193,27 @@ describe("gaps", () => {
     expect(keys("missing")).not.toContain("concept_count");
   });
 
+  it("drops a model 'missing' item when its hint is in the request, like the checklist", () => {
+    const t = "Need a landing page. Our team signs off by email.";
+    const modelMissing = {
+      id: "m1",
+      category: "acceptance" as const,
+      label: "missing" as const,
+      statement: "Sign-off not stated",
+      quote: null,
+      span: null,
+      reason: "Needed.",
+      decisionKey: "sign_off",
+      vagueTerms: [],
+      source: "model" as const,
+      editedByUser: false,
+      dismissed: false,
+    };
+    const out = gaps([modelMissing], "website", t);
+    expect(out.some((i) => i.decisionKey === "sign_off" && i.label === "missing")).toBe(false);
+    expect(gaps([modelMissing], "website", "Need a landing page.")).toContainEqual(modelMissing);
+  });
+
   it("a hint keyword prevents a missing item", () => {
     const t = "I need a website, will send all the photos and text myself.";
     const { items } = rulesOnly(t, "website");

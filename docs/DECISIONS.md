@@ -115,3 +115,41 @@ In the 5 s run, 6 of 22 calls got a 503 or timed out and fell back to rules. A f
 ### 2026-12-12: hard rule 1 covers the client reply (user decision)
 
 The Round 2 PDF committed to a client-reply step "under the same no-citation rule". Rule 1 now reads: a confirmed or unclear item needs a quote found in the request **or in the pasted client reply**. Reply quotes go through the same verifier against the reply text, and the item shows where its quote came from. Approved by the user on 12 Dec.
+
+### 2026-12-12: Round 3, Improvement 1: prompt, lexicon and checklist tuning (Gemini, 22 requests × 3)
+
+Eval now repeats each request (`EVAL_REPEAT=3`) and reports the mean and worst run, the fallback rate, and real vs synthetic requests separately. All runs below are `gemini-3.5-flash-lite` with a 5 s cap, measured on the working tree on top of e0c7353. Result files: `eval/results/2026-12-12-e0c7353-*`.
+
+| Step                                        | Confirmed recall    | Unclear recall  | False confirmed   | Missing recall | False missing | Fallback     | p95   |
+| ------------------------------------------- | ------------------- | --------------- | ----------------- | -------------- | ------------- | ------------ | ----- |
+| Baseline (Round 2 prompt)                   | 86.3% (worst 82.4%) | 94.8%           | 4.4% (worst 6.7%) | 97.8%          | 7 (worst 9)   | 0%           | 3.0 s |
+| 1. Prompt v2 + hint rule for model items    | 89.7% (88.2%)       | 93.3%           | 4.4% (4.4%)       | 96.0%          | 2.3 (3)       | 0%           | 3.0 s |
+| 2. + deferral and vague-owner lexicon terms | 89.7%\*             | 100%\*          | 0% (0%)           | 97.8%\*        | 3\*           | 33% (outage) | 3.5 s |
+| 3. + natural checklist hints (final)        | **93.1% (89.7%)**   | **100% (100%)** | **0% (0%)**       | 96.0% (95.6%)  | **0 (0)**     | 0%           | 3.2 s |
+
+\*Step 2: Gemini failed on half the calls in passes 1–2 (a temporary free-tier limit; the backup model failed too, so it was account-wide). Figures are from the clean pass 3.
+
+Invented-fact candidates in every run were checked by hand and are in the request ("doctors", "patients", "for a school annual day", "1 March 2027", "for our laundry service"): 0 invented.
+
+What changed:
+
+1. **Prompt v2:** one item per decision with a quote covering only that decision; a client's question or something deferred is unclear; pick the decision key by what the quote is about; never list as missing a decision another item already covers. The examples in the prompt deliberately use different wording from the test set.
+2. **Gap check:** a model "missing" item is dropped when that decision's checklist hints appear in the request, the same test the checklist already used.
+3. **Lexicon (134 → 145 terms):** hedge terms for things put off ("can come later", "can wait", "for now", "later on", "later stage", "phase 2", "decide later", "figure out"); vague-responsibility terms "someone" and "handle". Through hard rule 3, a confirmed item containing them becomes unclear, deterministically.
+4. **Checklist hints:** colour/palette/font words for style; "logo"/"branding" for app design assets; "dark mode", "notification(s)", "search", "chat" for features; "a3"/"a4"/"a5" for design usage.
+
+Rules-only, same changes: unclear recall 86.7% → 95.6%, false missing 5 → 1, everything else unchanged (missing recall 96.7%, confirmed recall 30.9%, false confirmed 0%).
+
+**Caveat:** these fixes were chosen from failures on this synthetic set, so they may fit it too closely. The real-request set (Improvement 2) is the honest check, and the eval reports it separately.
+
+### 2026-12-12: backup model (Improvement 1c)
+
+`LLM_FALLBACK_MODEL` (deployed: `gemini-3.1-flash-lite`, about 2–3 s) is tried when the main model fails fast, within the same 5 s budget. It isn't tried if less than 1.5 s is left. In the healthy runs above it never triggered. During the step-2 outage both models failed, so a backup on a different provider (OpenRouter free model, via `LLM_FALLBACK_BASE_URL` / `LLM_FALLBACK_API_KEY`) is the next step if fallbacks matter in judging. Unit-tested with mocked failures.
+
+### 2026-12-12: client-reply step (Round 3, improvement 3)
+
+- **Where it lives:** a "Client replied?" box at the end of the Questions tab, because the reply answers those questions. A second API route (`/api/reply`) keeps the analysis route unchanged; both are stateless and log no text.
+- **Three matchers, most reliable first:** numbered answer lines map to the questions in the order they were copied (the email and chat exports number them); then the model; then the rules engine on the reply, by decision key. The catch-all `other` key never matches, because it paired a "maybe" in one answer with an unrelated vague point in testing.
+- **Same rules as the analysis:** every answer quotes the reply exactly (rule 1, extended on 12 Dec), and vague answers stay Unclear (rule 3), e.g. "Not sure yet, maybe later" for hosting. Masking applies to the reply too.
+- **No new storage:** the reply lives in the browser draft only (`replyText`, optional in the draft schema so older drafts still load).
+- **Bug found on the way:** `/api/analyze` created the model caller inside each request, so the per-minute cap and the 3-failure pause never took effect in production. Both routes now share one caller per server instance.

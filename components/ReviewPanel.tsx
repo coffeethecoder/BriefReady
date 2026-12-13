@@ -173,6 +173,7 @@ function ReviewItemCard({
           <LabelBadge label={item.label} />
           {item.source === "rules" && <Tag>found by rules</Tag>}
           {item.source === "checklist" && <Tag>from checklist</Tag>}
+          {item.reply && <Tag>from client reply</Tag>}
           {item.editedByUser && <Tag>edited by you</Tag>}
           {item.dismissed && <Tag>dismissed</Tag>}
         </div>
@@ -253,6 +254,11 @@ function ReviewItemCard({
       )}
       {item.reason && item.label !== "confirmed" && (
         <p className="mt-1 text-stone-600">{item.reason}</p>
+      )}
+      {item.reply && (
+        <p className="mt-1.5 text-stone-800">
+          Client replied: <span className="font-display italic">“{item.reply.quote}”</span>
+        </p>
       )}
       {item.userNote && <p className="mt-1 text-stone-600">Note: {item.userNote}</p>}
     </li>

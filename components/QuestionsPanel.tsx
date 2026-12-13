@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Copy, Plus, Trash2 } from "lucide-react";
-import type { Dispatch } from "react";
+import { ArrowDown, ArrowUp, Copy, MailCheck, Plus, Trash2 } from "lucide-react";
+import { useState, type Dispatch } from "react";
 import { questionsToChat, questionsToEmail } from "@/lib/pipeline/export";
 import type { Tone } from "@/lib/pipeline/questions";
 import type { AnalysisResult } from "@/lib/types";
 import type { Action } from "@/state/store";
-import { btn, btnGhost } from "./LabelBadge";
+import { btn, btnGhost, btnPrimary } from "./LabelBadge";
 
 const PRIORITY_WORD = { blocking: "Blocking", quality: "Quality", nice: "Nice to know" } as const;
 const PRIORITY_STYLE = {
@@ -18,13 +18,17 @@ const PRIORITY_STYLE = {
 export function QuestionsPanel({
   result,
   tone,
+  replyText,
   dispatch,
   onCopy,
+  onApplyReply,
 }: {
   result: AnalysisResult;
   tone: Tone;
+  replyText: string;
   dispatch: Dispatch<Action>;
   onCopy: (text: string) => void;
+  onApplyReply: () => Promise<string>;
 }) {
   const qs = result.questions;
   const ready = qs.filter((q) => q.text.trim());
@@ -133,6 +137,61 @@ export function QuestionsPanel({
           <Plus aria-hidden className="size-4" /> Add question
         </button>
       </div>
+      <ReplyBox text={replyText} dispatch={dispatch} onApply={onApplyReply} />
+    </section>
+  );
+}
+
+/** Step 4: paste the client's answers; points they settle move to Confirmed, quoting the reply. */
+function ReplyBox({
+  text,
+  dispatch,
+  onApply,
+}: {
+  text: string;
+  dispatch: Dispatch<Action>;
+  onApply: () => Promise<string>;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  return (
+    <section
+      aria-labelledby="reply-h"
+      className="mt-2 flex flex-col gap-2 border-t-[1.5px] border-ink pt-4"
+    >
+      <h3 id="reply-h" className="flex items-center gap-2 font-display text-lg font-semibold">
+        <MailCheck aria-hidden className="size-5 text-pen" /> Client replied?
+      </h3>
+      <label htmlFor="reply-text" className="text-sm text-stone-800">
+        Paste their answers. Points the reply settles move to Confirmed and quote it. Numbered
+        answers (1., 2., …) match the questions in the order you copied them.
+      </label>
+      <textarea
+        id="reply-text"
+        rows={5}
+        value={text}
+        onChange={(e) => dispatch({ type: "setReply", text: e.target.value })}
+        placeholder="Paste the client's reply here…"
+        className="pad w-full resize-y border-[1.5px] border-ink/25 text-ink placeholder:font-hand placeholder:text-xl placeholder:text-stone-600 focus:border-ink"
+      />
+      <div>
+        <button
+          type="button"
+          className={btnPrimary}
+          disabled={!text.trim() || busy}
+          onClick={async () => {
+            setBusy(true);
+            setMessage("");
+            setMessage(await onApply());
+            setBusy(false);
+          }}
+        >
+          {busy ? "Reading the reply…" : "Update from reply"}
+        </button>
+      </div>
+      <p role="status" className="text-sm text-stone-800">
+        {message}
+      </p>
     </section>
   );
 }

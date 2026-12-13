@@ -54,6 +54,7 @@ export interface ReviewItem {
   source: ItemSource;
   editedByUser: boolean;
   userNote?: string; // e.g. "confirmed by client on call, 5 Dec"
+  reply?: { quote: string }; // set by the client-reply step: exact words from the client's reply
   dismissed: boolean;
 }
 

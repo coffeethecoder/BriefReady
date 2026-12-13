@@ -5,7 +5,8 @@ Paste a client's project request (from chat or email) and get a draft you can ch
 - the **original request**, with the phrases the review relies on underlined;
 - a **review** where every point is **Confirmed**, **Unclear** or **Missing** (text + icon, never colour alone), and every confirmed or unclear point quotes the request;
 - an **editable brief and deliverables checklist** filled **only** from confirmed points, with everything else marked _To be confirmed_;
-- **up to 7 prioritised questions** for the client, copyable as an email or a chat message.
+- **up to 7 prioritised questions** for the client, copyable as an email or a chat message;
+- a **client-reply step**: paste the client's answers and the points they settle move to Confirmed, each quoting the reply, so the brief fills in.
 
 **Core rule: no citation, no claim.** BriefReady never presents a guess as a fact.
 
@@ -52,6 +53,7 @@ npm run dev                  # http://localhost:3000
 | `LLM_API_KEY`        | _(empty)_                      | Optional. Free model key. Empty = rules-only.                                                 |
 | `LLM_MODEL`          | _(empty)_                      | Model id, e.g. a `:free` model on OpenRouter or a Gemini model.                               |
 | `LLM_BASE_URL`       | `https://openrouter.ai/api/v1` | Any OpenAI-compatible API. Gemini: `https://generativelanguage.googleapis.com/v1beta/openai`. |
+| `LLM_FALLBACK_MODEL` | _(empty)_                      | Optional backup model, tried in the same time budget if the main one fails fast.              |
 | `LLM_TIMEOUT_MS`     | `5000`                         | Past this, the rules-only result is returned (quiet note, no wait).                           |
 | `LLM_MAX_PER_MIN`    | `10`                           | Model calls per minute per instance; extra requests use rules only (protects free quota).     |
 | `MAX_INPUT_CHARS`    | `10000`                        | Request length limit.                                                                         |
@@ -64,7 +66,7 @@ npm run dev                  # http://localhost:3000
 | `npm run dev`       | Dev server                                                                 |
 | `npm run build`     | Production build                                                           |
 | `npm run lint`      | ESLint                                                                     |
-| `npm test`          | Unit tests (Vitest, 90 tests)                                              |
+| `npm test`          | Unit tests (Vitest, 109 tests)                                             |
 | `npm run e2e`       | End-to-end tests (Playwright; first run `npx playwright install chromium`) |
 | `npm run eval`      | Runs the 22-request test set and writes `eval/results/*.json`              |
 | `npm run typecheck` | TypeScript, strict                                                         |

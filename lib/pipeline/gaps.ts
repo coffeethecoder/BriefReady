@@ -27,7 +27,7 @@ export function gaps(
   displayText: string,
 ): ReviewItem[] {
   const decisions = decisionsFor(projectType);
-  const applicable = new Set(decisions.map((d) => d.key));
+  const byKey = new Map(decisions.map((d) => [d.key, d]));
   const text = normalise(displayText).text;
   const live = (i: ReviewItem) => !i.dismissed;
   const covered = new Set(
@@ -39,8 +39,10 @@ export function gaps(
     if (i.editedByUser || i.label !== "missing") return true;
     if (i.source === "checklist") return false; // rebuilt below
     if (i.decisionKey === "other") return ++otherMissing <= MAX_OTHER_MISSING;
-    // Model "missing" that contradicts a stated item, or doesn't apply to this project type.
-    return applicable.has(i.decisionKey) && !covered.has(i.decisionKey);
+    // Model "missing" that contradicts a stated item, doesn't apply to this project type, or whose
+    // checklist hints appear in the request (the same test the checklist itself uses).
+    const d = byKey.get(i.decisionKey);
+    return !!d && !covered.has(d.key) && !d.hints.some((h) => hasHint(text, h));
   });
 
   const present = new Set(kept.map((i) => i.decisionKey));

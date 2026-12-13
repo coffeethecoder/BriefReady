@@ -34,6 +34,7 @@ body {
     var(--background);
   color: var(--foreground);
   font-family: var(--font-body), Arial, Helvetica, sans-serif;
+  overflow-wrap: break-word; /* long URLs or unbroken text wrap instead of overflowing */
 }
 
 /* Visible focus ring for keyboard users (WCAG 2.4.7). */

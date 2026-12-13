@@ -10,8 +10,9 @@ export default function Privacy() {
       <h2 className="text-lg font-semibold">What happens to the text you paste</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          The request is sent to our server only to create the review. It is not stored there and is
-          never written to logs. Logs record only timing, status and item counts.
+          The request, and any client reply you paste, is sent to our server only to create the
+          review. It is not stored there and is never written to logs. Logs record only timing,
+          status and item counts.
         </li>
         <li>
           The review is made by BriefReady&apos;s own rules (word lists, date and amount patterns,
@@ -19,11 +20,13 @@ export default function Privacy() {
           the text is also sent, as data to analyse, to a free AI model (Google Gemini, or a model
           on OpenRouter). Free tiers of these services may keep submitted text and use it to improve
           their products, so use <strong>Mask contact details</strong> for anything personal. Every
-          confirmed or unclear point must quote your request exactly, or it is discarded.
+          confirmed or unclear point must quote your request (or the client&apos;s reply) exactly,
+          or it is discarded.
         </li>
         <li>
           Turn on <strong>Mask contact details</strong> to replace emails and phone numbers with
-          [email] and [phone] before anything is analysed.
+          [email] and [phone] in the request and in the client&apos;s reply before anything is
+          analysed.
         </li>
       </ul>
       <h2 className="text-lg font-semibold">What stays in your browser</h2>

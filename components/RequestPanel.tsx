@@ -53,6 +53,7 @@ export function RequestPanel({
   }
 
   const tooShort = len < MIN;
+  const tooLong = text.length > MAX; // no maxLength: a long paste is shown, not silently cut
   return (
     <section aria-labelledby="request-h" className="flex flex-col gap-3">
       <StepHeading n={1} id="request-h">
@@ -66,21 +67,25 @@ export function RequestPanel({
         value={text}
         onChange={(e) => dispatch({ type: "setText", text: e.target.value })}
         placeholder="Paste the client's message here…"
-        maxLength={MAX}
         rows={12}
         className="pad w-full resize-y border-[1.5px] border-ink/25 text-ink shadow-[inset_0_2px_6px_-3px_rgb(29_27_23/0.25)] transition placeholder:font-hand placeholder:text-xl placeholder:text-stone-600 focus:border-ink"
         aria-describedby="request-count request-privacy"
       />
       {options}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span id="request-count" className="text-sm tabular-nums text-stone-600" aria-live="polite">
+        <span
+          id="request-count"
+          className={`text-sm tabular-nums ${tooLong ? "font-semibold text-rose-800" : "text-stone-600"}`}
+          aria-live="polite"
+        >
           {text.length.toLocaleString("en-IN")} / 10,000
           {len > 0 && tooShort ? ` · at least ${MIN} characters` : ""}
+          {tooLong ? ` · too long: shorten by ${(text.length - MAX).toLocaleString("en-IN")}` : ""}
         </span>
         <button
           type="button"
           className={btnPrimary}
-          disabled={tooShort || status === "loading"}
+          disabled={tooShort || tooLong || status === "loading"}
           onClick={onAnalyze}
         >
           <PenLine aria-hidden className="size-4" />

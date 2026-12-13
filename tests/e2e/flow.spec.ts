@@ -61,7 +61,7 @@ test("3. copy questions as email", async ({ page }) => {
   await page.getByRole("tab", { name: /Questions/ }).click();
   const first = await page.getByLabel("Question 1", { exact: true }).inputValue();
   await page.getByRole("button", { name: "Copy as email" }).click();
-  await expect(page.getByRole("status")).toHaveText("Copied");
+  await expect(page.getByRole("status").filter({ hasText: "Copied" })).toBeVisible();
   const copied = await page.evaluate(() => (window as unknown as { __copied: string[] }).__copied);
   expect(copied.at(-1)).toContain("Hi [client name],");
   expect(copied.at(-1)).toContain(`1. ${first}`);
@@ -88,4 +88,48 @@ test("5. reload restores the draft; Clear empties it", async ({ page }) => {
   await page.reload();
   await page.getByRole("button", { name: "Paste your own request" }).click(); // no draft: info screen
   await expect(page.getByLabel("Paste one project request")).toHaveValue("");
+});
+
+test("6. holds up: bad draft, Back button, too-long paste", async ({ page }) => {
+  // A corrupt draft (e.g. from an older version) is dropped with a notice, not a crash.
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "briefready:draft:v1",
+      JSON.stringify({ text: "old", result: { items: 1 } }),
+    ),
+  );
+  await page.reload();
+  await page.getByRole("button", { name: "Paste your own request" }).click();
+  await expect(page.getByText("Your saved draft couldn't be restored")).toBeVisible();
+
+  // Back returns to the info screen instead of leaving the site; Forward returns to the desk.
+  await page.goBack();
+  await expect(page.getByRole("button", { name: "Try the bakery example" })).toBeVisible();
+  await page.goForward();
+  const box = page.getByLabel("Paste one project request");
+  await expect(box).toBeVisible();
+
+  // A paste over 10,000 characters is kept whole and blocked with a clear count.
+  await box.fill("Need a website with 5 pages. ".repeat(400));
+  await expect(page.getByText(/too long: shorten by 1,600/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Analyse request" })).toBeDisabled();
+});
+
+test("7. client reply confirms the answered point, quoting the reply", async ({ page }) => {
+  await analyse(page);
+  await page.getByRole("tab", { name: /Questions/ }).click();
+  const questions = await page
+    .locator('textarea[aria-label^="Question "]')
+    .evaluateAll((ts) => ts.map((t) => (t as HTMLTextAreaElement).value));
+  const n = questions.findIndex((q) => /budget/i.test(q)) + 1;
+  expect(n).toBeGreaterThan(0);
+
+  await page.getByLabel(/Paste their answers/).fill(`Hi!\n${n}. Budget is ₹30,000, fixed.`);
+  await page.getByRole("button", { name: "Update from reply" }).click();
+  await expect(page.getByText(/^1 point confirmed/)).toBeVisible();
+  await expect(page.getByText("from client reply")).toBeVisible();
+  await expect(page.getByText("Client replied: “Budget is ₹30,000, fixed.”")).toBeVisible();
+
+  await page.getByRole("tab", { name: "Brief" }).click();
+  await expect(page.getByLabel("Budget", { exact: true })).toHaveValue("Budget is ₹30,000, fixed.");
 });
