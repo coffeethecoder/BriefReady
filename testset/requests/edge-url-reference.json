@@ -1,0 +1,22 @@
+{
+  "id": "edge-url-reference",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Make my website like https://www.zomato.com but for my tiffin service. Budget 1L.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "budget",
+        "quoteContains": "1L"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "like https://www.zomato.com"
+      }
+    ],
+    "missing": ["page_count", "content_owner", "deadline_date", "sign_off"]
+  }
+}

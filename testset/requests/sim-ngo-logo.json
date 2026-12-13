@@ -1,0 +1,30 @@
+{
+  "id": "sim-ngo-logo",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "Our NGO 'Roshni' needs a logo. We help girls in rural Bihar get education. Want something warm and hopeful. We can't pay much — maybe ₹5,000? We also need the logo for T-shirts and banners.",
+  "projectType": "branding_design",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "design_deliverables",
+        "quoteContains": "needs a logo"
+      },
+      {
+        "decisionKey": "usage_context",
+        "quoteContains": "T-shirts and banners"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "warm and hopeful"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "maybe ₹5,000"
+      }
+    ],
+    "missing": ["concept_count", "file_formats", "deadline_date", "revision_rounds", "sign_off"]
+  }
+}

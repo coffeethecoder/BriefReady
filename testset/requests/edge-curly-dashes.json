@@ -1,0 +1,30 @@
+{
+  "id": "edge-curly-dashes",
+  "source": "synthetic",
+  "consent": true,
+  "text": "We’d like a “modern yet classic” look — 6 pages — budget ₹40,000 — live by 1 March 2027.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "6 pages"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹40,000"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "1 March 2027"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "modern yet classic"
+      }
+    ],
+    "missing": ["content_owner", "hosting_domain", "sign_off", "core_features"]
+  }
+}

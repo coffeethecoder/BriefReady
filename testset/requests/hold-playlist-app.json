@@ -1,0 +1,38 @@
+{
+  "id": "hold-playlist-app",
+  "source": "simulated-holdout",
+  "consent": true,
+  "text": "App requirements:\n* iOS only\n* Sign in with Apple\n* Users can create and share playlists\n* Subscription ₹99/month via App Store\n* Timeline: flexible\n* Budget: TBD",
+  "projectType": "mobile_app",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "iOS only"
+      },
+      {
+        "decisionKey": "user_accounts",
+        "quoteContains": "Sign in with Apple"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "create and share playlists"
+      },
+      {
+        "decisionKey": "payments",
+        "quoteContains": "Subscription ₹99/month"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "Timeline: flexible"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "Budget: TBD"
+      }
+    ],
+    "missing": ["backend_data", "design_assets", "sign_off"]
+  }
+}

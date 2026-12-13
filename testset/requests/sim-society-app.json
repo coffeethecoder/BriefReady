@@ -1,0 +1,41 @@
+{
+  "id": "sim-society-app",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "Our housing society (240 flats) wants an app for maintenance payments, complaint tickets and visitor entry approval. Both Android and iPhone. Committee will approve the final app. Need it live by 1 April 2027. Budget ₹2,50,000.",
+  "projectType": "mobile_app",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "payments",
+        "quoteContains": "maintenance payments"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "complaint tickets"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "visitor entry approval"
+      },
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "Both Android and iPhone"
+      },
+      {
+        "decisionKey": "sign_off",
+        "quoteContains": "Committee will approve"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "1 April 2027"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹2,50,000"
+      }
+    ],
+    "unclear": [],
+    "missing": ["user_accounts", "backend_data", "store_publishing", "design_assets"]
+  }
+}

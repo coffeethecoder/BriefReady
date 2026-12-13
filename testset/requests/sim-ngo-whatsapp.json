@@ -1,0 +1,30 @@
+{
+  "id": "sim-ngo-whatsapp",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "[10:42 am, 3/12/2026] Ritu (NGO): Hi Neel\n[10:42 am, 3/12/2026] Ritu (NGO): we need website for our NGO\n[10:43 am, 3/12/2026] Ritu (NGO): donation option must hai, razorpay se\n[10:44 am, 3/12/2026] Ritu (NGO): hindi aur english dono mein\n[10:45 am, 3/12/2026] Ritu (NGO): budget thoda tight hai, 20-25k\n[10:46 am, 3/12/2026] Ritu (NGO): 26 January tak launch karna hai",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "donation option"
+      },
+      {
+        "decisionKey": "languages",
+        "quoteContains": "hindi aur english dono mein"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "budget",
+        "quoteContains": "20-25k"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "26 January tak"
+      }
+    ],
+    "missing": ["page_count", "content_owner", "hosting_domain", "sign_off"]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "edge-dollar-client",
+  "source": "synthetic",
+  "consent": true,
+  "text": "US client here. Need a Shopify store setup, budget $800, deliver by 1 Feb 2027. Can pay in INR if easier.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "Shopify store setup"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "$800"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "1 Feb 2027"
+      }
+    ],
+    "unclear": [],
+    "missing": ["page_count", "content_owner", "sign_off"]
+  }
+}

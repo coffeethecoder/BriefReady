@@ -523,7 +523,7 @@ export function App() {
 // Folder tabs: the active one joins the page below it.
 const tabList = "flex gap-1 border-b-[1.5px] border-ink";
 const tabTrigger =
-  "-mb-[1.5px] rounded-t-[4px] border-[1.5px] border-transparent px-4 py-1.5 font-display text-base font-semibold text-stone-700 transition hover:text-ink data-[state=active]:border-ink data-[state=active]:border-b-sheet data-[state=active]:bg-sheet data-[state=active]:text-ink";
+  "-mb-[1.5px] whitespace-nowrap rounded-t-[4px] border-[1.5px] border-transparent px-1.5 py-1.5 font-display text-sm font-semibold sm:px-4 sm:text-base text-stone-700 transition hover:text-ink data-[state=active]:border-ink data-[state=active]:border-b-sheet data-[state=active]:bg-sheet data-[state=active]:text-ink";
 const dialogBox =
   "sheet fixed left-1/2 top-1/2 w-[min(92vw,32rem)] -translate-x-1/2 -translate-y-1/2 rounded-[2px] p-6";
 

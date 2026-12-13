@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const BAKERY =
@@ -132,4 +133,23 @@ test("7. client reply confirms the answered point, quoting the reply", async ({ 
 
   await page.getByRole("tab", { name: "Brief" }).click();
   await expect(page.getByLabel("Budget", { exact: true })).toHaveValue("Budget is ₹30,000, fixed.");
+});
+
+test("8. accessibility: no serious or critical axe violations (info, results, mobile)", async ({
+  page,
+}) => {
+  const scan = async (where: string) => {
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    expect(bad.map((v) => `${where}: ${v.id} (${v.nodes.length})`)).toEqual([]);
+  };
+  await scan("info screen");
+  await analyse(page);
+  await scan("results");
+  await page.getByRole("tab", { name: /Questions/ }).click();
+  await scan("questions");
+  await page.setViewportSize({ width: 375, height: 812 });
+  await scan("mobile");
 });

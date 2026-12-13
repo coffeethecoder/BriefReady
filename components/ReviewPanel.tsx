@@ -2,7 +2,7 @@
 
 import * as Menu from "@radix-ui/react-dropdown-menu";
 import { Eye, Info, MoreHorizontal } from "lucide-react";
-import { useState, type Dispatch } from "react";
+import { useRef, useState, type Dispatch } from "react";
 import { CATEGORIES, type Category, type Label, type ReviewItem } from "@/lib/types";
 import type { Action, State } from "@/state/store";
 import {
@@ -153,12 +153,19 @@ function ReviewItemCard({
   onShowInRequest: (id: string) => void;
 }) {
   const [mode, setMode] = useState<Mode>({ kind: "view" });
+  const formOpening = useRef(false);
+  const cardRef = useRef<HTMLLIElement>(null);
+  const openForm = (next: Mode) => {
+    formOpening.current = true;
+    setMode(next);
+  };
   const update = (patch: Partial<ReviewItem>) =>
     dispatch({ type: "updateItem", id: item.id, patch });
 
   return (
     <li
       id={`item-${item.id}`}
+      ref={cardRef}
       tabIndex={-1}
       onMouseEnter={() => item.span && dispatch({ type: "setActive", id: item.id })}
       onMouseLeave={() => dispatch({ type: "setActive", id: null })}
@@ -182,7 +189,19 @@ function ReviewItemCard({
             <MoreHorizontal aria-hidden className="size-4" />
           </Menu.Trigger>
           <Menu.Portal>
-            <Menu.Content align="end" className="sheet z-50 min-w-48 rounded-[2px] p-1 text-sm">
+            <Menu.Content
+              align="end"
+              className="sheet z-50 min-w-48 rounded-[2px] p-1 text-sm"
+              // After "Edit" or "Mark as Confirmed", let the new form keep focus instead of
+              // returning it to the menu button.
+              onCloseAutoFocus={(e) => {
+                if (formOpening.current) {
+                  e.preventDefault();
+                  cardRef.current?.querySelector<HTMLInputElement>("form input")?.focus();
+                }
+                formOpening.current = false;
+              }}
+            >
               <Menu.Label className="px-2 py-1 text-xs font-medium text-stone-600">
                 Change label
               </Menu.Label>
@@ -193,14 +212,14 @@ function ReviewItemCard({
                     key={l}
                     className={menuItem}
                     onSelect={() =>
-                      l === "confirmed" ? setMode({ kind: "confirm" }) : update({ label: l })
+                      l === "confirmed" ? openForm({ kind: "confirm" }) : update({ label: l })
                     }
                   >
                     Mark as {LABEL_META[l].word}
                   </Menu.Item>
                 ))}
               <Menu.Separator className="my-1 h-px bg-ink/20" />
-              <Menu.Item className={menuItem} onSelect={() => setMode({ kind: "edit" })}>
+              <Menu.Item className={menuItem} onSelect={() => openForm({ kind: "edit" })}>
                 Edit statement
               </Menu.Item>
               <Menu.Item
@@ -227,7 +246,7 @@ function ReviewItemCard({
       )}
       {mode.kind === "confirm" && (
         <StatementForm
-          initial={item.label === "missing" ? "" : item.statement}
+          initial="" // the statement describes the gap, not what the client agreed
           confirming
           onCancel={() => setMode({ kind: "view" })}
           onSave={(statement, userNote) => {
@@ -300,7 +319,9 @@ function StatementForm({
           value={statement}
           onChange={(e) => setStatement(e.target.value)}
           maxLength={140}
-          placeholder={confirming ? "e.g. Budget ₹30,000, fixed" : undefined}
+          placeholder={
+            confirming ? "What the client agreed, e.g. ₹30,000 fixed, or 15 Oct 2027" : undefined
+          }
           className={`${input} font-normal`}
         />
       </label>

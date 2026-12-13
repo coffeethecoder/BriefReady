@@ -1,0 +1,38 @@
+{
+  "id": "hinglish-kirana-app",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Hume ek Android app chahiye kirana delivery ke liye. Users order kar sake aur UPI se pay kar sake. Budget 2-3 lakh, agle mahine tak live chahiye. Design aap dekh lo.",
+  "projectType": "mobile_app",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "Android app"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "order kar sake"
+      },
+      {
+        "decisionKey": "payments",
+        "quoteContains": "UPI se pay kar sake"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "budget",
+        "quoteContains": "2-3 lakh"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "agle mahine tak"
+      },
+      {
+        "decisionKey": "design_assets",
+        "quoteContains": "Design aap dekh lo"
+      }
+    ],
+    "missing": ["user_accounts", "store_publishing", "sign_off"]
+  }
+}

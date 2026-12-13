@@ -1,0 +1,34 @@
+{
+  "id": "sim-skin-clinic-tamil",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "Dr. Kavitha's skin clinic, Chennai. Website in English and Tamil. Pages: Home, Treatments, Before/After gallery, Contact. Online appointment booking linked to Google Calendar. We already own drkavitha.in domain. Budget not fixed yet, tell us your price.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "languages",
+        "quoteContains": "English and Tamil"
+      },
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "Pages: Home, Treatments, Before/After gallery, Contact"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "Online appointment booking"
+      },
+      {
+        "decisionKey": "hosting_domain",
+        "quoteContains": "We already own drkavitha.in domain"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "budget",
+        "quoteContains": "Budget not fixed yet"
+      }
+    ],
+    "missing": ["deadline_date", "content_owner", "sign_off", "cms_needed"]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "sim-dental-blogs",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "We are a dental clinic in Pune. Looking for 8 blog articles per month, around 1000 words each, on topics like teeth whitening, braces, root canal. Tone should be friendly but trustworthy. We'll share our doctor's notes for reference. ₹1,500 per article.",
+  "projectType": "content_marketing",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "content_type",
+        "quoteContains": "blog articles"
+      },
+      {
+        "decisionKey": "content_quantity",
+        "quoteContains": "8 blog articles per month"
+      },
+      {
+        "decisionKey": "topics_keywords",
+        "quoteContains": "teeth whitening, braces, root canal"
+      },
+      {
+        "decisionKey": "source_material",
+        "quoteContains": "doctor's notes"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹1,500 per article"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "content_length",
+        "quoteContains": "around 1000 words"
+      },
+      {
+        "decisionKey": "tone_voice",
+        "quoteContains": "friendly but trustworthy"
+      }
+    ],
+    "missing": ["revision_rounds", "sign_off", "deadline_date"]
+  }
+}

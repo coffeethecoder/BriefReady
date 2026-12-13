@@ -1,0 +1,33 @@
+{
+  "id": "sim-real-estate-landing",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "Need a landing page for our new project 'Green Heights' in Noida. Single page with gallery, floor plans, and an enquiry form that sends leads to WhatsApp. Most visitors will come from mobile. Launch with our ad campaign on 10 January 2027. Budget ₹30,000 fixed.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "Single page"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "enquiry form"
+      },
+      {
+        "decisionKey": "devices",
+        "quoteContains": "from mobile"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "10 January 2027"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹30,000 fixed"
+      }
+    ],
+    "unclear": [],
+    "missing": ["content_owner", "hosting_domain", "sign_off", "revision_rounds"]
+  }
+}

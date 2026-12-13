@@ -1,0 +1,34 @@
+{
+  "id": "edge-buried-email",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Hi there,\n\nHope you are doing well and had a great weekend. I got your contact from my cousin Ankit who said you built his gym's website and he is very happy with it. We have been running our family business for almost 30 years now and my father finally agreed that we need to be online, so I am very excited about this.\n\nA bit about us: we sell organic spices and dry fruits from our shop in Indore, mostly to regular customers and a few hotels. Many customers ask if they can order on WhatsApp, which we do now, but it is getting messy.\n\nWhat we need: a website with our products where people can place orders and pay online. We have around 40 products. My sister will write the product descriptions and click the photos. Ideally it should be ready before Diwali next year because that is our biggest season. We were thinking around 50,000 but we are flexible if it is worth it.\n\nAlso, my father wants to be the one who gives the final okay on everything.\n\nThanks a lot,\nPooja",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "place orders and pay online"
+      },
+      {
+        "decisionKey": "content_owner",
+        "quoteContains": "My sister will write the product descriptions and click the photos"
+      },
+      {
+        "decisionKey": "sign_off",
+        "quoteContains": "my father wants to be the one who gives the final okay"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "before Diwali next year"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "around 50,000"
+      }
+    ],
+    "missing": ["hosting_domain", "cms_needed", "revision_rounds"]
+  }
+}

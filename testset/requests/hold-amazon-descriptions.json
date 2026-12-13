@@ -1,0 +1,46 @@
+{
+  "id": "hold-amazon-descriptions",
+  "source": "simulated-holdout",
+  "consent": true,
+  "text": "We need 20 product descriptions for our Amazon listings (kitchen appliances), 150-200 words each, SEO friendly. We'll share the spec sheets. Need them within a week. ₹300 per description.",
+  "projectType": "content_marketing",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "content_type",
+        "quoteContains": "product descriptions"
+      },
+      {
+        "decisionKey": "content_quantity",
+        "quoteContains": "20 product descriptions"
+      },
+      {
+        "decisionKey": "channels",
+        "quoteContains": "Amazon listings"
+      },
+      {
+        "decisionKey": "source_material",
+        "quoteContains": "spec sheets"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹300 per description"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "content_length",
+        "quoteContains": "150-200 words each"
+      },
+      {
+        "decisionKey": "topics_keywords",
+        "quoteContains": "SEO friendly"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "within a week"
+      }
+    ],
+    "missing": ["tone_voice", "sign_off", "revision_rounds"]
+  }
+}

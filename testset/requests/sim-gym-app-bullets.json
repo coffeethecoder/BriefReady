@@ -1,0 +1,37 @@
+{
+  "id": "sim-gym-app-bullets",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "Requirements for FitZone app:\n- Android & iOS\n- Member login with phone OTP\n- Book PT sessions\n- Diet plans uploaded by trainers\n- Razorpay payments\n- Push notifications\nBudget: 3.5 lakh\nDeadline: 28 Feb 2027",
+  "projectType": "mobile_app",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "Android & iOS"
+      },
+      {
+        "decisionKey": "user_accounts",
+        "quoteContains": "Member login with phone OTP"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "Book PT sessions"
+      },
+      {
+        "decisionKey": "payments",
+        "quoteContains": "Razorpay payments"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "3.5 lakh"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "28 Feb 2027"
+      }
+    ],
+    "unclear": [],
+    "missing": ["design_assets", "store_publishing", "maintenance", "sign_off"]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "edge-pipe-table",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Item | Details\nApp type | Android only\nFeatures | Login, Chat, Video call\nBudget | 2 lakh\nTimeline | 3 months",
+  "projectType": "mobile_app",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "Android only"
+      },
+      {
+        "decisionKey": "user_accounts",
+        "quoteContains": "Login"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "Chat, Video call"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "2 lakh"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "3 months"
+      }
+    ],
+    "missing": ["payments", "backend_data", "store_publishing", "sign_off"]
+  }
+}

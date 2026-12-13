@@ -1,0 +1,38 @@
+{
+  "id": "hold-salon-templates",
+  "source": "simulated-holdout",
+  "consent": true,
+  "text": "hey!! need instagram post templates for my salon 💇‍♀️ around 10 designs, canva editable pls. colours same as my logo (attached). budget 4-5k. by next week if poss",
+  "projectType": "branding_design",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "design_deliverables",
+        "quoteContains": "instagram post templates"
+      },
+      {
+        "decisionKey": "file_formats",
+        "quoteContains": "canva editable"
+      },
+      {
+        "decisionKey": "existing_assets",
+        "quoteContains": "colours same as my logo"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "concept_count",
+        "quoteContains": "around 10 designs"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "4-5k"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "by next week if poss"
+      }
+    ],
+    "missing": ["rights_ownership", "revision_rounds", "sign_off"]
+  }
+}

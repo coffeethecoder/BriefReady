@@ -1,0 +1,38 @@
+{
+  "id": "sim-bakery-rebrand",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "We're rebranding our bakery 'Sweet Crumbs'. Need new logo, packaging stickers and Instagram templates. Keep our pink colour, rest is up to you. Want to see concepts within 10 days. Final files in AI, PNG and SVG. Budget 25,000 rupees.",
+  "projectType": "branding_design",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "design_deliverables",
+        "quoteContains": "new logo, packaging stickers and Instagram templates"
+      },
+      {
+        "decisionKey": "existing_assets",
+        "quoteContains": "Keep our pink colour"
+      },
+      {
+        "decisionKey": "file_formats",
+        "quoteContains": "AI, PNG and SVG"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "25,000 rupees"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "rest is up to you"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "within 10 days"
+      }
+    ],
+    "missing": ["concept_count", "rights_ownership", "revision_rounds", "sign_off"]
+  }
+}

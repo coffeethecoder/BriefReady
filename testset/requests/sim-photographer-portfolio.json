@@ -1,0 +1,30 @@
+{
+  "id": "sim-photographer-portfolio",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "I'm a wedding photographer in Jaipur. Need a portfolio website with gallery (around 200 photos), packages page, and a contact form. Want it minimal and elegant like Squarespace templates. Budget up to ₹35,000. Before the wedding season starts in November 2027.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "contact form"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "minimal and elegant like Squarespace"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "up to ₹35,000"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "Before the wedding season"
+      }
+    ],
+    "missing": ["content_owner", "hosting_domain", "sign_off", "revision_rounds"]
+  }
+}

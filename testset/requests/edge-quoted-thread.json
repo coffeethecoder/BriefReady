@@ -1,0 +1,21 @@
+{
+  "id": "edge-quoted-thread",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Re: website quote\n> Hi, can you share your rates for a 4 page site?\nYes, ₹8,000 per page plus hosting extra. Let me know.\n\nHi, this is the client again: please go ahead with 4 pages, Home/About/Services/Contact. Deadline 30 January 2027.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "4 pages, Home/About/Services/Contact"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "30 January 2027"
+      }
+    ],
+    "unclear": [],
+    "missing": ["content_owner", "sign_off", "cms_needed"]
+  }
+}

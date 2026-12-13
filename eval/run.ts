@@ -108,7 +108,8 @@ test("eval", async () => {
   let first = true;
 
   for (let run = 0; run < repeat; run++) {
-    const groups: Record<string, Tally> = { all: tally(), real: tally(), synthetic: tally() };
+    // "all" plus one group per test-set source (real, synthetic, simulated-client…).
+    const groups: Record<string, Tally> = { all: tally() };
     for (const file of files) {
       if (!first && delayMs) await new Promise((r) => setTimeout(r, delayMs));
       first = false;
@@ -126,7 +127,7 @@ test("eval", async () => {
       };
       const near = (s: Span) =>
         items.filter((x) => x.span && x.label !== "missing" && overlaps(x.span, s));
-      const ts = [groups.all, groups[c.source === "real" ? "real" : "synthetic"]];
+      const ts = [groups.all, (groups[c.source] ??= tally())];
       const add = (k: keyof Omit<Tally, "invented" | "latencies">, n = 1) =>
         ts.forEach((t) => (t[k] += n));
 
@@ -202,7 +203,7 @@ test("eval", async () => {
 
   // Mean and worst run per metric, per group (all / real / synthetic).
   const summary = Object.fromEntries(
-    ["all", "real", "synthetic"].map((g) => {
+    Object.keys(runs[0]).map((g) => {
       const per = runs.map((r) => r[g]);
       const keys = Object.keys(per[0]) as (keyof Metrics)[];
       const mean = Object.fromEntries(
@@ -251,13 +252,17 @@ test("eval", async () => {
     ["Fallback to rules", both("fallbackRate"), "≤ 10% with model"],
     ["Latency p95", both("latencyP95Ms", " ms"), "≤ 5 s"],
   ];
-  const real = summary.real.mean as Metrics;
+  const bySource = Object.entries(summary)
+    .filter(([g]) => g !== "all")
+    .map(([g, v]) => {
+      const m = v.mean as Metrics;
+      return `  ${g} (${m.requests}): confirmed ${m.confirmedRecall}%, unclear ${m.unclearRecall}%, missing ${m.missingDecisionRecall}%, false confirmed ${m.falseConfirmed}%, false missing ${m.falseMissing}`;
+    })
+    .join("\n");
   console.log(
     `\nBriefReady eval · ${mode} · ${files.length} requests × ${repeat} · ${sha}\n` +
       rows.map(([a, b, c]) => `${a.padEnd(34)} ${b.padEnd(24)} target ${c}`).join("\n") +
-      (real.requests
-        ? `\n\nReal requests (${real.requests}): missing recall ${real.missingDecisionRecall}%, unclear recall ${real.unclearRecall}%, false missing ${real.falseMissing}`
-        : "\n\nReal requests: none yet") +
+      `\n\nBy source:\n${bySource}` +
       `\n\nWritten to ${path}\n`,
   );
 });

@@ -1,0 +1,38 @@
+{
+  "id": "sim-ca-firm-website",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "Dear Sir/Madam,\n\nWe are Mehta & Associates, a CA firm in Surat. We need a professional website with 6 pages: Home, About, Services, Team, Blog, Contact. Clients should be able to book a consultation online. We will provide the content and team photos. Budget: ₹45,000. We would like it live by 31 March 2027.\n\nRegards,\nNikhil Mehta",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "6 pages"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "book a consultation online"
+      },
+      {
+        "decisionKey": "content_owner",
+        "quoteContains": "We will provide the content and team photos"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹45,000"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "31 March 2027"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "professional website"
+      }
+    ],
+    "missing": ["hosting_domain", "cms_needed", "sign_off", "revision_rounds"]
+  }
+}

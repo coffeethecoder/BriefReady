@@ -1,0 +1,26 @@
+{
+  "id": "edge-contradiction",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Need a 5 page website for my interior design studio. Budget 50k. Actually, make it 40k max, cash is tight this month. Need it by 15 December 2026... no wait, 20 December 2026 is fine.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "5 page website"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "budget",
+        "quoteContains": "40k max"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "20 December 2026"
+      }
+    ],
+    "missing": ["content_owner", "hosting_domain", "sign_off"]
+  }
+}

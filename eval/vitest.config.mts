@@ -5,7 +5,7 @@ export default defineConfig({
   resolve: { alias: { "@": fileURLToPath(new URL("../", import.meta.url)) } },
   test: {
     root: fileURLToPath(new URL("../", import.meta.url)),
-    include: ["eval/run.ts"],
+    include: ["eval/run.ts", "eval/suggest.ts"],
     testTimeout: 1_800_000,
     silent: false,
   },

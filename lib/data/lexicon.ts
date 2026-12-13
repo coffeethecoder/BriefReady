@@ -37,6 +37,12 @@ const KINDS: KindDef[] = [
     reason: "No date is given.",
     questionKey: "vague:time",
     terms: [
+      // Hinglish (Round 3)
+      "jaldi se jaldi",
+      "jitna jaldi ho sake",
+      "turant",
+      "abhi ke abhi",
+      "aaj hi",
       "asap",
       "as soon as possible",
       "quickly",
@@ -61,6 +67,16 @@ const KINDS: KindDef[] = [
     reason: "Relative to an unstated start date.",
     questionKey: "vague:time",
     terms: [
+      // Hinglish (Round 3)
+      "kal tak",
+      "parso tak",
+      "agle hafte",
+      "is hafte",
+      "agle mahine",
+      "is mahine",
+      "ek hafte mein",
+      "do hafte mein",
+      "mahine ke end tak",
       "next week",
       "this week",
       "next month",
@@ -78,6 +94,23 @@ const KINDS: KindDef[] = [
     reason: "Subjective — needs a reference or example.",
     questionKey: "vague:style",
     terms: [
+      // style words from the simulated-client set (13 Dec)
+      "earthy",
+      "warm",
+      "royal",
+      "rich look",
+      "trustworthy",
+      "friendly",
+      // Hinglish (Round 3)
+      "achha sa",
+      "accha sa",
+      "acha sa",
+      "badhiya",
+      "mast",
+      "sundar",
+      "simple sa",
+      "professional sa",
+      "best quality",
       "modern",
       "clean",
       "simple",
@@ -141,6 +174,16 @@ const KINDS: KindDef[] = [
     reason: "Quantity not specified.",
     questionKey: "vague:quantity",
     terms: [
+      // approximate numbers ("around 1000 words"); money has its own rule (13 Dec)
+      "around",
+      "about",
+      "~",
+      // Hinglish (Round 3)
+      "thoda",
+      "kuch",
+      "bahut saare",
+      "bahut sare",
+      "zyada",
       "a few",
       "few",
       "some",
@@ -165,13 +208,25 @@ const KINDS: KindDef[] = [
     reason: "Conditional or open-ended.",
     questionKey: "vague:hedge",
     terms: [
+      // deferrals (13 Dec)
+      "discuss later",
+      "talk later",
+      // Hinglish (Round 3)
+      "shayad",
+      "ho sake to",
+      "ho sake toh",
+      "agar ho sake",
+      "dekhte hain",
+      "baad mein",
       "if possible",
       "maybe",
       "possibly",
       "optional",
       "nice to have",
-      "should be able to",
       "could",
+      // from npm run lexicon:suggest, reviewed 13 Dec
+      "might",
+      "may need",
       // put off for later: not agreed yet
       "can come later",
       "come later",
@@ -218,18 +273,25 @@ const KINDS: KindDef[] = [
     reason: "Budget not exact.",
     questionKey: "vague:budget",
     terms: [
+      // budget left open (13 Dec)
+      "not fixed",
+      "tell us your price",
+      "your price",
+      "quote us",
+      // Hinglish (Round 3)
+      "sasta",
+      "kam budget",
+      "budget mein",
+      "jitna kam ho sake",
       "cheap",
       "affordable",
       "low budget",
       "reasonable",
       "not too expensive",
       "flexible budget",
-      "around",
       "approx",
       "approximately",
       "roughly",
-      "about",
-      "~",
     ],
   },
   {
@@ -238,6 +300,12 @@ const KINDS: KindDef[] = [
     reason: "Who is responsible, and for how long, is not clear.",
     questionKey: "vague:responsibility",
     terms: [
+      // Hinglish (Round 3)
+      "aap dekh lo",
+      "aap sambhal lo",
+      "aap hi kar do",
+      "aap decide karo",
+      "aapki marzi",
       "you can handle",
       "you decide",
       "up to you",

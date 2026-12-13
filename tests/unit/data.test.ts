@@ -87,3 +87,14 @@ describe("samples", () => {
     }
   });
 });
+
+describe("question templates", () => {
+  it("every decision has its own question, so the generic fallback is never used", () => {
+    const missing = DECISIONS.map((d) => d.key).filter((k) => !QUESTION_TEMPLATES[k]);
+    expect(missing).toEqual([]);
+    for (const k of DECISIONS.map((d) => d.key)) {
+      const t = QUESTION_TEMPLATES[k];
+      expect(t.friendly.includes("?") && t.formal.includes("?")).toBe(true); // a real question
+    }
+  });
+});

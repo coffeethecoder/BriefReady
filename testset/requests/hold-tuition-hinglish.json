@@ -1,0 +1,26 @@
+{
+  "id": "hold-tuition-hinglish",
+  "source": "simulated-holdout",
+  "consent": true,
+  "text": "Bhaiya mere tuition centre ki website bana do. Courses, fees, timings aur ek enquiry form. Budget 15 hazaar. Next month se pehle chahiye.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "enquiry form"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "15 hazaar"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "Next month se pehle"
+      }
+    ],
+    "missing": ["content_owner", "hosting_domain", "sign_off", "page_count"]
+  }
+}

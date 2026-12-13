@@ -1,0 +1,26 @@
+{
+  "id": "edge-ddmmyyyy",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Need product catalogue design, 24 pages, deliver by 05/02/2027. Budget 18k.",
+  "projectType": "branding_design",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "design_deliverables",
+        "quoteContains": "product catalogue design"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "05/02/2027"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "budget",
+        "quoteContains": "Budget 18k"
+      }
+    ],
+    "missing": ["file_formats", "usage_context", "revision_rounds", "sign_off"]
+  }
+}

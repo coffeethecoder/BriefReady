@@ -1,0 +1,34 @@
+{
+  "id": "hold-tea-labels",
+  "source": "simulated-holdout",
+  "consent": true,
+  "text": "Looking for a designer for our organic tea brand 'Leaf & Co'. Need logo + label design for 3 tea variants. Should feel natural and premium. Files: AI + PDF. Deadline 10 March 2027, budget ₹22,000.",
+  "projectType": "branding_design",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "design_deliverables",
+        "quoteContains": "logo + label design"
+      },
+      {
+        "decisionKey": "file_formats",
+        "quoteContains": "AI + PDF"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "10 March 2027"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹22,000"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "natural and premium"
+      }
+    ],
+    "missing": ["concept_count", "rights_ownership", "revision_rounds", "sign_off"]
+  }
+}

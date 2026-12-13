@@ -1,0 +1,38 @@
+{
+  "id": "sim-cloud-kitchen-app",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "Cloud kitchen hai hamara. App chahiye jisme customer menu dekhe, order kare, aur live tracking ho. Sirf Android abhi, iOS baad mein. Budget 4 lakh tak. Admin panel bhi chahiye orders manage karne ke liye.",
+  "projectType": "mobile_app",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "menu dekhe, order kare"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "live tracking"
+      },
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "Sirf Android abhi"
+      },
+      {
+        "decisionKey": "backend_data",
+        "quoteContains": "Admin panel"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "iOS baad mein"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "4 lakh tak"
+      }
+    ],
+    "missing": ["payments", "user_accounts", "deadline_date", "store_publishing", "sign_off"]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "hold-youtube-scripts",
+  "source": "simulated-holdout",
+  "consent": true,
+  "text": "Mere YouTube channel ke liye video scripts chahiye, har hafte 2. Topic: personal finance for beginners. Hinglish mein likhna. Per script 1,000 rupees.",
+  "projectType": "content_marketing",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "content_type",
+        "quoteContains": "video scripts"
+      },
+      {
+        "decisionKey": "channels",
+        "quoteContains": "YouTube channel"
+      },
+      {
+        "decisionKey": "content_quantity",
+        "quoteContains": "har hafte 2"
+      },
+      {
+        "decisionKey": "topics_keywords",
+        "quoteContains": "personal finance for beginners"
+      },
+      {
+        "decisionKey": "tone_voice",
+        "quoteContains": "Hinglish mein likhna"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "1,000 rupees"
+      }
+    ],
+    "unclear": [],
+    "missing": ["content_length", "source_material", "sign_off", "deadline_date"]
+  }
+}

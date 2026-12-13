@@ -1,0 +1,42 @@
+{
+  "id": "sim-yoga-app",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "hi! i teach yoga online. want an app (iphone + android) where students can see class schedule, book slots and pay monthly. something simple like Cult.fit but smaller. budget 1.2 lakh. need it in 2 months",
+  "projectType": "mobile_app",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "iphone + android"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "see class schedule"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "book slots"
+      },
+      {
+        "decisionKey": "payments",
+        "quoteContains": "pay monthly"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "1.2 lakh"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "like Cult.fit"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "in 2 months"
+      }
+    ],
+    "missing": ["user_accounts", "backend_data", "store_publishing", "sign_off"]
+  }
+}

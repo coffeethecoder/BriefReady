@@ -1,0 +1,26 @@
+{
+  "id": "edge-all-caps",
+  "source": "synthetic",
+  "consent": true,
+  "text": "URGENT!!! NEED WEBSITE FOR MY RESTAURNT ASAP. 4 PAGES. MENU, ABOUT, GALERY, CONTACT. BUDGET RS 15000. CALL ME 9876543210",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "4 PAGES"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "RS 15000"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "ASAP"
+      }
+    ],
+    "missing": ["content_owner", "hosting_domain", "sign_off"]
+  }
+}

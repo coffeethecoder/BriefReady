@@ -153,3 +153,52 @@ Rules-only, same changes: unclear recall 86.7% → 95.6%, false missing 5 → 1,
 - **Same rules as the analysis:** every answer quotes the reply exactly (rule 1, extended on 12 Dec), and vague answers stay Unclear (rule 3), e.g. "Not sure yet, maybe later" for hosting. Masking applies to the reply too.
 - **No new storage:** the reply lives in the browser draft only (`replyText`, optional in the draft schema so older drafts still load).
 - **Bug found on the way:** `/api/analyze` created the model caller inside each request, so the per-minute cap and the 3-failure pause never took effect in production. Both routes now share one caller per server instance.
+
+### 2026-12-13: Indian amounts, Hinglish and festivals (Round 3, improvement 2)
+
+- **Money:** currency can come after the number ("15000 rupees", "25,000/-", "रुपये"). Indian units (lakh, lac, L, crore, cr, hazaar, हजार, लाख, करोड़) now count as rupees, so "2 lakh" is **confirmed** (before: "currency not stated"); "k" and "thousand" still say currency not stated. A range ("2-3 lakh", "₹40 to 60k") is unclear: "A range, not a fixed amount." Bare numbers, ISO dates and "5 litres" are not money (tested).
+- **Lexicon 145 → 190 terms:** Hinglish time words ("kal tak", "jaldi se jaldi", "agle hafte", "turant"…), style ("achha sa", "badhiya", "best quality"…), quantity ("thoda", "kuch"…), budget ("sasta", "budget mein"…), hedges ("shayad", "ho sake to", "baad mein"…), responsibility ("aap dekh lo", "aap sambhal lo"…); plus "might" and "may need" from the first reviewed suggestion round (below).
+- **Festivals:** 20 more Indian festivals and seasons (Ganesh Chaturthi, Dussehra, Raksha Bandhan, Makar Sankranti, Lohri, Baisakhi, Bihu, Gudi Padwa, Ugadi, Akshaya Tritiya, Independence/Republic Day, wedding/shaadi season…), and Hinglish forms: "Diwali se pehle", "Holi tak", "ke baad".
+- **Test set 22 → 28:** 6 new synthetic requests with hand labels: 4 Hinglish, 1 with "1.5L" and an approver, 1 mixing Devanagari ("बजट 20 हजार"). Still no real requests (they need consent); the eval reports real vs synthetic separately once they arrive.
+
+| Run (28 requests)          | Confirmed recall      | Unclear recall | False confirmed | Missing recall      | False missing | Fallback      | p95               |
+| -------------------------- | --------------------- | -------------- | --------------- | ------------------- | ------------- | ------------- | ----------------- |
+| Rules only, before "might" | 36.4%                 | 96.5%          | 0%              | 97.3%               | 2             | —             | 26 ms             |
+| Rules only, after "might"  | 36.4%                 | 98.2%          | 0%              | 97.3%               | 2             | —             | 26 ms             |
+| Gemini ×3 (pass 1 / 2 / 3) | 90.9% / 87.5% / 79.5% | 100% each      | 0% each         | 97.3 / 95.5 / 96.4% | 1 / 3 / 2     | 0 / 0 / 21.4% | 3.0 / 3.2 / 5.0 s |
+
+On the 7 Hinglish/Indian requests, the rules alone caught every unclear point and every amount (including the Devanagari one); the confirmed features written in Hindi ("order kar sake", "UPI se pay kar sake") need the model, which found them. Known misses: "Instagram" in one Hinglish request is not always confirmed, and "aap sambhal lo" leaves _content owner_ flagged missing. In pass 3 Gemini failed on 6 of 28 calls; the backup model rescued one (`llm_backup`, 2.2 s), the first time it fired in a real run. Invented-fact candidates (7) were all checked: each is in its request.
+
+### 2026-12-13: how the word list learns (user decision)
+
+The user asked for the dictionary to learn new words by itself. Learning from live requests would store users' text on the server (hard rule 4) and needs a database (out of scope), and a prompt injection could teach it bad words. **Chosen with the user: a reviewed loop.** `npm run lexicon:suggest` reads the eval results (test-set requests only), lists every point the model marked Unclear that the rules missed, and ranks candidate words and phrases (`eval/lexicon-suggestions.md`). A person adds only terms that are vague in most contexts, reruns the eval and logs the numbers here.
+
+First round (13 Dec): 14 uncovered quotes, 65 candidates. Added "might" and "may need" (hedges). Rejected: "later" alone ("3 days later" is precise), topic words ("clinic", "app", "logo"), dates and frequencies the model was over-cautious about, and "can you write the text?" (a question, already handled by the prompt).
+
+### 2026-12-13: simulated clients and walkthroughs instead of real ones (user decision)
+
+Collecting 40 real, consented requests and running 5 real user tests was not possible in the 72-hour window. With the user's agreement they were replaced by **clearly labelled simulations**: 20 simulated client requests (`source: "simulated-client"`), 14 more synthetic edge cases, 10 **held-out** simulated requests (`simulated-holdout`, written after tuning and never tuned on), and 5 simulated persona walkthroughs. Nothing simulated is presented as real; the Round 3 PDF says so.
+
+**Rules-only, 62 requests, before → after tuning on the simulated set:** unclear recall 78.6% → 98.0%, missing recall 88.4% → 93.8%, false confirmed 3.1% → 1.0%, false missing 15 → 4, project type 82.3% → 98.4%. Changes:
+
+- **Project-type classifier:** strong keywords (website, online store, app, logo, magazine, catalogue, menu card, invitation, scripts…) count double; loose ones (content, posts, page, Instagram) single. Ties are still "other" (spec).
+- **Money:** ranges with two currency signs ("₹60,000 to ₹70,000"); a limit after the number ("4 lakh tak", "40k max", "or so") is approximate.
+- **Dates:** a month and year without a day ("April 2027") is unclear, "Day not stated".
+- **References:** "like https://…" and "like www…" count as reference products.
+- **Festivals:** Valentine's Day, Mother's Day, Black Friday.
+- **Lexicon:** style words (earthy, warm, royal, classy, trustworthy, friendly), open budgets (not fixed, tell us your price), deferrals (discuss later); "around/about/~" moved from budget to quantity (walkthrough 4); "should be able to" removed from hedges (walkthrough 1).
+- **Checklist hints:** features (donation, complaint, upload, lectures, enquiry…), source material (notes, transcripts, demo, photos), usage (t-shirts, banners, merch), existing assets (keep our, our colour), sign-off (final okay).
+
+**Held-out check (10 requests, rules only):** unclear recall 58.8%, false confirmed 11.8%, false missing 10, against 100% / 0% / 1 on the simulated set it was tuned on. The word list fits what it has seen and generalises poorly, which is why the model step and the reviewed `lexicon:suggest` loop exist. The held-out set stays untuned so it remains an honest check.
+
+### 2026-12-13: question templates for every decision (walkthrough 1)
+
+20 of 37 decisions had no question template, so the generic fallback produced sentences like "Could you confirm the will the client edit content later (cms)??". All 20 now have friendly and formal questions written for a client to read, and a unit test fails if any decision lacks one. The style question now asks for "examples (websites, designs or posts)" so it also fits writing work.
+
+### 2026-12-13: final eval (72 requests) and WhatsApp timestamps
+
+Gemini ×3: confirmed recall 92.3%, unclear 96.5%, missing 94.3%, false confirmed 3.5%, false missing 7.7 per 72 requests, fallback 2.3%, p95 3.8 s, 0 invented quotes. Held-out 10 (never tuned on): confirmed 94.9%, unclear 86.3% with Gemini vs 58.8% rules-only. Result files: `eval/results/2026-12-13-db122f3-*-final-72.json`.
+
+Reviewing the invented-fact candidates found WhatsApp export timestamps ("[10:42 am, 3/12/2026] Ritu: …") read as a confirmed deadline. Fixed in `dateHits`: a date inside "[…]" at the start of a line is skipped (unit test). Rules-only rerun: candidates 15 → 9, other metrics unchanged. The Gemini numbers above predate this fix.
+
+Count ranges ("10-12 pages") are the main cause of false confirmed. They are not fixed now: half the cases are in the held-out set, and fixing them would make that set no longer untouched. Next step in the roadmap.

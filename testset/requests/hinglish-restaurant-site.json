@@ -1,0 +1,34 @@
+{
+  "id": "hinglish-restaurant-site",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Restaurant ke liye website banani hai, kuch pages chahiye, menu page aur online table booking. Ekdum modern look. Paisa 50k ke aas paas. Holi tak live chahiye.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "online table booking"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "kuch pages"
+      },
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "modern look"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "50k ke aas paas"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "Holi tak"
+      }
+    ],
+    "missing": ["content_owner", "hosting_domain", "sign_off"]
+  }
+}

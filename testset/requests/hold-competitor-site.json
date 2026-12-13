@@ -1,0 +1,29 @@
+{
+  "id": "hold-competitor-site",
+  "source": "simulated-holdout",
+  "consent": true,
+  "text": "We want a site like our competitor's but better. 10-12 pages. Budget is 1 lakh, can stretch a little. Launch date: end of month.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [],
+    "unclear": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "like our competitor's but better"
+      },
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "10-12 pages"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "can stretch a little"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "end of month"
+      }
+    ],
+    "missing": ["content_owner", "hosting_domain", "sign_off"]
+  }
+}

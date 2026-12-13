@@ -1,0 +1,38 @@
+{
+  "id": "hold-pet-grooming-app",
+  "source": "simulated-holdout",
+  "consent": true,
+  "text": "Need an app for my pet grooming business. Customers book appointments, get reminders, and pay via UPI. Android first. Budget around 1.8 lakh. My partner and I will approve designs.",
+  "projectType": "mobile_app",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "book appointments"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "get reminders"
+      },
+      {
+        "decisionKey": "payments",
+        "quoteContains": "pay via UPI"
+      },
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "Android first"
+      },
+      {
+        "decisionKey": "sign_off",
+        "quoteContains": "My partner and I will approve designs"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "budget",
+        "quoteContains": "around 1.8 lakh"
+      }
+    ],
+    "missing": ["deadline_date", "user_accounts", "store_publishing", "backend_data"]
+  }
+}

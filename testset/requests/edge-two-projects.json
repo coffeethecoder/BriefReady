@@ -1,0 +1,30 @@
+{
+  "id": "edge-two-projects",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Two things: 1) a website for our travel agency, 5 pages, with an enquiry form; 2) separately, a logo refresh for the agency. Budget for the website ₹35,000; logo we'll discuss later.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "5 pages"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "enquiry form"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹35,000"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "other",
+        "quoteContains": "logo we'll discuss later"
+      }
+    ],
+    "missing": ["deadline_date", "content_owner", "hosting_domain", "sign_off"]
+  }
+}

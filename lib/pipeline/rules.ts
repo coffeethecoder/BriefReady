@@ -78,7 +78,9 @@ function vagueHits(text: string): RuleHit[] {
 }
 
 function referenceHits(text: string): RuleHit[] {
-  return [...text.matchAll(/\blike\s+(?:an?\s+)?([A-Z][\w.]+)/g)].map((m) => ({
+  return [
+    ...text.matchAll(/\blike\s+(?:an?\s+)?(?:[A-Z][\w.]+|https?:\/\/[^\s,]+|www\.[^\s,]+)/g),
+  ].map((m) => ({
     kind: "reference_product",
     term: m[0],
     span: { start: m.index, end: m.index + m[0].length },
@@ -90,23 +92,33 @@ function referenceHits(text: string): RuleHit[] {
   }));
 }
 
-// Spec §7.2.3, tightened: \b before rs/inr/usd/eur (so "hours 5" is not "rs 5"), no trailing
-// comma or space in the match.
+// Spec §7.2.3, extended for India in Round 3: currency before ("₹", "Rs.") or after ("rupees",
+// "/-"); Indian units (lakh, L, crore, hazaar) imply rupees, "k"/"thousand" don't; a range
+// ("2-3 lakh") is not a fixed amount. \b before rs/inr/usd/eur, so "hours 5" is not "rs 5".
 const NUM = String.raw`\d(?:[\d,]*\d)?(?:\.\d+)?`;
-const UNIT = String.raw`(?:k|lakh|lakhs|lac|cr|crore)\b`;
 const MONEY = new RegExp(
-  String.raw`(₹|\brs\.?|\binr|\$|\busd|€|\beur|£)\s?${NUM}(?:\s?${UNIT})?|\b${NUM}\s?${UNIT}`,
+  String.raw`(?:(?<pre>₹|\brs\.?|\binr\b|\$|\busd\b|€|\beur\b|£)\s?)?\b(?<range>${NUM}\s?(?:k|lakhs?|l)?\s?(?:-|–|to)\s?(?:₹|rs\.?\s?)?)?${NUM}` +
+    String.raw`(?:\s?(?<unit>(?:k|thousand|lakhs?|lacs?|l|crores?|cr|hazaar|hazar|hajar)\b|हज़ार|हजार|लाख|करोड़))?` +
+    String.raw`(?<post>\s?(?:rupees?|rupaye|rs\b\.?|inr\b|\/-|रुपये|रुपए))?`,
   "gi",
 );
+// "4 lakh tak", "40k max", "50k or so": a limit or estimate, not a fixed amount.
+const UPPER_LIMIT = /^\s?(?:tak|max|maximum|or so|or less|approx|ish)\b/i;
+const INR_UNIT = /^(lakhs?|lacs?|l|crores?|cr|hazaar|hazar|hajar|हज़ार|हजार|लाख|करोड़)$/i;
 
 function moneyHits(text: string): RuleHit[] {
-  return [...text.matchAll(MONEY)].map((m) => {
-    const approx = approxBefore(text, m.index);
-    const noCurrency = !m[1];
-    const reasons = [approx && "Approximate amount.", noCurrency && "Currency not stated."].filter(
-      Boolean,
-    );
-    return {
+  const hits: RuleHit[] = [];
+  for (const m of text.matchAll(MONEY)) {
+    const { pre, range, unit, post } = m.groups ?? {};
+    if (!pre && !unit && !post) continue; // a bare number isn't money
+    const currency = !!(pre || post || (unit && INR_UNIT.test(unit)));
+    const reasons = [
+      (approxBefore(text, m.index) || UPPER_LIMIT.test(text.slice(m.index + m[0].length))) &&
+        "Approximate amount.",
+      range && "A range, not a fixed amount.",
+      !currency && "Currency not stated.",
+    ].filter(Boolean);
+    hits.push({
       kind: "money",
       term: m[0],
       span: { start: m.index, end: m.index + m[0].length },
@@ -115,8 +127,9 @@ function moneyHits(text: string): RuleHit[] {
       reason: reasons.join(" ") || null,
       decisionKey: "budget",
       questionKey: reasons.length ? "vague:budget" : undefined,
-    };
-  });
+    });
+  }
+  return hits;
 }
 
 const COUNT =
@@ -160,17 +173,24 @@ function dateHits(text: string, ref: Date): RuleHit[] {
     // "12 posts a month" is a frequency, and a bare time is not a deadline.
     if (/^an?\s+(day|week|month|year)$/i.test(t)) continue;
     if (/^(at\s+)?\d{1,2}(:\d{2})?\s*(am|pm)?$/i.test(t)) continue;
+    // WhatsApp export timestamps ("[10:42 am, 3/12/2026] Ritu: …") are when a message was sent,
+    // not a deadline: skip dates inside a "[…]" at the start of a line.
+    const lineStart = text.lastIndexOf("\n", r.index - 1) + 1;
+    if (/^\s*\[[^\]\n]*$/.test(text.slice(lineStart, r.index))) continue;
     const span = { start: r.index, end: r.index + t.length };
     const absolute = MONTH_NAME.test(t) && /\d/.test(t) && !RELATIVE_WORDS.test(t);
     const base = { kind: "date" as const, term: t, span, category: "dates" as const };
-    if (absolute && r.start.isCertain("year")) {
+    // "April 2027" has a year but no day: not an exact date.
+    if (absolute && r.start.isCertain("year") && r.start.isCertain("day")) {
       hits.push({ ...base, label: "confirmed", reason: null, decisionKey: "deadline_date" });
     } else {
       hits.push({
         ...base,
         label: "unclear",
         reason: absolute
-          ? "Year not stated."
+          ? r.start.isCertain("year")
+            ? "Day not stated."
+            : "Year not stated."
           : "Relative to an unstated start date; confirm the exact date.",
         decisionKey: "deadline_date",
         questionKey: "vague:time",
@@ -180,9 +200,55 @@ function dateHits(text: string, ref: Date): RuleHit[] {
   return hits;
 }
 
-// Includes a leading "before/by/…" so the quote reads "before Diwali", not "Diwali".
-const FESTIVAL =
-  /\b(?:(?:before|by|after|till|until|around|on|for)\s+)?(diwali|holi|eid|christmas|new year|pongal|onam|navratri|durga puja|summer|winter|festive season|end of month|end of year|q[1-4])\b/gi;
+// Includes "before/by/…" or a Hinglish "se pehle / tak / ke baad" so the quote reads "before
+// Diwali" or "Diwali se pehle", not just "Diwali".
+const FESTIVALS = [
+  "diwali",
+  "deepavali",
+  "holi",
+  "eid",
+  "christmas",
+  "new year",
+  "pongal",
+  "onam",
+  "navratri",
+  "durga puja",
+  "dussehra",
+  "dasara",
+  "ganesh chaturthi",
+  "valentine'?s day",
+  "mother'?s day",
+  "black friday",
+  "ganpati",
+  "raksha bandhan",
+  "rakhi",
+  "janmashtami",
+  "makar sankranti",
+  "sankranti",
+  "lohri",
+  "baisakhi",
+  "vaisakhi",
+  "bihu",
+  "gudi padwa",
+  "ugadi",
+  "akshaya tritiya",
+  "karva chauth",
+  "independence day",
+  "republic day",
+  "wedding season",
+  "shaadi season",
+  "summer",
+  "winter",
+  "festive season",
+  "end of month",
+  "end of year",
+  "q[1-4]",
+].join("|");
+const FESTIVAL = new RegExp(
+  String.raw`\b(?:(?:before|by|after|till|until|around|on|for)\s+)?(?:${FESTIVALS})\b` +
+    String.raw`(?:\s+(?:se pehle|se pahle|ke pehle|tak|ke baad|ke aas paas))?`,
+  "gi",
+);
 
 function festivalHits(text: string): RuleHit[] {
   return [...text.matchAll(FESTIVAL)].map((m) => ({

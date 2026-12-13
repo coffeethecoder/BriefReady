@@ -1,0 +1,29 @@
+{
+  "id": "edge-numbers-in-words",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Need a logo for my startup 'Nimbus Labs'. Show me three options. Budget twenty thousand rupees. Need final files by the fifteenth of January 2027.",
+  "projectType": "branding_design",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "design_deliverables",
+        "quoteContains": "a logo"
+      },
+      {
+        "decisionKey": "concept_count",
+        "quoteContains": "three options"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "twenty thousand rupees"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "fifteenth of January 2027"
+      }
+    ],
+    "unclear": [],
+    "missing": ["file_formats", "revision_rounds", "sign_off", "rights_ownership"]
+  }
+}

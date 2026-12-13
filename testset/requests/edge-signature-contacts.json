@@ -1,0 +1,25 @@
+{
+  "id": "edge-signature-contacts",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Please build a 5-page website for Sharma Electricals. Budget ₹25,000. Deadline 15 March 2027.\n\n--\nRakesh Sharma | +91 98765 43210 | rakesh@sharmaelectricals.in | www.sharmaelectricals.in",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "5-page website"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹25,000"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "15 March 2027"
+      }
+    ],
+    "unclear": [],
+    "missing": ["content_owner", "hosting_domain", "sign_off", "core_features"]
+  }
+}

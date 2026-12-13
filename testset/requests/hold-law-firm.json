@@ -1,0 +1,38 @@
+{
+  "id": "hold-law-firm",
+  "source": "simulated-holdout",
+  "consent": true,
+  "text": "Hello, we're a small law firm in Lucknow. Want a clean website, 5 pages, with a contact form and WhatsApp button. Our office manager will send the text. Budget ₹28,000. Ideally live by 15 February 2027.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "5 pages"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "contact form and WhatsApp button"
+      },
+      {
+        "decisionKey": "content_owner",
+        "quoteContains": "Our office manager will send the text"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹28,000"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "clean website"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "Ideally live by 15 February 2027"
+      }
+    ],
+    "missing": ["hosting_domain", "sign_off", "cms_needed"]
+  }
+}

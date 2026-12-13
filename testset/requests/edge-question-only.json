@@ -1,0 +1,12 @@
+{
+  "id": "edge-question-only",
+  "source": "synthetic",
+  "consent": true,
+  "text": "How much would a website cost? Just asking for now.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [],
+    "unclear": [],
+    "missing": ["page_count", "core_features", "deadline_date", "budget", "content_owner"]
+  }
+}

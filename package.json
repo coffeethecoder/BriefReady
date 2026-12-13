@@ -11,7 +11,8 @@
     "e2e": "playwright test",
     "format": "prettier --write .",
     "typecheck": "next typegen && tsc --noEmit",
-    "eval": "vitest run --config eval/vitest.config.mts"
+    "eval": "vitest run --config eval/vitest.config.mts run.ts",
+    "lexicon:suggest": "vitest run --config eval/vitest.config.mts suggest.ts"
   },
   "dependencies": {
     "@radix-ui/react-alert-dialog": "^1.2.2",
@@ -26,6 +27,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.4",

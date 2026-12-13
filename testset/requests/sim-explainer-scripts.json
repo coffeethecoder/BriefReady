@@ -1,0 +1,42 @@
+{
+  "id": "sim-explainer-scripts",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "We need scripts for 4 explainer videos (60–90 seconds each) about our HR software. Audience: HR managers in mid-size companies. We'll give product demo access. Tone: confident, simple English. Deadline 20 January 2027, ₹4,000 per script.",
+  "projectType": "content_marketing",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "content_type",
+        "quoteContains": "scripts for 4 explainer videos"
+      },
+      {
+        "decisionKey": "topics_keywords",
+        "quoteContains": "about our HR software"
+      },
+      {
+        "decisionKey": "source_material",
+        "quoteContains": "product demo access"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "20 January 2027"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹4,000 per script"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "content_length",
+        "quoteContains": "60–90 seconds each"
+      },
+      {
+        "decisionKey": "tone_voice",
+        "quoteContains": "confident, simple English"
+      }
+    ],
+    "missing": ["channels", "revision_rounds", "sign_off"]
+  }
+}

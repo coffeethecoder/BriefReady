@@ -1,0 +1,26 @@
+{
+  "id": "sim-wedding-invite",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "Need a digital wedding invitation video + matching PDF card for my sister's wedding on 18 Feb 2027. Something royal Rajasthani theme. Share first draft asap. How much will it cost?",
+  "projectType": "branding_design",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "design_deliverables",
+        "quoteContains": "digital wedding invitation video + matching PDF card"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "royal Rajasthani theme"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "asap"
+      }
+    ],
+    "missing": ["budget", "concept_count", "revision_rounds", "sign_off"]
+  }
+}

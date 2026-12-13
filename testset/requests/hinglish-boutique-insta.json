@@ -1,0 +1,42 @@
+{
+  "id": "hinglish-boutique-insta",
+  "source": "synthetic",
+  "consent": true,
+  "text": "Hello ji, hamare boutique ka Instagram aap sambhal lo. Mahine mein 15 posts aur 4 reels chahiye. Captions achha sa hona chahiye, thoda funny. Budget 8 hazaar per month. Diwali se pehle start karna hai.",
+  "projectType": "content_marketing",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "channels",
+        "quoteContains": "Instagram"
+      },
+      {
+        "decisionKey": "content_quantity",
+        "quoteContains": "15 posts"
+      },
+      {
+        "decisionKey": "content_quantity",
+        "quoteContains": "4 reels"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "8 hazaar"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "content_owner",
+        "quoteContains": "aap sambhal lo"
+      },
+      {
+        "decisionKey": "tone_voice",
+        "quoteContains": "achha sa"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "Diwali se pehle"
+      }
+    ],
+    "missing": ["topics_keywords", "revision_rounds", "sign_off"]
+  }
+}

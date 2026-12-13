@@ -1,0 +1,26 @@
+{
+  "id": "devanagari-dukaan-site",
+  "source": "synthetic",
+  "consent": true,
+  "text": "हमें एक website चाहिए हमारी dukaan ke liye, 4 pages, बजट 20 हजार. Diwali tak chahiye.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "4 pages"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "20 हजार"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "Diwali tak"
+      }
+    ],
+    "missing": ["content_owner", "hosting_domain", "sign_off"]
+  }
+}

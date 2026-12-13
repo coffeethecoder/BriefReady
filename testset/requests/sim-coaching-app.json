@@ -1,0 +1,34 @@
+{
+  "id": "sim-coaching-app",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "Hello,\nWe run JEE coaching classes in Kota with 600 students. We want an Android app where students can watch recorded lectures, attempt weekly tests and see their ranks. Teachers should upload videos from an admin panel. Videos must not be downloadable. We expect launch before our new batch in April 2027. Please share your quote and timeline.\nThanks,\nAnil Sharma",
+  "projectType": "mobile_app",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "Android app"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "watch recorded lectures"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "attempt weekly tests"
+      },
+      {
+        "decisionKey": "backend_data",
+        "quoteContains": "admin panel"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "before our new batch in April 2027"
+      }
+    ],
+    "missing": ["budget", "payments", "store_publishing", "sign_off"]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "sim-jewellery-store",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "Hi, I sell handmade silver jewellery on Instagram, now want my own online store. Around 80 products, need cart, Razorpay/UPI payment, shipping via Shiprocket. Should look premium. I have logo and product photos ready. Budget ₹60,000 to ₹70,000. Want to launch before Valentine's Day.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "cart"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "Razorpay/UPI payment"
+      },
+      {
+        "decisionKey": "brand_assets",
+        "quoteContains": "logo and product photos ready"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "style_reference",
+        "quoteContains": "premium"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "₹60,000 to ₹70,000"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "before Valentine's Day"
+      }
+    ],
+    "missing": ["hosting_domain", "cms_needed", "sign_off", "maintenance"]
+  }
+}

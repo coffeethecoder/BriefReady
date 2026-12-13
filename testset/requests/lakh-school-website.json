@@ -1,0 +1,37 @@
+{
+  "id": "lakh-school-website",
+  "source": "synthetic",
+  "consent": true,
+  "text": "We are a school in Indore. Need a website with 8 pages and an admission enquiry form. Budget is 1.5L including hosting for 1 year. Please make it live by 15 June 2027. Our principal will approve the final design.",
+  "projectType": "website",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "page_count",
+        "quoteContains": "8 pages"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "admission enquiry form"
+      },
+      {
+        "decisionKey": "budget",
+        "quoteContains": "1.5L"
+      },
+      {
+        "decisionKey": "hosting_domain",
+        "quoteContains": "including hosting for 1 year"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "15 June 2027"
+      },
+      {
+        "decisionKey": "sign_off",
+        "quoteContains": "principal will approve"
+      }
+    ],
+    "unclear": [],
+    "missing": ["cms_needed", "content_owner", "revision_rounds", "acceptance_criteria"]
+  }
+}

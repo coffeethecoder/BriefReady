@@ -1,0 +1,34 @@
+{
+  "id": "sim-saree-social",
+  "source": "simulated-client",
+  "consent": true,
+  "text": "Hamari saree shop ke liye Instagram aur Facebook handle karna hai. Har week 3 posts aur 2 reels. Product photos hum denge, captions aap likho. Budget 12k per month.",
+  "projectType": "content_marketing",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "channels",
+        "quoteContains": "Instagram aur Facebook"
+      },
+      {
+        "decisionKey": "content_quantity",
+        "quoteContains": "3 posts aur 2 reels"
+      },
+      {
+        "decisionKey": "source_material",
+        "quoteContains": "Product photos hum denge"
+      },
+      {
+        "decisionKey": "content_owner",
+        "quoteContains": "captions aap likho"
+      }
+    ],
+    "unclear": [
+      {
+        "decisionKey": "budget",
+        "quoteContains": "Budget 12k"
+      }
+    ],
+    "missing": ["tone_voice", "topics_keywords", "sign_off", "deadline_date"]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "hold-hospital-app",
+  "source": "simulated-holdout",
+  "consent": true,
+  "text": "Dear team, our hospital requires a patient app for Android and iOS: OPD appointment booking, lab report downloads, and online bill payment. Data must stay on our own servers. Go-live target: 1 June 2027. Please send a proposal.",
+  "projectType": "mobile_app",
+  "gold": {
+    "confirmed": [
+      {
+        "decisionKey": "platforms",
+        "quoteContains": "Android and iOS"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "OPD appointment booking"
+      },
+      {
+        "decisionKey": "core_features",
+        "quoteContains": "lab report downloads"
+      },
+      {
+        "decisionKey": "payments",
+        "quoteContains": "online bill payment"
+      },
+      {
+        "decisionKey": "backend_data",
+        "quoteContains": "Data must stay on our own servers"
+      },
+      {
+        "decisionKey": "deadline_date",
+        "quoteContains": "1 June 2027"
+      }
+    ],
+    "unclear": [],
+    "missing": ["budget", "user_accounts", "store_publishing", "sign_off"]
+  }
+}
