@@ -111,3 +111,7 @@ Dated log of technical decisions, places where the spec was silent, and prompt/l
 | Gemini, 5 s (c6c8640)  | 77.9%            | 88.9%          | 100%           | 4.4%            | 0 (1 reviewed)          | 5.0 s |
 
 In the 5 s run, 6 of 22 calls got a 503 or timed out and fell back to rules. A first 5 s run was thrown away because the key was rotated in the middle of it (HTTP 401; the breaker paused the model as designed).
+
+### 2026-12-12: hard rule 1 covers the client reply (user decision)
+
+The Round 2 PDF committed to a client-reply step "under the same no-citation rule". Rule 1 now reads: a confirmed or unclear item needs a quote found in the request **or in the pasted client reply**. Reply quotes go through the same verifier against the reply text, and the item shows where its quote came from. Approved by the user on 12 Dec.

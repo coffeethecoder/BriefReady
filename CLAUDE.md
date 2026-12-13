@@ -11,7 +11,7 @@ Solo hackathon project. The full spec is in `BRIEFREADY_SPEC.md`: read it before
 
 ## Hard rules (spec §2). Ask before changing any of them
 
-1. No citation, no claim: confirmed/unclear items need a quote found in the request, or they are dropped.
+1. No citation, no claim: confirmed/unclear items need a quote found in the request (or, for the client-reply step, in the pasted client reply), or they are dropped.
 2. The brief is filled only from confirmed items. Everything else reads "To be confirmed".
 3. A confirmed item containing a vague lexicon term is downgraded to unclear.
 4. Nothing is sent automatically. No server storage. Request text is never logged.

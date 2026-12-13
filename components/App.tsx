@@ -14,7 +14,8 @@ import {
   type Label,
   type ProjectType,
 } from "@/lib/types";
-import { DRAFT_KEY, draftOf, hasUserEdits, initialState, reducer, type State } from "@/state/store";
+import { parseDraft } from "@/state/draft";
+import { DRAFT_KEY, draftOf, hasUserEdits, initialState, reducer } from "@/state/store";
 import { BriefPanel } from "./BriefPanel";
 import {
   LABEL_META,
@@ -62,9 +63,15 @@ export function App() {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(DRAFT_KEY);
-      if (raw) dispatch({ type: "restore", state: JSON.parse(raw) as Partial<State> });
+      const saved = parseDraft(raw);
+      if (saved) dispatch({ type: "restore", state: saved });
+      else if (raw) {
+        // Corrupt or old-format draft: drop it and say so, rather than crash.
+        localStorage.removeItem(DRAFT_KEY);
+        dispatch({ type: "analyzeError", error: { code: "draft_invalid" } });
+      }
     } catch {
-      /* storage blocked or corrupt draft: start empty */
+      /* storage blocked: start empty */
     }
     restored.current = true;
   }, []);

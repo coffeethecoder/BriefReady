@@ -103,7 +103,9 @@ const ERRORS: Record<string, string> = {
   rate_limited: "Too many analyses in a minute.",
   internal: "Something went wrong on our side. Please try again.",
   network: "Couldn't reach the server. Check your connection and try again.",
+  draft_invalid: "Your saved draft couldn't be restored, so BriefReady started fresh.",
 };
+const NO_RETRY = ["too_short", "too_long", "draft_invalid"];
 
 function ErrorMessage({ error, onRetry }: { error: State["error"]; onRetry: () => void }) {
   if (!error) return null;
@@ -114,7 +116,7 @@ function ErrorMessage({ error, onRetry }: { error: State["error"]; onRetry: () =
       className="flex flex-wrap items-center gap-2 border-[1.5px] border-rose-700 bg-rose-50 p-3 text-sm text-rose-900"
     >
       <span>{(ERRORS[error.code] ?? ERRORS.internal) + wait}</span>
-      {error.code !== "too_short" && error.code !== "too_long" && (
+      {!NO_RETRY.includes(error.code) && (
         <button type="button" className={btn} onClick={onRetry}>
           Retry
         </button>
