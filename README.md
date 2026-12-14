@@ -81,7 +81,7 @@ npm run dev                  # http://localhost:3000
 | `npm run dev`             | Dev server                                                                                                      |
 | `npm run build`           | Production build                                                                                                |
 | `npm run lint`            | ESLint                                                                                                          |
-| `npm test`                | Unit tests (Vitest, 118 tests)                                                                                  |
+| `npm test`                | Unit tests (Vitest, 119 tests)                                                                                  |
 | `npm run e2e`             | End-to-end tests (Playwright; first run `npx playwright install chromium`)                                      |
 | `npm run eval`            | Runs the test set (28 requests) and writes `eval/results/*.json`; `EVAL_REPEAT=3` repeats each request          |
 | `npm run lexicon:suggest` | Lists vague phrases the model caught but the word list missed, for human review (`eval/lexicon-suggestions.md`) |

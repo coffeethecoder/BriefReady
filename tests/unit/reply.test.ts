@@ -24,6 +24,19 @@ describe("numberedProposals", () => {
     ]);
     expect(numberedProposals("9. too far", ["a"])).toEqual([]);
   });
+
+  it("splits numbered answers written on one line, in sequence only", () => {
+    expect(
+      numberedProposals("1. Budget is ₹1,80,000 fixed. 2. Launch by 25 October 2027.", ["a", "b"]),
+    ).toEqual([
+      { itemId: "a", quote: "Budget is ₹1,80,000 fixed." },
+      { itemId: "b", quote: "Launch by 25 October 2027." },
+    ]);
+    // "5." isn't the next number after 1, so it stays inside answer 1.
+    expect(numberedProposals("1. Start on day 5. Thanks", ["a", "b", "c", "d", "e"])).toEqual([
+      { itemId: "a", quote: "Start on day 5. Thanks" },
+    ]);
+  });
 });
 
 describe("verifyReply", () => {

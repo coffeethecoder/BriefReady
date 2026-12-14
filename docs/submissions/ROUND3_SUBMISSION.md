@@ -72,7 +72,7 @@ A freelancer pastes a client's project request from WhatsApp or email. BriefRead
 | Logic     | Pure TypeScript pipeline in `lib/pipeline`; chrono-node for dates; Zod for every input and model reply    |
 | AI        | Google Gemini free tier through its OpenAI-compatible API, plain `fetch`, no SDK, no paid API             |
 | API       | `POST /api/analyze` and `POST /api/reply`; stateless; no database                                         |
-| Tests     | Vitest (118 unit tests), Playwright (8 end-to-end tests incl. axe), `npm run eval` (72 labelled requests) |
+| Tests     | Vitest (119 unit tests), Playwright (8 end-to-end tests incl. axe), `npm run eval` (72 labelled requests) |
 
 **Analysis pipeline** (pure functions, unit-tested): prepare (length check, masking, normaliser with an index map back to the original text) → rules ‖ AI in parallel → **verify** (quotes checked, vague confirmed items downgraded, rule findings the AI missed added) → gaps (checklists add Missing items) → brief (confirmed items only; a property test over 300 random item sets proves no unclear or missing text reaches the brief) → questions (up to 7, blocking first).
 
@@ -135,7 +135,7 @@ Delivered: the **client-reply step** (new capability, tested end to end); **ques
 
 | Layer          | What                                                                                                                                                                                                                                                                   |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unit (118)     | Normaliser and index map, every rule kind, Indian amounts, Hinglish, festivals, verifier, gaps, brief property test, questions (a template for every decision), exports, API routes, logger, AI adapter (mocked failures, backup, cap, breaker), drafts, client reply. |
+| Unit (119)     | Normaliser and index map, every rule kind, Indian amounts, Hinglish, festivals, verifier, gaps, brief property test, questions (a template for every decision), exports, API routes, logger, AI adapter (mocked failures, backup, cap, breaker), drafts, client reply. |
 | End to end (8) | Production build: analyse and highlight; confirm with a note; copy as email; rules-only note; reload and Clear; bad draft, Back button, too-long paste; client reply fills the brief; axe accessibility scan.                                                          |
 | Eval (72)      | Spec §13 metrics per source (samples, synthetic, simulated clients, held-out); Gemini runs ×3; results committed in `eval/results/`.                                                                                                                                   |
 | Walkthroughs   | 5 simulated personas, desktop and mobile, real browser; findings and fixes in `docs/TESTING.md`.                                                                                                                                                                       |

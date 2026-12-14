@@ -37,8 +37,19 @@ export function numberedProposals(reply: string, questionItemIds: string[]): Rep
   const out: ReplyProposal[] = [];
   for (const line of reply.split("\n")) {
     const m = line.match(/^\s*(?:q\s*)?(\d{1,2})\s*[.):-]\s*(\S.*?)\s*$/i);
-    const itemId = m && questionItemIds[Number(m[1]) - 1];
-    if (itemId) out.push({ itemId, quote: m[2] });
+    if (!m) continue;
+    // Answers written on one line ("1. ₹30,000 fixed. 2. By 20 Jan") are split at the next
+    // number in sequence only, so "day 5." inside an answer is not taken for answer 5.
+    let [n, rest] = [Number(m[1]), m[2]];
+    for (;;) {
+      const next = rest.match(new RegExp(String.raw`\s(?:q\s*)?${n + 1}\s*[.):-]\s+(?=\S)`, "i"));
+      const quote = (next ? rest.slice(0, next.index) : rest).trim();
+      const itemId = questionItemIds[n - 1];
+      if (itemId && quote) out.push({ itemId, quote });
+      if (!next) break;
+      rest = rest.slice(next.index! + next[0].length);
+      n++;
+    }
   }
   return out;
 }
